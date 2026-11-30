@@ -3,7 +3,7 @@
   <title>whichphp: linuxserver/grocy:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of linuxserver/grocy:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:d546acc1a213e0640c90d95bee3f8d89</id>
-  <updated>2026-11-21T05:21:51Z</updated>
+  <updated>2026-11-30T05:26:10Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/linuxserver-grocy-latest-c8c56b67.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fgrocy%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>linuxserver/grocy:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:350a3997dfd8610924f39090ba37d6f7</id>
+    <updated>2026-11-30T05:26:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fgrocy%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:056d33372ece6cf00a968f0a433fa62f5e7872f0fe98ddb11c6c34e5586818de (was sha256:6cbf2c8b58a7ef17a20a20fef76874e9ce4ded0d1110cdef9703a0f0e27ae8ff)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-11-30T05:26:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fgrocy%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>linuxserver/grocy:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:8ce3264c22772cd1c75eca7a6be7f02f</id>
+    <updated>2026-11-30T05:26:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fgrocy%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a9cbadf89f2133add9cbcc49a0da3f5d053fe2e839e796b9d5f99db8d2f8711d (was sha256:2c5248cdf12edc3be3e43649ce8da2a65a5c56b7983d5216a5b26b04bd89aff4)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-11-30T05:26:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fgrocy%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>linuxserver/grocy:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:1ce3a6dce0dbf058645938aba0667c0f</id>
