@@ -3,7 +3,7 @@
   <title>whichphp: mediawiki:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of mediawiki:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:7026246f4a3c71a7513499d79e5044ab</id>
-  <updated>2026-12-01T05:30:32Z</updated>
+  <updated>2026-12-03T05:30:10Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/mediawiki-latest-a37eb890.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>mediawiki:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:81b6ed4ca03db51e5c078f9a85eab2b2</id>
+    <updated>2026-12-03T05:30:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2fb8c9ec826b26f000433d29f34eef18afd34ebaa6be3d2a3bdc09f3bd89d947 (was sha256:9c4b9b34f19b3826572c52a2e3bf0718dfdb5c4b905346dea62094a47599ecc5)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-03T05:30:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>mediawiki:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:9d5854bd99386b451dc3c16bd55764ca</id>
+    <updated>2026-12-03T05:30:10Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:78bb2a34e151490854ad735c519d47d6ae0e4420dfe17c4e9a67837d4f9c428e (was sha256:249453b65937ea19fbb165995875b2c68e7be769e636fdb6c41c191f8d0e6f0e)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-03T05:30:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>mediawiki:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:03bc000f242c956ed31d48dbf3bee93f</id>
