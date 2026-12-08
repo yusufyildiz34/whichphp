@@ -3,7 +3,7 @@
   <title>whichphp: roundcube/roundcubemail:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of roundcube/roundcubemail:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:94ed59b4b9da088977af7f4f94f61a8c</id>
-  <updated>2026-12-01T05:30:32Z</updated>
+  <updated>2026-12-08T05:23:46Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/roundcube-roundcubemail-latest-9283838e.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=roundcube%2Froundcubemail%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>roundcube/roundcubemail:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:9bb4d7963e994beab74da270779a3f8f</id>
+    <updated>2026-12-08T05:23:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=roundcube%2Froundcubemail%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8c07649dd4b8b38595a424d533b8ff2a45c2883c81598c45a4897d76bffaa2f1 (was sha256:4100ef4966f7083ddd1755caf2180c7c21cee2a50bf671326bff36ee4dcea4b6)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-08T05:23:46Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=roundcube%2Froundcubemail%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>roundcube/roundcubemail:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:c3af2496b0c437ec29909ff51c7affe0</id>
+    <updated>2026-12-08T05:23:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=roundcube%2Froundcubemail%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2629cf13e842fb5cc566f5d11833ee09a76409682d9c265b256278d4797daf71 (was sha256:fa294efc1b6a318af742f5e018c52d8f08afde7a66c4a0170063b32f5e05a271)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-08T05:23:46Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=roundcube%2Froundcubemail%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>roundcube/roundcubemail:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:8399badabf144e33a10825a5a0ce87e4</id>

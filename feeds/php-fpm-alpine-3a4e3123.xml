@@ -3,7 +3,7 @@
   <title>whichphp: php:fpm-alpine</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of php:fpm-alpine, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:46653e75ded9ef068be3adcbb8f21680</id>
-  <updated>2026-11-20T05:22:56Z</updated>
+  <updated>2026-12-08T05:23:46Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/php-fpm-alpine-3a4e3123.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>php:fpm-alpine (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:2fcc2660b8c63c17bea1ab8e5908209a</id>
+    <updated>2026-12-08T05:23:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:f5838d645de50207ffa0c6cdede21dc85ef8652f4e4e320735685a57d3e24485 (was sha256:001767ab28523ebf2ff679d6529610be4cccb444e39ff5e0a71c5581636e7c73)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-08T05:23:46Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e80a8dfeb3f23b58f488a40395629965</id>
+    <updated>2026-12-08T05:23:46Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e7d01a495e0af673aa268688fa6cf71081c4cd19f9a3182094227bdb8b6be58d (was sha256:a1333f3177687fa73063db09c7873c8dae75d52f1b96c83d8c2e6931b291f447)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-08T05:23:46Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine&#xA;</content>
+  </entry>
   <entry>
     <title>php:fpm-alpine (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f024f3102e1a9a259f84789ffdf22a3b</id>
