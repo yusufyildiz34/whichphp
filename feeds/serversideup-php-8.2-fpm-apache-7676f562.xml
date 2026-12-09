@@ -3,7 +3,7 @@
   <title>whichphp: serversideup/php:8.2-fpm-apache</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of serversideup/php:8.2-fpm-apache, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:2e8f474072641ee74a8691ed2188b85e</id>
-  <updated>2026-12-05T05:22:36Z</updated>
+  <updated>2026-12-09T05:27:12Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/serversideup-php-8.2-fpm-apache-7676f562.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>serversideup/php:8.2-fpm-apache (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a0497a86d9ba024c25ed109986629b3b</id>
+    <updated>2026-12-09T05:27:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:577b5bda7902256e2fe8d7aae2aae71b852252951fd17d2fa5c17386abbcb34a (was sha256:ce9f68f31b90c0942fbfc0b973b4f369e90fe7790e94e4c2dab8d18fc9474c84)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.2-fpm-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:1744e6a6f99a227af149a5c3d926dd8a</id>
+    <updated>2026-12-09T05:27:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a1bd1a9998c9fd70a47f9dd36b19c68abe20b05607050e11c7efadf772146f71 (was sha256:692dd36ac2bd1923c41ee4c94a78d34be0312ba342c47472da020b0dd759d1c7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
+  </entry>
   <entry>
     <title>serversideup/php:8.2-fpm-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:53597956f29575866f52caee531c03b9</id>

@@ -3,7 +3,7 @@
   <title>whichphp: wordpress:fpm-alpine</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of wordpress:fpm-alpine, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:b3be6dfd6b3582170d591f14ef3e982e</id>
-  <updated>2026-12-08T05:23:46Z</updated>
+  <updated>2026-12-09T05:27:12Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/wordpress-fpm-alpine-d2f803e6.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Afpm-alpine"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>wordpress:fpm-alpine (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:1c96d8442d66d7e3c914077b063a61fa</id>
+    <updated>2026-12-09T05:27:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:684f14459d73f95d3d89db6a65fb1226450a034b4cc8c2a03eddb07bcc3f7044 (was sha256:3f8868e9567c450493587d7c2a458848064c895a96d44107d30e91ce9ab93239)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Afpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>wordpress:fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:1fb5acea8b4548491cc4813113173240</id>
+    <updated>2026-12-09T05:27:12Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:bddb54dc22ae7661b5867b85c45c8cf55a6e479f1c6848ca496dc22320402e3f (was sha256:6fe92447cbf6ad58c51d449cc06ecae02afbd5202ecec77b4dca605b96af8ecf)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Afpm-alpine&#xA;</content>
+  </entry>
   <entry>
     <title>wordpress:fpm-alpine (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:69dcc7f31a5f9fbc518f6edebe61b301</id>
