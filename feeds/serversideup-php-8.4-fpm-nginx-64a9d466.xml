@@ -3,7 +3,7 @@
   <title>whichphp: serversideup/php:8.4-fpm-nginx</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of serversideup/php:8.4-fpm-nginx, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:d3843b82b86884d20aaea51145074c20</id>
-  <updated>2026-12-10T05:28:19Z</updated>
+  <updated>2026-12-15T05:28:58Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/serversideup-php-8.4-fpm-nginx-64a9d466.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>serversideup/php:8.4-fpm-nginx (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6e8e3d0395f99639ea4ac83704bc238e</id>
+    <updated>2026-12-15T05:28:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:7d86a01559a2c0a4df3eaf5e4277b7d2b2920b834c9bd807fdfc6de1e1e47a00 (was sha256:aafe63615a094044701efaff9d26d0bace476fe438c8c9f3dffe2eee04d8a15c)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-15T05:28:58Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.4-fpm-nginx (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:948c0597ff1901294c7d6cefeaab8fd6</id>
+    <updated>2026-12-15T05:28:58Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:90720fc434b11e7d03dcd36ad2e032f02e9dda9024cef24f1d3012d69a0eb9d6 (was sha256:03a8a81f32f7a491a2df12bc0f43c72f6ec7f7a134325163c22e84f39dc2c3a7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-15T05:28:58Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
+  </entry>
   <entry>
     <title>serversideup/php:8.4-fpm-nginx (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:727f204409b4342ec5b2b91681f919b6</id>
