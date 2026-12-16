@@ -3,7 +3,7 @@
   <title>whichphp: all index changes</title>
   <subtitle>The latest changes to the PHP2Shell status of the images in the whichphp index.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:fd2e21aea2cdcac33e0c6f53b48ee0b4</id>
-  <updated>2026-12-15T05:28:58Z</updated>
+  <updated>2026-12-16T05:22:34Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/all.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/"></link>
   <author>
@@ -11,6 +11,223 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>composer:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:c8633f5df57a02d3545cba60f1aeeb5a</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=composer%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:5de7b2b7bf3f041bd4484f86e6da0df4ea84b9bb20da62f19557752b4b4bac77 (was sha256:c73e94fbda1133b3b6d46b19c77f6e99695438f900ae50969df12e19f0159eac)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=composer%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>composer:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5cc4be0baa2eff6a3ad99c91b923c40f</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=composer%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:159e21d78d9b308bb1d4a59aec712f570af79d25390a78612234becc7ac9baf6 (was sha256:5dc461aba3e21194ba6ed39bbe23044899786e4831c4d2a1d03b416b27e93317)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=composer%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:11-apache (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5bb3d4fb990315a1397a6d6c111a26fa</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8215cce63c9476c6a5abd6335ba08537a65daa616c942fb620fab04dda2255f9 (was sha256:12d892a3fa1a3bc42e79351008016d8db33910d993406dcea4b5c2d07a3d29f1)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:11-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:9cc0e03afc0aa92b35dcc58d679665b2</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:cacda8f14500b763f7f95bbb0bfa1eba46f9612996a048336b3301cf3a0e4e38 (was sha256:8352d08950a4902d988715b7a652113e3ec754439f89479110131635cb440b42)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5c64c918b598f1eb9793c1d7a976748d</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:0866956aba5c30b0f6082b348c2fb2082b3d596764efa315a813c5ea67cc5119 (was sha256:b32234eb6277e6570b92e1ae0570098421cfa6a384c49c821d266eeff0e1fe16)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:00c5031278328d6f6d0c40aacd2c6d42</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:911695e9668a952e99004aa4216ad401e36d2f43927bd6066887df7c3c2cf62c (was sha256:7b70cdd52c30b53eea4262e74eee7329d971910921c932eb57ca1886210ede18)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>librenms/librenms:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6c79ad4627338162ee54b12207ccf6c7</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ef42a273c89562db4518af802e2cbafbf9e75f768db44b5f9a8dadb282b96cf7 (was sha256:80d25b6788efa9fe2c1c6eefc57e5d08c1657c940addbcfb5d4a8b91c0144385)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>librenms/librenms:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:8187cf20edff7b9d16f6ce78493d7880</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a94df299b44ab857503b0f7d201330d8b93e19e21faa608f93f14f7e512784ca (was sha256:260b712ac24a4f171ff092c14713aee23b362fc8b38e46adf0197f863aa6b330)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>linuxserver/bookstack:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6ff1443ce2c78440427dc818fb668a53</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:793ec801899b13441377578f90c6f1fda5a04398353df19235bbe969aa886630 (was sha256:14c983f4406c88bded455cb99551c9228de6f181f937448ca202f0890ae27312)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>linuxserver/bookstack:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:625b01b7b7395b830cc47cbf7101c3e4</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8efecb630d1486eda1ac6b91dd2cd3b80327a9479b0306e94ef810db43939344 (was sha256:31045c6624049974114aea7263cf9dfd9a4f7858951b0319998d58a34de14e42)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>matomo:fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b64daed9519a2e1a745613ae52e2a970</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=matomo%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:3139ffb5bc1c429804d7db69cc5fbabd8faf8488a155b07d0f2c779fbe004cf0 (was sha256:e520216365a7eea2a51c1f77e2f7b9115a7d100b9b9bac61bfb49c813d5fde1f)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=matomo%3Afpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:8.2-fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f118eac32a83d96236e08f331ad0aaef</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.2-fpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:99f0edc6c0fcc7cfc52ab2e5c0827023a8a4895559603ac0fb8b535db35134e5 (was sha256:4f9e3cece37de20d3ecc65cf04ad65bbde3d92bbd1481db3051715e5b2222d38)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.2-fpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:8.3-fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3b4d2a575a70cdf1b3ca5c8c934256e7</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.3-fpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ffdad7ea67b55688c30591879d34e598fc0fd1388f8ca78f7dfb45aed91ab04d (was sha256:4502dd7036a3a97f2713676c484289172878c0e0433cf2c54bbaf1b4d0e5fd15)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.3-fpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:8.4-fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fbd56a0745338200775eeb67c5cea2de</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4-fpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:98b67b51ecdb5c7489db705f26f3bcd6be23cf75b0af121976a125b6a42f7b27 (was sha256:688174798a349ab2d32b37b2cf8576d392f8508bfb7405abbdb4fcd83df0ef2a)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4-fpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:8.5-fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:55e08d0ae0c1071229e36cc08332cf86</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.5-fpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:7e563b40a74a62de97d1f534a28d96825a94f81c60ec09e34ccec52f5a94fdb4 (was sha256:f1b6f37e2046602c063b4037d310e2c2892871be6c420ab2381dca97366a20da)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.5-fpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:9836bfb90dc2c97338700e67dad2d698</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2ac6d11f94cffd70067476bacc8e1413da75289c5efc2df74f08ddd6f28f0bff (was sha256:e7d01a495e0af673aa268688fa6cf71081c4cd19f9a3182094227bdb8b6be58d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3Afpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>phpmyadmin:fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:20d5aa794c5f925ef1bc1f2ec0e7b107</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=phpmyadmin%3Afpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:45f60cd73fcd363b8ae418a32a2679109e0ba81268e8792d8b54da89a4c1797f (was sha256:b428758ed38259a3c1a0366cd33723d601b270e057062c4bc993772c21915e77)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=phpmyadmin%3Afpm-alpine&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.2-fpm-apache (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:ce18443cdcf0cf7a9b1bdab05b461c9f</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ef971809b97af830659776bddedf703201cd5dc2ca0d9d644e19e530b32e591f (was sha256:6b6cdb189afca2468581214e5b5840eb111df4c458899cbba03b82703de3f175)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.2-fpm-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e16fd0bcd3cb11dd8cd40db190678ab4</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:411e56bdbfd3467d039073bd2d279249fcd173a2171a8e91340bdf9c172e01ce (was sha256:0f3e0560a6a737a63b6239ed89521e67ec5a15102d937b57a40a10f78f7f1252)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.3-fpm-nginx (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:81f0a2e80c567b7817c3f67f22677ea3</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2f25591be5ce1a51370c20cd3c39b1591ec195023fd14dd154424ad9b1d641c0 (was sha256:0aa4a892559a6d23997e405a8ec72c716c8335680562ae4e68e6b913f686f131)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.3-fpm-nginx (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:007cd7dd492d06baeaa5d66815d1131a</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2458e496950f9235b632bc9e7dbc0221aadd6f4440bbcbb9be71239776c4b8ea (was sha256:22439b3a84c2ee890dced46ae9089fba0a7c2405907cee6d14e76b072a10135c)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.4-fpm-nginx (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f93234730bfde2ee634f1ed797dc7495</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:c2ba027be8237ac4ebc28aacc3d77ee1d9049ca8518549ed139458dd72b19a6f (was sha256:7d86a01559a2c0a4df3eaf5e4277b7d2b2920b834c9bd807fdfc6de1e1e47a00)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
+  </entry>
+  <entry>
+    <title>serversideup/php:8.4-fpm-nginx (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e17ce163617a90e0fba0a50abdbefebd</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:692074696c36ce57b2df405b1e8911018c92f384ee3312eb6d8f0347cbfc1a77 (was sha256:90720fc434b11e7d03dcd36ad2e032f02e9dda9024cef24f1d3012d69a0eb9d6)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
+  </entry>
+  <entry>
+    <title>snipe/snipe-it:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:ba4d02d7231b1fe53db47f882b2f926b</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:baf7320dbccb570566dc1613346661ace155d97e5d38f3ebf272ae9732e556db (was sha256:204b2f22db7759caa47fa9691597373f61b5d380aaf56ca3935247c243c68f8c)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>snipe/snipe-it:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a94f9c699bc60e14ff0825ef4f33e775</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:6eb2d3ea334394a310b99de1ab788e93dca3aad2dded0c51474010432db28d4f (was sha256:058b21a36c3f722c0ae272030e6c983e769f4c5dafe6c61904302892c6724bbf)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-apache:8.2 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:caf44621e4d641416f7502bb52009bc8</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:02cea80519f537f518fcd9fc9b747faf90def56942b81d43b3f213499d0ac506 (was sha256:245e0a46bb18eb3644fdcc86a3917f387f12b33cd3308ef7d46986c1a412739d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-apache:8.2 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b5c5bea0ede61aa3342b9fa84a8936fc</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:84e80728683962757110b7b6e45311548803aa264908865db87bc2b4336535b3 (was sha256:e8043613dc0c17cafd3f5b1f5937842f6e6f837ab3ae758d4ba4e7018bc95aa8)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-nginx:8.3 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:ba9d1eb0189c57f8dac84cfee0c251b4</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:717141b462d115d24cf207d87471ee1e7ed028659b81b40f0f92733aa6da16e2 (was sha256:1fb638f08f75cddb1b05437dc64f74b8ea527ea8c37676102c1c5b483ee1a00d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-nginx:8.3 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:c4b3194c0ec8203782fd9c849c231995</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:0010f6459a24bf432dac962d657a58d5934fa252fa697613dd74aa76ce425534 (was sha256:09066191a808fd35fc638d476fbda6cc578a5f985bb8d6cd358f9af784915863)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-nginx:8.4 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a8ffcb7e531835bad2541521d73eac03</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:af9d88716922f72733204f1efbf65e9cc2ee87c6d9335c98569211d324e314a2 (was sha256:1e71a563fb99b6f1f3a3f4b0cfb69b79c1821940f1fade215f5ad8081b33625f)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-nginx:8.4 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:acdc1c1934be79548a754ba87afc922b</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:cf869a84ec62cbfd8e54257ce7d4df85229ca28db524ced44336c2463116d5af (was sha256:146c10140ea99294a19c1d4b586a3d7fbe99d42a6a19fd13795b97d5a554c225)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4&#xA;</content>
+  </entry>
   <entry>
     <title>kimai/kimai2:apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3d80163ca32254591b4e51584a2b5ec2</id>
@@ -493,222 +710,5 @@
     <updated>2026-12-11T05:26:39Z</updated>
     <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
     <content type="text">Status: no action needed.&#xA;Image digest: sha256:2dfc47c3c6bfb13f674a5f177b68f4adc77100d39555b341ed1b8837a977875b (was sha256:689eebcf2dcad570c9ad28378984fb81134b77dc78eaa1b45b79a4a220046c38)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-11T05:26:39Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.3 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3be0afed8a2f52585de8be31106dde33</id>
-    <updated>2026-12-11T05:26:39Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:75c755ea4185a5329875f1d78df8bdfb48a479ac0dcf613bb076cb7fd32ebcce (was sha256:f6908d5dc86df9849e501a0404e3be3b45f99b031975fb5ad4118574294bb57f)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-11T05:26:39Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>drupal:10-fpm-alpine (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:daa16ad3500a2c3039d08ad77f2072e3</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A10-fpm-alpine"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:0a3efbc893e990a36dfb46d587350314324a68b854ae931735455415ec87f4cb (was sha256:ee59a44df6a8bf80feeb324b6e278527e860c4260e8fdc3ec7a8bcf36b07d66b)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A10-fpm-alpine&#xA;</content>
-  </entry>
-  <entry>
-    <title>drupal:10-fpm-alpine (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a951a618aa42b83b317234aa617b0a05</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A10-fpm-alpine"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e0a3ebd150a74c0242c56c3cb4edf6274af7924b6e46922b92fee4e00f5b8f8d (was sha256:e42211aa3669b30798ad0fc1539584ff4208d386abb19523e89229e479514675)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A10-fpm-alpine&#xA;</content>
-  </entry>
-  <entry>
-    <title>mautic/mautic:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:34b65cf5d6f3fbae3d2c91b8d001710b</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mautic%2Fmautic%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2d33fd647147bd0f6f650e70e7d1d433e5c25d1849fb38f187c7fc3a346faf1b (was sha256:747fb7adc4b3bc1b07ab6c645cc14b4c13915ae300f4214aeb39e4ab7aa454c7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mautic%2Fmautic%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>mautic/mautic:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a4aa266e545e4bb48ed76a4c810b13d0</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mautic%2Fmautic%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:b1d267e49078f7986bde6f25cabc8fe3acc710441d6864fb55466d151d9aa9a4 (was sha256:0e13537e040bafeab119fccfbf3a6ef07808e3d8f8241e6602a3ca31373cec44)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mautic%2Fmautic%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.2-fpm-apache (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:2e8eb57587ecef4fbb15be251a2a2752</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:be8326ed525646885ed6edd268623f7e98ab7a6ec780deefd3540ea25f74aa15 (was sha256:577b5bda7902256e2fe8d7aae2aae71b852252951fd17d2fa5c17386abbcb34a)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.2-fpm-apache (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:d9767216d3e20800ebe3da6257984a02</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:b44043d5ebe51691b95221062acb453ea0ae325d18caebb8ad34e218bf51964a (was sha256:a1bd1a9998c9fd70a47f9dd36b19c68abe20b05607050e11c7efadf772146f71)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.3-fpm-nginx (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:56dbd8a6f1f145843583970bd7bc3be4</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:4619a6e03a0d529ba868b0c3a93566b90d3ecf9e937f8bae65e1fff27464f54e (was sha256:4e668d7049b920d584d4eed22e11884dfcb45672ad3293af7b133ff48f481bd9)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.3-fpm-nginx (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6e4c4e6204c0f23bb8965cf24b96ce1c</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:60b28daf3e341488282fce52a190fce0b475014a56e5b068a3203511f51e36a4 (was sha256:16382a59ebee683c852c3946208d83fdb932ed08f6773959d340ee8bbfcde4bb)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.4-fpm-nginx (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:727f204409b4342ec5b2b91681f919b6</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:aafe63615a094044701efaff9d26d0bace476fe438c8c9f3dffe2eee04d8a15c (was sha256:99c67aad5303263d5d0a4246635e6ef337da5b4907496839ed4f46d1e8cb058e)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.4-fpm-nginx (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:44d79d67cd0c6034df6183b04659f2ec</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:03a8a81f32f7a491a2df12bc0f43c72f6ec7f7a134325163c22e84f39dc2c3a7 (was sha256:70c65a9a701109b96dc52e2c1126fa0fb7b42ed928fe96a036f9968fe046e244)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.4-fpm-nginx&#xA;</content>
-  </entry>
-  <entry>
-    <title>snipe/snipe-it:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:69ae2c9f77949ac412308529b76b3df5</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:319f96de83a5230dd0b2a0aa83fc6f7ebff90d5d82f71518dba1bd8af40ef59d (was sha256:da11db7c7181120b4cde8cfb91ce99f8959870359f6e0e9222a42270112035f1)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>snipe/snipe-it:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4c8404e8f74cfe20585787ea595431af</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:3b6ae70d35580407b9d6672609823a040021a2b24873ae7c71ce1eb81e983022 (was sha256:e71e06ae445699e62c2c45d4993961c43fcc80a2d4bb690772750fc478a10392)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-apache:8.2 (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5f0c5c4d1b105a3fe0ff6165a0be44fe</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:dfb0ebbb118ba0e6d6c1fcfdd120c1f2580b7edee6a4568e5a310ba2e952fd59 (was sha256:1f3ad8dfe2cba7b058154037f0366c92377ce320cdc220fbc7c4908d15c5d1ce)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-apache:8.2 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:663505c5ee19f47cb81076a9817a6ed7</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a85800f166769854c08f264696bfbae4300acfdbe47d029c52f4b911d62c6556 (was sha256:ae51444a87b369366f15c6ab8afe44db6b43a2c3374b4a0f3a60606fc5940558)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.3 (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a47bd8350124e7d9d06c420c1dbd67ad</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:689eebcf2dcad570c9ad28378984fb81134b77dc78eaa1b45b79a4a220046c38 (was sha256:c5d571b40b6a2c890cec795dc0b0dd363a3fafc5d3f90ec85c0bab12a1dc565f)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.3 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f7788f26ac5a97f4da066cd0b7946771</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:f6908d5dc86df9849e501a0404e3be3b45f99b031975fb5ad4118574294bb57f (was sha256:ae79cb45264a3dc2abe7fc024c9c0d33d2c58505fd10f56563103d8c5eff53e6)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.4 (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6d9959e72aa09e355deb630ebcc0be7e</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:f687a0497fc13bc92e1558276990853a95d66d928c13aaa67b7806ea3366874c (was sha256:2e2e2bad9ae15ddd5c38ea739da01d4e66d4b4d1060be25d6d5cfc1fedd502a1)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.4 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:138e58a4c11c29a72ae1aade025260e3</id>
-    <updated>2026-12-10T05:28:19Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:217dfaa9a162a0607d412eb574e34d23e9e89a75c938cb782b645bc672180015 (was sha256:e847af0dd83f04ce52d03dea592128f156d4638202225ad194398e9a64233c8b)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-10T05:28:19Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.4&#xA;</content>
-  </entry>
-  <entry>
-    <title>adminer:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b64023fac0236b88b964ad1db0c03290</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=adminer%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:bcc79c5da106063ed1ffa7ad41c4bd823d31f2402fd3d33b31e94f278dfcdf74 (was sha256:c16bdd725ac94da0ff10b1fbf7a2ed0962be96e1724d368589232756ac788b4e)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=adminer%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>adminer:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3e76b399b36dbf7b620aee90ffa4facc</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=adminer%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:101ee4f023ca469d31c9030110c7f0e69ae88ee26005f176df0bebf1b7ae0c08 (was sha256:4c0ab7d81170199a41b2b7ce30732b4d95e611c5f954ed1bd18329c5bf7ed9f7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=adminer%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/bookstack:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:d04c5caaebadcda8c3e42ebaf56b71e8</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:14c983f4406c88bded455cb99551c9228de6f181f937448ca202f0890ae27312 (was sha256:42ac1628b0a4db8b3915773e875d1e82506a0fb4f2aa35a286f3bf5b1f7e17ce)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/bookstack:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:64f7d046f8e9076127192d30114f27ee</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:31045c6624049974114aea7263cf9dfd9a4f7858951b0319998d58a34de14e42 (was sha256:a52d71cc55c1baf0506d03749329fd9431970d832168e3aa88d40a6849cbd677)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fbookstack%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/dokuwiki:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a1acc2325125d45eec61a08120f93d6c</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fdokuwiki%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:fd559bca823810c2187101c75122b76306224a1413402d1db434d85244f7ad71 (was sha256:073f31de4934d133873c2aa5d9a9b86da89bae3a18a2c419754441b6bf469640)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fdokuwiki%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/dokuwiki:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:d7f9fc294e389e0115777a425241c081</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fdokuwiki%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ae62f9c704ffe0b4d95aa4d9f92e8d17a714c3f1745df9cd21a7b97e29aed127 (was sha256:338add0bd9f8c4460140e4086523dc3348cd2228b38cb69d4166c7744e25a6b0)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fdokuwiki%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/nextcloud:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b0708ff3e134bb180bff27578a5003fa</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fnextcloud%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:d3773e1e45d4883dc01baad716ada38e4be92916e1b00ab6ec9bc412e0373d9e (was sha256:7adaa7f81dc8f2a8173ca35106839c748259355f9363799ad2faeb11e912a823)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fnextcloud%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>linuxserver/nextcloud:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:969cb431639c77b517dfddfb55638309</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fnextcloud%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:936d7374fc32bd213370d4b69547ddd5a1f4e19cd08dd4e0c96bcfacfa9b2968 (was sha256:72f3436f450b71485c9d436284136e3c398c5e51aea6a79cff15c698d21b8b45)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fnextcloud%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.2-fpm-apache (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a0497a86d9ba024c25ed109986629b3b</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:577b5bda7902256e2fe8d7aae2aae71b852252951fd17d2fa5c17386abbcb34a (was sha256:ce9f68f31b90c0942fbfc0b973b4f369e90fe7790e94e4c2dab8d18fc9474c84)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.2-fpm-apache (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:1744e6a6f99a227af149a5c3d926dd8a</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a1bd1a9998c9fd70a47f9dd36b19c68abe20b05607050e11c7efadf772146f71 (was sha256:692dd36ac2bd1923c41ee4c94a78d34be0312ba342c47472da020b0dd759d1c7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.2-fpm-apache&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.3-fpm-nginx (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:917a1af9924b063683b1bbdbb5876734</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:4e668d7049b920d584d4eed22e11884dfcb45672ad3293af7b133ff48f481bd9 (was sha256:a283708e3718c4af3ff3a3e6f3e201d202f15833597cd8e57a2fff22f0f84fdc)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
-  </entry>
-  <entry>
-    <title>serversideup/php:8.3-fpm-nginx (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:731267ffe23a963e700cdc8f264df6c2</id>
-    <updated>2026-12-09T05:27:12Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:16382a59ebee683c852c3946208d83fdb932ed08f6773959d340ee8bbfcde4bb (was sha256:b8aa4be78aa6f5b6dfd7e5be567dd2596334bf7dd193dd7cdb70db06257543db)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-09T05:27:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=serversideup%2Fphp%3A8.3-fpm-nginx&#xA;</content>
   </entry>
 </feed>

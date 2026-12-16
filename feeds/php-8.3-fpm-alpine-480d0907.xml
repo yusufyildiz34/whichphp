@@ -3,7 +3,7 @@
   <title>whichphp: php:8.3-fpm-alpine</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of php:8.3-fpm-alpine, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:788678dc73f1905c0c1b2fa2021e8bea</id>
-  <updated>2026-12-08T05:23:46Z</updated>
+  <updated>2026-12-16T05:22:34Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/php-8.3-fpm-alpine-480d0907.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.3-fpm-alpine"></link>
   <author>
@@ -11,6 +11,13 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>php:8.3-fpm-alpine (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3b4d2a575a70cdf1b3ca5c8c934256e7</id>
+    <updated>2026-12-16T05:22:34Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.3-fpm-alpine"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ffdad7ea67b55688c30591879d34e598fc0fd1388f8ca78f7dfb45aed91ab04d (was sha256:4502dd7036a3a97f2713676c484289172878c0e0433cf2c54bbaf1b4d0e5fd15)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-16T05:22:34Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.3-fpm-alpine&#xA;</content>
+  </entry>
   <entry>
     <title>php:8.3-fpm-alpine (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:7a0b2c6de11609556374edc38eb0eacf</id>
