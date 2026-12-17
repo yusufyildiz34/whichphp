@@ -3,7 +3,7 @@
   <title>whichphp: drupal:11-apache</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of drupal:11-apache, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:5b78c2c4a36623d5b3f4e3db7761dac5</id>
-  <updated>2026-12-16T05:22:34Z</updated>
+  <updated>2026-12-17T05:21:08Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/drupal-11-apache-02743db1.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>drupal:11-apache (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:89ba1d9656a6e0c9098bc81ef0a6b810</id>
+    <updated>2026-12-17T05:21:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:b4db552c77754a8468fc00ee15455b54133cc8a8011dc7a67fd03705f503308c (was sha256:8215cce63c9476c6a5abd6335ba08537a65daa616c942fb620fab04dda2255f9)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-17T05:21:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:11-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:834f86b96e02425e4089190a866e0f69</id>
+    <updated>2026-12-17T05:21:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:28ff649ef7b846a30b7bcfd163dcca95cbb5556645400141fb430478256e6363 (was sha256:cacda8f14500b763f7f95bbb0bfa1eba46f9612996a048336b3301cf3a0e4e38)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-17T05:21:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3A11-apache&#xA;</content>
+  </entry>
   <entry>
     <title>drupal:11-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5bb3d4fb990315a1397a6d6c111a26fa</id>

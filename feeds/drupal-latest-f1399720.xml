@@ -3,7 +3,7 @@
   <title>whichphp: drupal:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of drupal:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:6d6f1e298f9bbabfcc88dc76f51ca5fe</id>
-  <updated>2026-12-16T05:22:34Z</updated>
+  <updated>2026-12-17T05:21:08Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/drupal-latest-f1399720.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>drupal:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:0b29d6f3cc29d178ece787bd3cf8c822</id>
+    <updated>2026-12-17T05:21:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:6b9eeec038ac848ec7121926c8bc09e9a38437037d299af3cf0558aa42d99ca5 (was sha256:0866956aba5c30b0f6082b348c2fb2082b3d596764efa315a813c5ea67cc5119)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-17T05:21:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>drupal:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f47aa5df4afeca0605a393145664507a</id>
+    <updated>2026-12-17T05:21:08Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:350d71ab29732d4185660871d6cd9a944132d2569248a80c391721bd66298eae (was sha256:911695e9668a952e99004aa4216ad401e36d2f43927bd6066887df7c3c2cf62c)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-17T05:21:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=drupal%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>drupal:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5c64c918b598f1eb9793c1d7a976748d</id>
