@@ -3,7 +3,7 @@
   <title>whichphp: kimai/kimai2:apache</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of kimai/kimai2:apache, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:fc6e2c150631f22cdc3d39e15ea58177</id>
-  <updated>2026-12-15T05:28:58Z</updated>
+  <updated>2026-12-18T05:22:31Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/kimai-kimai2-apache-52c37aaa.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=kimai%2Fkimai2%3Aapache"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>kimai/kimai2:apache (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:cee0ded75bfc802e823f405249e93aa9</id>
+    <updated>2026-12-18T05:22:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=kimai%2Fkimai2%3Aapache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e9fe2b6c93faf23ecf76f0043bd9b5128bb615bab10f7a52c36d3ba3c1cbce5d (was sha256:3e5e202098b715fa26f9e14d05478cf6a81d81cb130c25bd36aeef9c03ddca98)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-18T05:22:31Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=kimai%2Fkimai2%3Aapache&#xA;</content>
+  </entry>
+  <entry>
+    <title>kimai/kimai2:apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:acf1be2d3fd7094c40e95b752aff3087</id>
+    <updated>2026-12-18T05:22:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=kimai%2Fkimai2%3Aapache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:11317d322662fd56819340981096eb77c69cc5ebcf4067670099cb1ee96472bd (was sha256:cd5d537522e36c7e3349cd8dc5bffeb503397743198eac20931c857b1c535f17)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-18T05:22:31Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=kimai%2Fkimai2%3Aapache&#xA;</content>
+  </entry>
   <entry>
     <title>kimai/kimai2:apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:3d80163ca32254591b4e51584a2b5ec2</id>

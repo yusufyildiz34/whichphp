@@ -3,7 +3,7 @@
   <title>whichphp: mediawiki:1.43</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of mediawiki:1.43, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:90b90101018702e5c8d181d4c3482d60</id>
-  <updated>2026-12-17T05:21:08Z</updated>
+  <updated>2026-12-18T05:22:31Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/mediawiki-1.43-f1acf3ff.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3A1.43"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>mediawiki:1.43 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:2c5bd6ac5e2e01a6c738bc3fd15de92d</id>
+    <updated>2026-12-18T05:22:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3A1.43"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:a37ad8e588675b66c7f05227a35f0a6fe1624eaa80958f0227b41568408ed8b5 (was sha256:4f00b6e8ca503042d14b37ba110f695c793cfe7e941c8cf11bc6ff3f2ad8394d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-18T05:22:31Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3A1.43&#xA;</content>
+  </entry>
+  <entry>
+    <title>mediawiki:1.43 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e8d089451b0947e2388f60875d084418</id>
+    <updated>2026-12-18T05:22:31Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3A1.43"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e9778c2f008bd5776a85fd94813b976cc3869ae1d1f9542e38cf5556293016b0 (was sha256:08a0c6465cf6ddc0c1f81c396c77be0c61064b4484da2f2420e75320bd5e5df6)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-18T05:22:31Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=mediawiki%3A1.43&#xA;</content>
+  </entry>
   <entry>
     <title>mediawiki:1.43 (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:eadb6ee7b368bf56b3ce7bd0210acdaa</id>
