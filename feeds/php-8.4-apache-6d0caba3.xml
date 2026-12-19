@@ -3,7 +3,7 @@
   <title>whichphp: php:8.4-apache</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of php:8.4-apache, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:8d71a3918c4844ddfa4423fa115007be</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-19T05:23:18Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/php-8.4-apache-6d0caba3.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4-apache"></link>
   <author>
@@ -11,6 +11,13 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>php:8.4-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fc4fa00e25fbc667bca3fbc590dae0b2</id>
+    <updated>2026-12-19T05:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:eef9e11bcec300c316b64b67ff1a2a8a1bceaeb347d821737db97d355b27b5f8 (was sha256:50031d5617417675750aa41b730d44c22a0c83cf90c0765fc6a0589f17227961)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-19T05:23:18Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4-apache&#xA;</content>
+  </entry>
   <entry>
     <title>php:8.4-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:58c436971c5e425523ae2c90b060f767</id>

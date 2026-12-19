@@ -3,7 +3,7 @@
   <title>whichphp: prestashop/prestashop:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of prestashop/prestashop:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:0603792fd7f343426ad15fed22555826</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-19T05:23:18Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/prestashop-prestashop-latest-99df5935.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=prestashop%2Fprestashop%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>prestashop/prestashop:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:079afdc4d7c2f49b184f8cf23585853f</id>
+    <updated>2026-12-19T05:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=prestashop%2Fprestashop%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8b988bfe397b8af2892123c7813d8a7765ace746621e43899fda93ca8ef00431 (was sha256:aa0bcc6a5afd4216b7288ae4dbd8970d8757461cde8f210c524d4a107f059863)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-19T05:23:18Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=prestashop%2Fprestashop%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>prestashop/prestashop:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fc389ebda06b51c255de22b9cbad9332</id>
+    <updated>2026-12-19T05:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=prestashop%2Fprestashop%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:498ea4204867c707643b1675642a8cf1063e713cb21efad97594eea723c8fd7e (was sha256:ef9154864129140d1dac46b4f7986473617228b2226b5228a299ce7ee1e67b57)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-19T05:23:18Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=prestashop%2Fprestashop%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>prestashop/prestashop:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:ab692382d2b9beaf12d00fe9cfa13515</id>

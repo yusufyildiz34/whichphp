@@ -3,7 +3,7 @@
   <title>whichphp: nextcloud:32-apache</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of nextcloud:32-apache, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:8faccd09a3880318648ae1ab21e3d4fb</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-19T05:23:18Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/nextcloud-32-apache-8d1bb2ba.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=nextcloud%3A32-apache"></link>
   <author>
@@ -11,6 +11,13 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>nextcloud:32-apache (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b11d0b1b2a8237eba8d9365912ee1ee9</id>
+    <updated>2026-12-19T05:23:18Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=nextcloud%3A32-apache"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:ff371990ac5a881fe43ed8ff2798c5c44e5fd82fdded37527db164ada9cb7bd7 (was sha256:64a27323ee18ebbb9c1d269fc91ace8b8690fa38049c567d1684eaac60f2573c)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-19T05:23:18Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=nextcloud%3A32-apache&#xA;</content>
+  </entry>
   <entry>
     <title>nextcloud:32-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:2dbef6cfcfa120bdff427ed88ecea933</id>
