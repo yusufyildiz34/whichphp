@@ -3,7 +3,7 @@
   <title>whichphp: monica:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of monica:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:f0f6bdb2e34409306188c16e62be8054</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-20T05:22:55Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/monica-latest-50d0b98a.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=monica%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>monica:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fb6a999a3178a9070a7d38f715e12761</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=monica%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e8727399e0d461a826152ac5b58a844ff848abe46b5fa53544c412b768b6160f (was sha256:92d250539b97ee3dbe3ede4ed7197958c1aa6a4f70428f0f3243f59544b939c9)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=monica%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>monica:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fd93a72244ba8d1fb1a5425eab4f1f7c</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=monica%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:303bd32f29f9756a9acef0b339463454e601ba1d0382fda04c9c27ac284a2181 (was sha256:a89087cf68f3fd4a65142d66d0eb53a057ae0ddd873f7bc605fa3b1a755e7b12)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=monica%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>monica:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:49ea438fce01b1b9a4cd207929a3d752</id>

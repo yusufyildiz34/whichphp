@@ -3,7 +3,7 @@
   <title>whichphp: wordpress:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of wordpress:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:dfeb55bb53fad3013c620578c797686a</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-20T05:22:55Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/wordpress-latest-6bac38d6.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>wordpress:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:95a025c980d1e9a1d3190cdc91bd5ba8</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:71ccb7bfefe5f619dfc6180cb5b4ac4815bc76c039207ae12554ae6e06b94493 (was sha256:d68beadff0f87b4ce51ce3ad4d26d4288b4d205c65c4999b0335cce57de0e6c1)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>wordpress:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:7ddfef89cf5f073c90888c81f6d7f3c8</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:7b98eabc10a6f61b9e03ba1cdf591333acbd14240da8a392bde9360a943ed7bd (was sha256:0d61aca1ac130e30525ecf9270172f7b9dfd760b7bbe04f7f61f18922e6d61c3)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=wordpress%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>wordpress:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:d2808445b8a8f9870f41a21817f9532c</id>

@@ -3,7 +3,7 @@
   <title>whichphp: yourls:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of yourls:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:fa0a56a5de7b4b769df29d6f4e193f9a</id>
-  <updated>2026-12-18T05:22:31Z</updated>
+  <updated>2026-12-20T05:22:55Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/yourls-latest-260ac5bd.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=yourls%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>yourls:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5b5ea8428c3eb3f7a428786cb02d9891</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=yourls%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:519a41ea99527860b430b78042f4778489cb9d2dcf60a7282900926c621a9a0e (was sha256:ea239d8c2578d145e881d115b2af81c2b34d497390ce06a7bec79027e1e17fb9)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=yourls%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>yourls:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4c8ed97cd2673f1c6bd5922101f63543</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=yourls%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8fd75eea8003688f042f9f488581e887729ea6aa5e98582e3a7993fbd08f83ce (was sha256:85c227206d22c99def398a7e2b0636af48dcf19b4bf9269d7a8b40cbfde8428d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=yourls%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>yourls:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:42ffe6ae7feec0565ad02da8e7be73cc</id>

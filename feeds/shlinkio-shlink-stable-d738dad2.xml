@@ -3,7 +3,7 @@
   <title>whichphp: shlinkio/shlink:stable</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of shlinkio/shlink:stable, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:3d44e2ea2e59c451675ac5fd176d6fb4</id>
-  <updated>2026-12-13T05:26:26Z</updated>
+  <updated>2026-12-20T05:22:55Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/shlinkio-shlink-stable-d738dad2.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=shlinkio%2Fshlink%3Astable"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>shlinkio/shlink:stable (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:5ff6491f810a3b21762fa4965046e4ea</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=shlinkio%2Fshlink%3Astable"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:3149bd85b0f1fe4bf7af930ad7e2cab3645b0445b5ce5f3aef99edf41e9e1ecc (was sha256:90aaa9c2a06f3ca5931877e7517dc0315a6b20e6779de4e0baa54a63c8add423)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=shlinkio%2Fshlink%3Astable&#xA;</content>
+  </entry>
+  <entry>
+    <title>shlinkio/shlink:stable (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:83d70bf04e9435dd5c0b3adba6f8d24c</id>
+    <updated>2026-12-20T05:22:55Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=shlinkio%2Fshlink%3Astable"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8844089b6b62d2218f7632d5e6a002502311e6db345982a3aaba26170e557465 (was sha256:11afc6daee11bb8ef4e163b38c2b27fe44366af498425772989b3bf2ccb10ba5)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-20T05:22:55Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=shlinkio%2Fshlink%3Astable&#xA;</content>
+  </entry>
   <entry>
     <title>shlinkio/shlink:stable (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:936d42081c7767990a6aa36cf71e473e</id>
