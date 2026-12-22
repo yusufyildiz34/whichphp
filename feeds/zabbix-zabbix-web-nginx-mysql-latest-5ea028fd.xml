@@ -3,7 +3,7 @@
   <title>whichphp: zabbix/zabbix-web-nginx-mysql:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of zabbix/zabbix-web-nginx-mysql:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:1fd9ee928be483f93d1adeba0a98d61f</id>
-  <updated>2026-12-09T05:27:12Z</updated>
+  <updated>2026-12-22T05:24:26Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/zabbix-zabbix-web-nginx-mysql-latest-5ea028fd.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=zabbix%2Fzabbix-web-nginx-mysql%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>zabbix/zabbix-web-nginx-mysql:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:2939d858157a3f77dcb85569d9045173</id>
+    <updated>2026-12-22T05:24:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=zabbix%2Fzabbix-web-nginx-mysql%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:4f725977cec69c6cf2c65b047a7f38b03d2d600ae096f2065a6a8ca497601155 (was sha256:14bcc4fb2b3ac298e434dede66148adf5af4de03b66659f3e9fb591334aa68fc)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-22T05:24:26Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=zabbix%2Fzabbix-web-nginx-mysql%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>zabbix/zabbix-web-nginx-mysql:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4731e3cc21c194c5e62ca1e177a51022</id>
+    <updated>2026-12-22T05:24:26Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=zabbix%2Fzabbix-web-nginx-mysql%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:44d935a2f3d4bdf5b0a85699a7edb8f65e884f05e02e945566f5ab405da7490f (was sha256:d5f7f659ace1a03049ca86936909362f6b720e4078390d660d3e147fc6751708)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-22T05:24:26Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=zabbix%2Fzabbix-web-nginx-mysql%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>zabbix/zabbix-web-nginx-mysql:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4b5f767fdae94ffda7ea40b419cd4729</id>
