@@ -3,7 +3,7 @@
   <title>whichphp: librenms/librenms:latest</title>
   <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of librenms/librenms:latest, per platform.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:0b0d722c2c95f519d7cd7d3afed25e3b</id>
-  <updated>2026-12-16T05:22:34Z</updated>
+  <updated>2026-12-23T05:22:16Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/librenms-librenms-latest-8270898b.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>librenms/librenms:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4e556391d46353289e0ad090900d7ffa</id>
+    <updated>2026-12-23T05:22:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:82ba4a7b7ce8ab90c72f30b93442a0a7e808d828fb564737d9933cebde73c360 (was sha256:ef42a273c89562db4518af802e2cbafbf9e75f768db44b5f9a8dadb282b96cf7)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-23T05:22:16Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>librenms/librenms:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:265fdf960f3a2441d24dc39b2bab6ce8</id>
+    <updated>2026-12-23T05:22:16Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:c68b667012180239b89025faa764e550b3327f956c46dd11a32532910a00f9d2 (was sha256:a94df299b44ab857503b0f7d201330d8b93e19e21faa608f93f14f7e512784ca)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-23T05:22:16Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=librenms%2Flibrenms%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>librenms/librenms:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6c79ad4627338162ee54b12207ccf6c7</id>
