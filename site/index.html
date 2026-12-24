@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>whichphp: is the PHP in your image fixed for PHP2Shell?</title>
-<meta name="description" content="A daily, read-only check of the PHP inside popular container images for CVE-2026-109618 and CVE-2026-109619 (PHP2Shell). Search any tracked image to see whether its PHP is fixed.">
+<meta name="description" content="A daily, read-only check of the PHP inside popular container images for PHP2Shell (CVE-2026-109618, CVE-2026-109619) and the session vulnerabilities PHP fixed in November 2026. Search any tracked image to see whether its PHP is fixed.">
 <meta name="color-scheme" content="light dark">
 <link rel="alternate" type="application/atom+xml" title="whichphp: all index changes" href="feeds/all.xml">
 <link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -245,7 +245,7 @@
   <main>
     <section class="hero" aria-labelledby="title">
       <h1 id="title">Is the PHP in your image fixed?</h1>
-      <p class="lede">Every day, whichphp reads the PHP inside popular container images, without running them, and checks it against the PHP2Shell fixes for <span class="mono id">CVE-2026-109618</span> and <span class="mono id">CVE-2026-109619</span>. Distro backports and end-of-life branches are taken into account.</p>
+      <p class="lede">Every day, whichphp reads the PHP inside popular container images, without running them, and checks it against the fixes for PHP2Shell (<span class="mono id">CVE-2026-109618</span> and <span class="mono id">CVE-2026-109619</span>) and the three critical session vulnerabilities PHP fixed on November 19, 2026. Distro backports and end-of-life branches are taken into account.</p>
 
       <div class="search" role="search">
         <label for="q" class="sr">Search an image</label>
@@ -313,7 +313,7 @@
       <ul>
         <li>It covers the image as published. A container you started earlier keeps its old image until you recreate it, and recreating it erases its logs, so save those first.</li>
         <li>Runtime settings can change <span class="mono">session.upload_progress.enabled</span>. PHP turned it off by default in the November 19, 2026 releases, which fixed <span class="id">CVE-2026-115560</span>; a configuration file can turn it back on.</li>
-        <li>These verdicts cover PHP2Shell only. PHP fixed three more critical session vulnerabilities on November 19 and two in its Apache module on December 17, 2026, so use 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or later.</li>
+        <li>These verdicts don't cover every PHP vulnerability. PHP fixed two more in its Apache module on December 17, 2026, among others, so use 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or later.</li>
         <li>"Fixed" says nothing about whether a system was compromised before it was fixed.</li>
       </ul>
     </div>
@@ -331,7 +331,8 @@
 <script>
 (function () {
   "use strict";
-  var CVES = ["CVE-2026-109618", "CVE-2026-109619"];
+  // The index names the CVEs its verdicts cover; data from before it did covers these.
+  var CVES = ["CVE-2026-109618", "CVE-2026-109619"], lastFix = "2026-10-21";
   var SEV = { VULNERABLE_EOL: 7, VULNERABLE: 6, DATA_STALE: 5, UNKNOWN: 5, NEEDS_VENDOR_CONFIRMATION: 4, FIXED_BY_DISTRO_BACKPORT: 1, FIXED_BY_VENDOR_BACKPORT: 1, FIXED: 0, NOT_AFFECTED: 0 };
   var LABEL = {
     VULNERABLE_EOL: "End-of-life PHP", VULNERABLE: "Vulnerable", DATA_STALE: "Data out of date", UNKNOWN: "Unknown",
@@ -475,7 +476,7 @@
   function builtCell(g) {
     if (!g.built) return '<span class="built">—</span>';
     var extra = "";
-    if (g.stale) extra = '<small class="stale">' + (g.namePlats ? esc(g.stalePlats.join(" and ")) + " not rebuilt" : "Not rebuilt") + " since the Oct 21 fix</small>";
+    if (g.stale) extra = '<small class="stale">' + (g.namePlats ? esc(g.stalePlats.join(" and ")) + " not rebuilt" : "Not rebuilt") + " since the " + esc(fmtDate(lastFix)) + " fixes</small>";
     else if (g.since && g.status.key === "fixed") extra = '<small class="since">Fixed since ' + esc(fmtDate(g.since)) + "</small>";
     return '<span class="built">' + esc(fmtDate(new Date(g.built).toISOString())) + extra + "</span>";
   }
@@ -596,14 +597,14 @@
     var stale = vuln.filter(function (g) { return g.allStale; });
     var fixed = tracked.filter(function (g) { return g.status.key === "fixed"; });
     var unk = tracked.filter(function (g) { return g.status.key === "unknown"; });
-    var n = tracked.length || 1;
+    var n = tracked.length || 1, fixDay = esc(fmtDate(lastFix));
     var controls = images.length - tracked.length;
     var text = "We track <b>" + tracked.length + (tracked.length === 1 ? " image tag" : " image tags") + "</b> on amd64 and arm64" + (controls ? ", plus " + controls + (controls === 1 ? " control tag" : " control tags") : "") + ". ";
-    if (!vuln.length) text += "None of them ships PHP from before the fix. ";
+    if (!vuln.length) text += "None of them ships PHP that lacks one of the fixes. ";
     else {
-      text += "<b>" + vuln.length + "</b> still " + (vuln.length === 1 ? "ships" : "ship") + " PHP from before the fix";
-      if (stale.length === vuln.length) text += vuln.length === 1 ? ", and it hasn't been rebuilt since October 21. " : ", and none of those has been rebuilt since October 21. ";
-      else if (stale.length) text += ", and <b>" + stale.length + "</b> of those " + (stale.length === 1 ? "hasn't" : "haven't") + " been rebuilt since October 21. ";
+      text += "<b>" + vuln.length + "</b> still " + (vuln.length === 1 ? "ships" : "ship") + " PHP that lacks at least one of the fixes";
+      if (stale.length === vuln.length) text += vuln.length === 1 ? ", and it hasn't been rebuilt since " + fixDay + ". " : ", and none of those has been rebuilt since " + fixDay + ". ";
+      else if (stale.length) text += ", and <b>" + stale.length + "</b> of those " + (stale.length === 1 ? "hasn't" : "haven't") + " been rebuilt since " + fixDay + ". ";
       else text += ". ";
     }
     var split = tracked.filter(function (g) { return g.split; });
@@ -707,6 +708,10 @@
     return r.json();
   }).then(function (idx) {
     index = idx;
+    if (Array.isArray(idx.cves) && idx.cves.length) {
+      CVES = idx.cves.map(function (c) { return c.id; });
+      lastFix = idx.cves.map(function (c) { return c.fixReleased; }).sort().pop();
+    }
     images = group(idx.entries || []);
     summary();
     render();

@@ -43,6 +43,8 @@ func report(digest string, action verdict.Action, v verdict.Verdict) verdict.Rep
 	return r
 }
 
+var _, currentRules = covered()
+
 func clock(t string) func() time.Time {
 	tt, _ := time.Parse(time.RFC3339, t)
 	return func() time.Time { return tt }
@@ -64,7 +66,7 @@ func TestFirstRunScansEverything(t *testing.T) {
 
 func TestUnchangedDigestIsNotRescanned(t *testing.T) {
 	prev := &Index{Schema: SchemaVersion, Entries: []Entry{{Ref: "php:8.4-apache", Platform: "linux/amd64", TagDigest: "sha256:idx1",
-		ImageDigest: "sha256:img1", ScannedAt: "2026-10-29T00:00:00Z", Action: "OK"}}}
+		ImageDigest: "sha256:img1", ScannedAt: "2026-10-29T00:00:00Z", Action: "OK", Rules: currentRules}}}
 	f := &fake{digests: map[string]string{"php:8.4-apache": "sha256:idx1"}}
 	idx, changes := Update(context.Background(), []Image{{Ref: "php:8.4-apache"}}, prev, f.resolve, f.scan,
 		Options{Platforms: amd, RescanAfter: 7 * 24 * time.Hour, Now: clock("2026-10-30T00:00:00Z")})
@@ -210,11 +212,44 @@ func TestTrackedImageListParses(t *testing.T) {
 
 func TestNotesRefreshWithoutRescan(t *testing.T) {
 	prev := &Index{Schema: SchemaVersion, Entries: []Entry{{Ref: "joomla:4-apache", Platform: "linux/amd64", TagDigest: "sha256:j",
-		ScannedAt: "2026-10-30T00:00:00Z", Action: "ACTION_NEEDED"}}}
+		ScannedAt: "2026-10-30T00:00:00Z", Action: "ACTION_NEEDED", Rules: currentRules}}}
 	f := &fake{digests: map[string]string{"joomla:4-apache": "sha256:j"}}
 	idx, _ := Update(context.Background(), []Image{{Ref: "joomla:4-apache", Kind: "pinned", Note: "Joomla 4 is end-of-life"}}, prev, f.resolve, f.scan,
 		Options{Platforms: amd, RescanAfter: 7 * 24 * time.Hour, Now: clock("2026-10-31T00:00:00Z")})
 	if len(f.scans) != 0 || idx.Entries[0].Note != "Joomla 4 is end-of-life" || idx.Entries[0].Kind != "pinned" {
 		t.Fatalf("scans %v, entry %+v", f.scans, idx.Entries[0])
+	}
+}
+
+// New rules mean a new scan, but no change of the tag's unless its status changes.
+func TestNewRulesRescan(t *testing.T) {
+	for action, changed := range map[verdict.Action]bool{verdict.ActionOK: false, verdict.ActionNeeded: true} {
+		prev := &Index{Schema: SchemaVersion, Entries: []Entry{{Ref: "php:8.4", Platform: "linux/amd64", TagDigest: "sha256:t", ImageDigest: "sha256:i",
+			ScannedAt: "2026-10-29T00:00:00Z", Action: "OK", FirstFixedSeen: "2026-10-22T00:00:00Z", Verdicts: map[string]string{"CVE-2026-109618": "FIXED"}}}}
+		f := &fake{digests: map[string]string{"php:8.4": "sha256:t"},
+			reports: map[string]verdict.Report{"php:8.4|linux/amd64": report("sha256:i", action, verdict.NotAffected)}}
+		idx, changes := Update(context.Background(), []Image{{Ref: "php:8.4"}}, prev, f.resolve, f.scan,
+			Options{Platforms: amd, RescanAfter: 7 * 24 * time.Hour, Now: clock("2026-10-30T00:00:00Z")})
+		e := idx.Entries[0]
+		if len(f.scans) != 1 || (len(changes) > 0) != changed || e.Rules != currentRules || (e.FirstFixedSeen == "") != changed {
+			t.Errorf("%s: scans %v, changes %v, entry %+v", action, f.scans, changes, e)
+		}
+	}
+}
+
+// A failed scan between the last vulnerable image and the first fixed one must not lose
+// the date of the fix.
+func TestFirstFixedAfterFailedScan(t *testing.T) {
+	imgs := []Image{{Ref: "php:8.4"}}
+	opt := func(at string) Options { return Options{Platforms: amd, Now: clock(at)} }
+	idx := &Index{Schema: SchemaVersion, Entries: []Entry{{Ref: "php:8.4", Platform: "linux/amd64", TagDigest: "sha256:old", Action: "ACTION_NEEDED", Rules: currentRules}}}
+	broken := &fake{digests: map[string]string{"php:8.4": "sha256:new"}, errs: map[string]error{"php:8.4|linux/amd64": errors.New("syft failed")}}
+	for _, at := range []string{"2026-10-30T00:00:00Z", "2026-10-31T00:00:00Z"} {
+		idx, _ = Update(context.Background(), imgs, idx, broken.resolve, broken.scan, opt(at))
+	}
+	f := &fake{digests: broken.digests, reports: map[string]verdict.Report{"php:8.4|linux/amd64": report("sha256:i", verdict.ActionOK, verdict.Fixed)}}
+	idx, _ = Update(context.Background(), imgs, idx, f.resolve, f.scan, opt("2026-11-01T00:00:00Z"))
+	if e := idx.Entries[0]; e.FirstFixedSeen != "2026-11-01T00:00:00Z" || e.LastAction != "" {
+		t.Fatalf("got %+v", e)
 	}
 }

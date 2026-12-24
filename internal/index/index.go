@@ -19,6 +19,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/phpini"
 	"github.com/yusufyildiz34/whichphp/internal/registry"
 	"github.com/yusufyildiz34/whichphp/internal/verdict"
@@ -70,8 +71,12 @@ type Entry struct {
 	UploadProgress string            `json:"uploadProgress,omitempty"`
 	Action         string            `json:"action,omitempty"`
 
+	// Rules is the version of the verdict rules the entry was scanned with, a list of
+	// the CVEs they cover. An entry with other rules is scanned again.
+	Rules string `json:"rules,omitempty"`
+
 	// FirstFixedDigest and FirstFixedSeen record when the index first saw this tag move
-	// from ACTION_NEEDED to OK.
+	// from ACTION_NEEDED to OK. They are dropped when it needs action again.
 	FirstFixedDigest string `json:"firstFixedDigest,omitempty"`
 	FirstFixedSeen   string `json:"firstFixedSeen,omitempty"`
 
@@ -79,6 +84,8 @@ type Entry struct {
 	Feed string `json:"feed,omitempty"`
 
 	Error string `json:"error,omitempty"`
+	// LastAction is the action before scans of a new image started to fail.
+	LastAction string `json:"lastAction,omitempty"`
 }
 
 // Key identifies an entry.
@@ -91,7 +98,24 @@ type Index struct {
 	Tool         string   `json:"tool"`
 	GrypeDBBuilt string   `json:"grypeDBBuilt,omitempty"`
 	Notes        []string `json:"notes,omitempty"`
-	Entries      []Entry  `json:"entries"`
+	// CVEs are the CVEs the verdicts cover, for the page.
+	CVEs    []CVE   `json:"cves,omitempty"`
+	Entries []Entry `json:"entries"`
+}
+
+// CVE describes a CVE the index covers.
+type CVE struct {
+	ID    string `json:"id"`
+	Group string `json:"group"`
+	// FixReleased is the day the first releases with the fix came out.
+	FixReleased string `json:"fixReleased"`
+}
+
+func covered() (cves []CVE, rules string) {
+	for _, a := range advisory.Advisories {
+		cves = append(cves, CVE{ID: a.ID, Group: a.Group, FixReleased: a.Released.Format("2006-01-02")})
+	}
+	return cves, strings.Join(advisory.CVEs, " ")
 }
 
 // Change is one line of history: a tag's digest, action or verdicts changed.
@@ -252,7 +276,8 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 			old[e.Key()] = e
 		}
 	}
-	next := &Index{Schema: SchemaVersion, Generated: stamp, Tool: opt.Tool}
+	cves, rules := covered()
+	next := &Index{Schema: SchemaVersion, Generated: stamp, Tool: opt.Tool, CVEs: cves}
 	if prev != nil {
 		next.GrypeDBBuilt = prev.GrypeDBBuilt
 	}
@@ -295,6 +320,8 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 				j.priority = 0
 			case p.Error != "":
 				j.priority = 2
+			case p.Rules != rules && p.Action != noBuildAction:
+				j.priority = 2
 			default:
 				scanned, _ := time.Parse(time.RFC3339, p.ScannedAt)
 				j.since = scanned
@@ -335,7 +362,7 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 		logf("[%d/%d] %s (%s)", i+1, len(jobs), j.img.Ref, j.platform)
 		rep, err := scan(ctx, j.img.Ref, j.platform)
 		e := Entry{Ref: j.img.Ref, Platform: j.platform, Kind: j.img.Kind, Owner: j.img.Owner, Note: j.img.Note,
-			TagDigest: j.digest, CheckedAt: stamp, ScannedAt: stamp}
+			TagDigest: j.digest, CheckedAt: stamp, ScannedAt: stamp, Rules: rules}
 		if err != nil {
 			if msg := describeScanError(err); msg == noBuild {
 				// A permanent condition, not a failure: cache it until the tag changes.
@@ -352,8 +379,16 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 		}
 		if j.prev != nil {
 			e.FirstFixedDigest, e.FirstFixedSeen = j.prev.FirstFixedDigest, j.prev.FirstFixedSeen
-			if e.Error == "" && j.prev.Action == string(verdict.ActionNeeded) && e.Action == string(verdict.ActionOK) {
+			if e.Error == "" && (j.prev.Action == string(verdict.ActionNeeded) || j.prev.LastAction == string(verdict.ActionNeeded)) && e.Action == string(verdict.ActionOK) {
 				e.FirstFixedDigest, e.FirstFixedSeen = e.ImageDigest, stamp
+			}
+			if e.Error == "" && e.Action == string(verdict.ActionNeeded) {
+				e.FirstFixedDigest, e.FirstFixedSeen = "", ""
+			}
+			if e.Error != "" {
+				if e.LastAction = j.prev.Action; e.LastAction == "" {
+					e.LastAction = j.prev.LastAction
+				}
 			}
 			if e.Error != "" && j.prev.Error == "" && j.prev.TagDigest == j.digest {
 				// A transient failure shouldn't erase good data for an unchanged tag.
@@ -419,7 +454,10 @@ func diff(prev *Entry, e Entry, stamp string) (Change, bool) {
 	if e.Error != "" {
 		return c, false
 	}
-	if prev.ImageDigest != e.ImageDigest || prev.Action != e.Action || !sameVerdicts(prev.Verdicts, e.Verdicts) {
+	// The same image under new rules is no change of the tag's, unless it now needs
+	// something else done.
+	verdicts := prev.Rules == e.Rules && !sameVerdicts(prev.Verdicts, e.Verdicts)
+	if prev.ImageDigest != e.ImageDigest || prev.Action != e.Action || verdicts {
 		return c, true
 	}
 	return c, false

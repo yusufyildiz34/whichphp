@@ -19,6 +19,8 @@ import (
 	"time"
 	"unicode"
 	"unicode/utf8"
+
+	"github.com/yusufyildiz34/whichphp/internal/advisory"
 )
 
 // AllFeed is the file name of the feed with the latest changes across the index.
@@ -136,6 +138,10 @@ func Feeds(idx *Index, history []Change, opt FeedOptions) (map[string][]byte, er
 		if err != nil {
 			continue
 		}
+		// RFC 3339 has four-digit years only, and UTC can cross into another year.
+		if y := t.UTC().Year(); y < 1 || y > 9999 {
+			continue
+		}
 		c.Time = t.UTC().Format(time.RFC3339)
 		key := entryKey(c)
 		if seen[key] {
@@ -181,7 +187,7 @@ func Feeds(idx *Index, history []Change, opt FeedOptions) (map[string][]byte, er
 		}
 		b, err := writeFeed(site, file, atomFeedHead{
 			title:    "whichphp: " + ref,
-			subtitle: "Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of " + ref + ", per platform.",
+			subtitle: "Changes to the status of " + ref + ", per platform, for " + strings.Join(advisory.CVEs, ", ") + ".",
 			page:     pageURL(site, ref),
 		}, list, idx.Generated)
 		if err != nil {
@@ -276,7 +282,7 @@ func writeFeed(site *url.URL, file string, head atomFeedHead, list []Change, gen
 	if len(list) > 0 {
 		src = list[0].Time
 	}
-	if t, err := time.Parse(time.RFC3339, src); err == nil {
+	if t, err := time.Parse(time.RFC3339, src); err == nil && t.UTC().Year() >= 1 && t.UTC().Year() <= 9999 {
 		updated = t.UTC().Format(time.RFC3339)
 	}
 	self := site.JoinPath("feeds", file).String()

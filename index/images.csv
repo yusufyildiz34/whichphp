@@ -31,7 +31,7 @@ php:8.4.26-apache,demo,php-official,Exact pre-fix release; kept for comparison
 php:8.3.35-fpm,demo,php-official,Exact pre-fix release; kept for comparison
 php:8.2.34-apache,demo,php-official,Exact pre-fix release; kept for comparison
 php:8.5.11-fpm-alpine,demo,php-official,Exact pre-fix release; kept for comparison
-php:8.4.27-apache,demo,php-official,Exact post-fix release; kept for comparison
+php:8.4.27-apache,demo,php-official,First release fixed for PHP2Shell; lacks the November session fixes
 # WordPress
 wordpress:latest,latest,app-official,
 wordpress:php8.4-apache,pinned,app-official,

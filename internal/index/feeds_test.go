@@ -407,3 +407,18 @@ func TestXMLText(t *testing.T) {
 		}
 	}
 }
+
+// A time zone can move a valid timestamp into a year RFC 3339 can't write.
+func TestFeedsDropUnwritableYears(t *testing.T) {
+	idx := &Index{Generated: "0000-01-01T00:00:00+01:00", Entries: []Entry{{Ref: "php:8.4"}}}
+	history := []Change{{Time: "0000-01-01T00:00:00+01:00", Ref: "php:8.4"}, {Time: "9999-12-31T23:59:59-01:00", Ref: "php:8.4"}}
+	feeds, err := Feeds(idx, history, FeedOptions{SiteURL: "https://example.org/"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, b := range feeds {
+		if s := string(b); strings.Contains(s, "<entry>") || strings.Contains(s, ">-") || strings.Contains(s, "10000-") {
+			t.Errorf("%s: %s", name, s)
+		}
+	}
+}
