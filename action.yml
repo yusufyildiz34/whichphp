@@ -1,5 +1,5 @@
 name: whichphp
-description: Check whether the PHP inside a container image is fixed for PHP2Shell (CVE-2026-109618, CVE-2026-109619), without running the image.
+description: Check whether the PHP inside a container image is fixed for PHP2Shell and the session vulnerabilities of November 2026, without running the image.
 author: yusufyildiz34
 branding:
   icon: shield
@@ -17,6 +17,12 @@ inputs:
     default: action-needed
   fail-on-mitigation:
     description: "true to also fail when session.upload_progress.enabled is on (PHP turns it off by default since the November 19, 2026 releases)"
+    default: "false"
+  fail-on-behind:
+    description: "true to also fail when an upstream PHP build is older than the newest security release of its branch"
+    default: "false"
+  require-php:
+    description: "true to also fail when no PHP is found, for an image that should have one"
     default: "false"
   sarif-file:
     description: "Where to write the SARIF report"
@@ -63,6 +69,8 @@ runs:
         ACTION_REF: ${{ github.action_ref }}
         FAIL_ON: ${{ inputs.fail-on }}
         FAIL_ON_MITIGATION: ${{ inputs.fail-on-mitigation }}
+        FAIL_ON_BEHIND: ${{ inputs.fail-on-behind }}
+        REQUIRE_PHP: ${{ inputs.require-php }}
         UPLOAD_SARIF: ${{ inputs.upload-sarif }}
         SYFT_VERSION: ${{ inputs.syft-version }}
         GRYPE_VERSION: ${{ inputs.grype-version }}
@@ -72,7 +80,7 @@ runs:
           action-needed|unknown|never) ;;
           *) echo "::error::fail-on must be action-needed, unknown or never, not \"$FAIL_ON\""; exit 1 ;;
         esac
-        for pair in "fail-on-mitigation=$FAIL_ON_MITIGATION" "upload-sarif=$UPLOAD_SARIF"; do
+        for pair in "fail-on-mitigation=$FAIL_ON_MITIGATION" "fail-on-behind=$FAIL_ON_BEHIND" "require-php=$REQUIRE_PHP" "upload-sarif=$UPLOAD_SARIF"; do
           case "${pair#*=}" in
             true|false) ;;
             *) echo "::error::${pair%%=*} must be true or false"; exit 1 ;;
@@ -271,6 +279,7 @@ runs:
         PLATFORM: ${{ inputs.platform }}
         SARIF_FILE: ${{ inputs.sarif-file }}
         FAIL_ON_MITIGATION: ${{ inputs.fail-on-mitigation }}
+        FAIL_ON_BEHIND: ${{ inputs.fail-on-behind }}
         CATEGORY: ${{ inputs.category }}
       run: |
         # No -e: whichphp's exit code is the result, not a failure of this step.
@@ -283,6 +292,7 @@ runs:
         args=(image -o table -o "sarif=$SARIF_FILE" -o "json=$json")
         if [ -n "$PLATFORM" ]; then args+=(--platform "$PLATFORM"); fi
         if [ "$FAIL_ON_MITIGATION" = true ]; then args+=(--fail-on-mitigation); fi
+        if [ "$FAIL_ON_BEHIND" = true ]; then args+=(--fail-on-behind); fi
         args+=(-- "$IMAGE")
 
         # Text from the image is printed, so stop the runner from reading it as
@@ -312,10 +322,15 @@ runs:
         # commit keeps one code scanning category and its alerts can close.
         if [ -z "$CATEGORY" ]; then
           repo="$IMAGE"
-          for scheme in registry: docker: podman: containerd:; do repo="${repo#"$scheme"}"; done
-          repo="${repo%%@*}"
-          last="${repo##*/}"
-          if [[ "$last" == *:* ]]; then repo="${repo%:*}"; fi
+          case "$repo" in
+            docker-archive:*|oci-archive:*|oci-dir:*|dir:*|file:*|singularity:*)
+              repo="${repo#*:}" ;; # a path, which has no tag
+            *)
+              for scheme in registry: docker: podman: containerd:; do repo="${repo#"$scheme"}"; done
+              repo="${repo%%@*}"
+              last="${repo##*/}"
+              if [[ "$last" == *:* ]]; then repo="${repo%:*}"; fi ;;
+          esac
           CATEGORY="whichphp/$repo${PLATFORM:+/$PLATFORM}"
         fi
         {
@@ -352,10 +367,16 @@ runs:
         ACTION: ${{ steps.scan.outputs.action }}
         CODE: ${{ steps.scan.outputs.exit-code }}
         FAIL_ON: ${{ inputs.fail-on }}
+        REQUIRE_PHP: ${{ inputs.require-php }}
       run: |
         name="$(printf '%s' "$IMAGE" | tr -d '\r\n')"
         case "$ACTION" in
-          OK|NO_PHP) ;;
+          OK) ;;
+          NO_PHP)
+            if [ "$REQUIRE_PHP" = true ]; then
+              echo "::error::whichphp found no PHP in $name, and require-php is set."
+              exit 1
+            fi ;;
           ACTION_NEEDED)
             if [ "$FAIL_ON" != never ]; then
               echo "::error::The PHP in $name needs action: rebuild or replace the image."

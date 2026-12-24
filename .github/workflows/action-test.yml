@@ -78,9 +78,21 @@ jobs:
         id: after
         uses: ./
         with:
-          image: php:8.4.27-apache
+          image: php:8.4.29-apache
           platform: linux/amd64
+          fail-on-mitigation: true
+          fail-on-behind: true
           sarif-file: after.sarif
+
+      - name: Image without PHP, which require-php refuses (expected to fail)
+        id: nophp
+        continue-on-error: true
+        uses: ./
+        with:
+          image: alpine:3.25
+          platform: linux/amd64
+          require-php: true
+          sarif-file: nophp.sarif
 
       - name: Image that doesn't exist (expected to fail)
         id: missing
@@ -98,6 +110,8 @@ jobs:
           STRICT: ${{ steps.strict.outcome }}
           AFTER: ${{ steps.after.outputs.action }}
           AFTER_JSON: ${{ steps.after.outputs.json-file }}
+          NO_PHP: ${{ steps.nophp.outputs.action }}
+          NO_PHP_OUTCOME: ${{ steps.nophp.outcome }}
           MISSING: ${{ steps.missing.outputs.action }}
           MISSING_OUTCOME: ${{ steps.missing.outcome }}
           INSTALL_BEFORE: ${{ steps.before.outputs.install }}
@@ -108,6 +122,8 @@ jobs:
           test "$BEFORE" = ACTION_NEEDED
           test "$STRICT" = failure
           test "$AFTER" = OK
+          test "$NO_PHP" = NO_PHP
+          test "$NO_PHP_OUTCOME" = failure
           test "$MISSING" = ERROR
           test "$MISSING_OUTCOME" = failure
           # uses: ./ always builds from source; later steps reuse that build.
@@ -117,8 +133,8 @@ jobs:
           test "$BEFORE_JSON" != "$AFTER_JSON"
           test "$(jq -r .action "$BEFORE_JSON")" = ACTION_NEEDED
           test "$(jq -r .action "$AFTER_JSON")" = OK
-          # SARIF: the pre-fix image has errors for both CVEs, the fixed one none.
-          jq -e '[.runs[].results[] | select(.level == "error") | .ruleId] | unique == ["CVE-2026-109618", "CVE-2026-109619"]' before.sarif
+          # SARIF: the pre-fix image has an error for every CVE, the fixed one none.
+          jq -e '[.runs[].results[] | select(.level == "error") | .ruleId] | unique == ["CVE-2026-109618", "CVE-2026-109619", "CVE-2026-115560", "CVE-2026-126714", "CVE-2026-129481"]' before.sarif
           jq -e '[.runs[].results[] | select(.level == "error")] | length == 0' after.sarif
           # A failed scan leaves no SARIF behind to be uploaded by mistake.
           test ! -e missing.sarif
