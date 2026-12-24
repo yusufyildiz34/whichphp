@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/yusufyildiz34/whichphp/internal/syftjson"
 )
@@ -111,5 +112,16 @@ func TestBaseInReport(t *testing.T) {
 	}
 	if !found {
 		t.Fatalf("notes %q", r.Notes)
+	}
+}
+
+func TestBaseAdviceAfterTheBranchEnds(t *testing.T) {
+	base := &BaseImage{Image: "php", PHPVersion: "8.2.30", Variant: "fpm"}
+	php := []PHP{{Name: "php-cli", Version: "8.2.30", Source: SourceUpstream, Paths: []string{"/usr/local/bin/php"}, CVEs: map[string]CVEResult{cve18: {Verdict: Vulnerable}}}}
+	for day, want := range map[string]string{"2026-12-31": "the current php:8.2-fpm, which has 8.2.37", "2027-01-01": "got its last security fixes on December 31, 2026"} {
+		at, _ := time.Parse("2006-01-02", day)
+		if got := baseAdvice(base, php, at); !strings.Contains(got, want) {
+			t.Errorf("%s: %q, want %q", day, got, want)
+		}
 	}
 }

@@ -111,7 +111,7 @@ func SARIF(w io.Writer, r verdict.Report) error {
 		}
 		for _, cve := range advisory.CVEs {
 			res := p.CVEs[cve]
-			level := sarifLevel(res.Verdict)
+			level := sarifLevel(res)
 			if level == "" {
 				continue
 			}
@@ -182,11 +182,11 @@ func SARIF(w io.Writer, r verdict.Report) error {
 	return enc.Encode(log)
 }
 
-func sarifLevel(v verdict.Verdict) string {
-	switch {
+func sarifLevel(res verdict.CVEResult) string {
+	switch v := res.Verdict; {
 	case v.IsVulnerable():
 		return "error"
-	case v.IsUncertain():
+	case v.IsUncertain(), res.Unconfirmed:
 		return "warning"
 	}
 	return ""

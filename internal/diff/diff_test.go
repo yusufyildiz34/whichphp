@@ -642,3 +642,17 @@ func TestNoPHPAfter(t *testing.T) {
 		t.Errorf("no PHP isn't a fix:\n%s", buf.String())
 	}
 }
+
+// A report of an older version is OK for the CVEs it knew. That isn't a fix for others.
+func TestAfterReportLacksCVE(t *testing.T) {
+	before := image("app:1", build("php-fpm", "8.4.27", "fpm", verdict.Fixed, verdict.Fixed, verdict.Vulnerable))
+	after := image("app:1", build("php-fpm", "8.4.27", "fpm", verdict.Fixed))
+	for _, cve := range advisory.CVEs[2:] {
+		delete(after.Verdicts, cve)
+		delete(after.PHP[0].CVEs, cve)
+	}
+	d := Compare(before, after, Options{})
+	if d.Outcome == Fixed || d.ExitCode() != 2 || len(d.Notes) != len(advisory.CVEs)-2 {
+		t.Fatalf("outcome %s, exit %d, notes %q", d.Outcome, d.ExitCode(), d.Notes)
+	}
+}

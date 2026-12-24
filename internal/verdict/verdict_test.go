@@ -55,13 +55,14 @@ func TestByVersion(t *testing.T) {
 	}
 }
 
-// listing is security data that lists every CVE for these source packages.
+// listing is security data that lists every CVE for these source packages, fixed in the
+// first build of every branch that the tests use.
 func listing(packages ...string) map[string]grypejson.FeedStatus {
 	out := map[string]grypejson.FeedStatus{}
 	for _, cve := range advisory.CVEs {
 		out[cve] = grypejson.FeedStatus{}
 		for _, p := range packages {
-			out[cve][p] = nil
+			out[cve][p] = []string{"7.4.33-1", "8.0.30-1", "8.1.2-1", "8.2.16-r0", "8.3.6-0ubuntu0.24.04.13", "8.3.24-r1", "8.4.20-1", "8.5.0-r0"}
 		}
 	}
 	return out
@@ -322,7 +323,7 @@ func TestByVersionPerCVE(t *testing.T) {
 		{"8.4.27", cve18, Fixed}, {"8.4.27", nov, Vulnerable}, {"8.4.28", nov, Fixed},
 		{"8.2.35", nov, Vulnerable}, {"8.2.35", late, NotAffected}, {"8.3.36", late, Vulnerable},
 		{"7.4.33", nov, VulnerableEOL}, {"7.4.33", late, NotAffected},
-		{"8.6.0RC5", cve18, Fixed}, {"8.6.0RC5", nov, Vulnerable}, {"8.6.0", nov, Fixed},
+		{"8.6.0RC5", cve18, Fixed}, {"8.6.0RC5", nov, Vulnerable}, {"8.6.0RC5", late, Vulnerable}, {"8.6.0RC5", advisory.UploadProgressCVE, Vulnerable}, {"8.6.0", nov, Fixed},
 		{"8.6.1RC1", cve18, Unknown},  // was VULNERABLE: "predates RC4"
 		{"8.7.0-dev", cve18, Unknown}, // was FIXED, whenever it was built
 	} {
@@ -352,7 +353,7 @@ func TestDistroPackageNames(t *testing.T) {
 			t.Errorf("%s %s: %+v, want one build, %s", c.distro, c.name, php, c.sapi)
 		}
 	}
-	for _, name := range []string{"php8-mbstring", "php8.3-common", "php-composer2", "php8-pear"} {
+	for _, name := range []string{"php84", "php8", "php8-mbstring", "php8.3-common", "php-composer2", "php8-pear"} {
 		if php := Find(doc(t, "sles", "15.7", "", nil, art{name, "8.3.20-1", "rpm", "", "", "/db"})); len(php) != 0 {
 			t.Errorf("%s isn't PHP itself: %+v", name, php)
 		}
@@ -379,6 +380,14 @@ func TestFeedCoversOnlyItsBranch(t *testing.T) {
 		// Every module stream's package is called php.
 		{"almalinux", "8.10", art{"php-fpm", "8.0.30-1.module_el8.8.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0", "0:8.2.35-1.module+el8.10.0"), NeedsVendorConfirmation},
 		{"almalinux", "8.10", art{"php-fpm", "8.2.30-9.module_el8.10.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0", "0:8.2.30-9.module+el8.10.0"), FixedByDistroBackport},
+		// Older than the fix without a match: something hid the package from Grype.
+		{"debian", "12", art{"php8.2-fpm", "8.2.29-1~deb12u1", "deb", "", "", "/db"}, feed("php8.2", "8.2.35-1~deb12u1"), Unknown},
+		{"debian", "12", art{"php8.2-fpm", "2:8.2.29-1~custom1", "deb", "", "", "/db"}, feed("php8.2", "8.2.35-1~deb12u1"), Unknown},
+		{"rhel", "9.9", art{"php-fpm", "8.2.34-1.module+el9.8.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:8.2.35-1.module+el9.8.0+2+b"), Unknown},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-7.el9_8", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1", "0:8.0.30-8.el9_9.2"), Unknown},
+		// AlmaLinux's build number is lower than Red Hat's for the same release.
+		{"almalinux", "8.10", art{"php-fpm", "7.4.33-9.module_el8.10.0+4385+9e3d9df0", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-9.module+el8.10.0+25371+681fa571"), FixedByDistroBackport},
+		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6-0ubuntu0.24.04.1", "deb", "", "", "/db"}, feed("php8.3"), NeedsVendorConfirmation},
 		{"sles", "15.7", art{"php8-fpm", "8.3.20-150700.3.9.1", "rpm", "pkg:rpm/sles/php8-fpm@8.3.20?upstream=php8-fpm-8.3.20-150700.3.9.1.src.rpm", "", "/db"}, feed("php8-fpm", "0:8.3.20-150700.3.9.1"), FixedByDistroBackport},
 	} {
 		d := doc(t, c.distro, c.release, "2026-12-01T00:00:00Z", nil, c.a)
@@ -418,5 +427,18 @@ func TestUnconfirmedBackportIsUnknown(t *testing.T) {
 	d := doc(t, "ubuntu", "24.04", "2026-12-01T00:00:00Z", nil, ubuntuBackport())
 	if r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now}); r.Action != ActionUnknown {
 		t.Errorf("got %s, want UNKNOWN", r.Action)
+	}
+}
+
+// FPM pools say nothing about an Apache module in the same image.
+func TestPoolsDontCoverOtherSAPIs(t *testing.T) {
+	files := map[string]string{"/etc/php/8.4/fpm/pool.d/www.conf": "[www]\nphp_admin_flag[session.upload_progress.enabled] = off\n"}
+	fpm := art{"php-fpm", "8.4.27", "binary", "pkg:generic/php-fpm@8.4.27", "", "/usr/sbin/php-fpm"}
+	module := art{"libphp", "8.4.27", "binary", "pkg:generic/php@8.4.27", "", "/usr/lib/apache2/modules/libphp.so"}
+	for want, arts := range map[string][]art{"off-in-fpm-pool": {fpm}, "on": {fpm, module}} {
+		r := Evaluate(Inputs{Doc: doc(t, "debian", "13.7", "", files, arts...), GrypeRan: true, Now: now})
+		if s := r.Settings["session.upload_progress.enabled"]; s.Effective != want {
+			t.Errorf("%d builds: %+v, want %s", len(arts), s, want)
+		}
 	}
 }

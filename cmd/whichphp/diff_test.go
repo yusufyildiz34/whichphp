@@ -7,6 +7,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/phpini"
 	"github.com/yusufyildiz34/whichphp/internal/report"
 	"github.com/yusufyildiz34/whichphp/internal/verdict"
@@ -17,16 +18,16 @@ import (
 // no build.
 func writeReport(t *testing.T, dir, name, version string, v verdict.Verdict, action verdict.Action, upload string) string {
 	t.Helper()
-	cves := map[string]verdict.CVEResult{
-		"CVE-2026-109618": {Verdict: v, Why: "test"},
-		"CVE-2026-109619": {Verdict: v, Why: "test"},
+	cves, verdicts := map[string]verdict.CVEResult{}, map[string]verdict.Verdict{}
+	for _, cve := range advisory.CVEs {
+		cves[cve], verdicts[cve] = verdict.CVEResult{Verdict: v, Why: "test"}, v
 	}
 	rep := verdict.Report{
 		Tool: "whichphp", Version: "test",
 		Image: verdict.Image{Input: "php:" + version + "-apache", SourceType: "image", Tags: []string{"php:" + version + "-apache"},
 			ManifestDigest: "sha256:2222222222222222222222222222222222222222222222222222222222222222", Created: "2026-10-22T03:10:00Z"},
 		PHP:      []verdict.PHP{{Name: "libphp", Version: version, Source: verdict.SourceUpstream, SAPI: "apache-module", CVEs: cves}},
-		Verdicts: map[string]verdict.Verdict{"CVE-2026-109618": v, "CVE-2026-109619": v},
+		Verdicts: verdicts,
 		Settings: map[string]phpini.Setting{phpini.UploadProgress: {Effective: upload}},
 		Action:   action,
 	}
@@ -74,7 +75,7 @@ func TestDiffReportFiles(t *testing.T) {
 	for _, want := range []string{
 		"php:8.4.26-apache", "php:8.4.27-apache", "sha256:6985ff1ba36e…", "sha256:222222222222…",
 		"2026-10-21T00:32:27Z", "2026-10-22T03:10:00Z",
-		"  changed    libphp 8.4.26 → 8.4.27 (apache-module)\n    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED\n",
+		"  changed    libphp 8.4.26 → 8.4.27 (apache-module)\n    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED\n",
 		"Result: Fixed by this change: ACTION NEEDED → OK (exit 0)\n",
 	} {
 		if !strings.Contains(stdout, want) {
@@ -271,11 +272,15 @@ func TestDiffUnconfirmedBackport(t *testing.T) {
 	dir := t.TempDir()
 	before := writeReport(t, dir, "before.json", "8.4.26", verdict.Vulnerable, verdict.ActionNeeded, "on")
 	unconfirmed := verdict.CVEResult{Verdict: verdict.FixedByDistroBackport, Why: "test", Unconfirmed: true}
+	cves, verdicts := map[string]verdict.CVEResult{}, map[string]verdict.Verdict{}
+	for _, cve := range advisory.CVEs {
+		cves[cve], verdicts[cve] = unconfirmed, verdict.FixedByDistroBackport
+	}
 	after := writeJSON(t, dir, "after.json", verdict.Report{
 		Tool: "whichphp", Version: version, Image: verdict.Image{Input: "app:2", SourceType: "image", Tags: []string{"app:2"}},
 		PHP: []verdict.PHP{{Name: "libapache2-mod-php8.3", Version: "8.3.6-0ubuntu0.24.04.13", Source: verdict.SourceDistro, SAPI: "apache-module",
-			CVEs: map[string]verdict.CVEResult{"CVE-2026-109618": unconfirmed, "CVE-2026-109619": unconfirmed}}},
-		Verdicts: map[string]verdict.Verdict{"CVE-2026-109618": verdict.FixedByDistroBackport, "CVE-2026-109619": verdict.FixedByDistroBackport},
+			CVEs: cves}},
+		Verdicts: verdicts,
 		Action:   verdict.ActionOK,
 	})
 	code, stdout, stderr := runCLI("diff", before, after)

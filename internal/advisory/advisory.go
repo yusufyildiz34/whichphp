@@ -35,6 +35,9 @@ type Advisory struct {
 	// FixedRC is the first release candidate with the fix, for a branch that was in
 	// pre-release when it shipped. 0 means that every one of them predates the fix.
 	FixedRC map[[2]int]int
+	// InBackports is set when the backports of an earlier fix carried the bug into
+	// branches below RangeStart. There a distro or packager that names the CVE is right.
+	InBackports bool
 }
 
 var (
@@ -64,7 +67,7 @@ var Advisories = []Advisory{
 	{ID: "CVE-2026-126714", Group: "PHP sessions", Severity: "9.2", Released: november, RangeStart: [3]int{4, 1, 0},
 		Fixed: novemberFixed, FixedRC: map[[2]int]int{{8, 6}: 0}},
 	{ID: "CVE-2026-129481", Group: "PHP sessions", Severity: "9.2", Released: november, RangeStart: [3]int{8, 3, 0},
-		Fixed: novemberFixed, FixedRC: map[[2]int]int{{8, 6}: 0}},
+		Fixed: novemberFixed, FixedRC: map[[2]int]int{{8, 6}: 0}, InBackports: true},
 }
 
 // CVEs are the IDs of Advisories, in the same order.

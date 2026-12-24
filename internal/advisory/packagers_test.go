@@ -69,10 +69,12 @@ func TestEmbeddedBackportsAreConsistent(t *testing.T) {
 	noFix := map[string]bool{}
 	for _, b := range Backports {
 		key := fmt.Sprint(b.Packager, b.Branch, b.Distro)
-		if seen[key+b.Fixed] {
-			t.Errorf("row listed twice: %+v", b)
+		for _, cve := range b.CVEs {
+			if seen[key+b.Fixed+cve] {
+				t.Errorf("row listed twice: %+v", b)
+			}
+			seen[key+b.Fixed+cve] = true
 		}
-		seen[key+b.Fixed] = true
 		if b.Fixed == "" {
 			noFix[key] = true
 		}

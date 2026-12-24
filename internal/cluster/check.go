@@ -64,6 +64,8 @@ type ImageResult struct {
 	files map[string]string
 	// uploadDefault is the compiled default of session.upload_progress.enabled.
 	uploadDefault string
+	// builds are the PHP builds of the report.
+	builds []verdict.PHP
 	// arch is the architecture of the image Syft read, as its report says.
 	arch string
 }
@@ -425,7 +427,7 @@ func summarize(input, platform string, rep verdict.Report, err error) ImageResul
 	r.arch = rep.Image.Architecture
 	r.Retried = rep.Image.ReadRetried
 	r.files = rep.ConfigFiles
-	r.uploadDefault = verdict.UploadDefault(rep.PHP)
+	r.uploadDefault, r.builds = verdict.UploadDefault(rep.PHP), rep.PHP
 	if len(rep.Verdicts) > 0 {
 		r.Verdicts = map[string]string{}
 		for k, v := range rep.Verdicts {

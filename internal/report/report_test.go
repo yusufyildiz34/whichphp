@@ -827,3 +827,18 @@ func TestCycloneDXAuthor(t *testing.T) {
 		}
 	}
 }
+
+// Without a result, code scanning would close the alert of a build nobody proved fixed.
+func TestSARIFUnconfirmedBackport(t *testing.T) {
+	r := sample()
+	r.PHP = r.PHP[1:2]
+	r.Settings = nil
+	for cve, res := range r.PHP[0].CVEs {
+		res.Unconfirmed = true
+		r.PHP[0].CVEs[cve] = res
+	}
+	run := sarifOf(t, r)
+	if len(run.Results) != len(advisory.CVEs) || run.Results[0].Level != "warning" || run.Results[0].RuleID != unprovenRule(advisory.CVEs[0]) {
+		t.Fatalf("got %+v", run.Results)
+	}
+}

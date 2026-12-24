@@ -521,17 +521,15 @@ func scan(ctx context.Context, f *imageFlags, input string, stderr io.Writer, ca
 			return verdict.Report{}, err
 		}
 		in.GrypeRan, in.Hits = true, hits
+		// Matches given in a file are as old as the database they came from.
+		if f.grypeJSON != "" {
+			in.DBBuilt = grypejson.LoadBuilt(f.grypeJSON)
+		}
 
 		if tools.Grype != "" {
 			if b, err := tools.DBStatus(ctx); err == nil {
-				if s, err := grypejson.ParseStatus(b); err == nil && !s.Built.IsZero() {
+				if s, err := grypejson.ParseStatus(b); err == nil && !s.Built.IsZero() && in.DBBuilt.IsZero() {
 					in.DBBuilt = s.Built
-				}
-			}
-			if f.grypeJSON != "" {
-				// The matches are as old as the database they came from, not this one.
-				if built := grypejson.LoadBuilt(f.grypeJSON); !built.IsZero() {
-					in.DBBuilt = built
 				}
 			}
 			if !f.skipFeedCheck && hasDistroPHP(doc) {
@@ -610,6 +608,9 @@ func feedStatus(ctx context.Context, tools runner.Tools, cve, distro, dir string
 // grypeDistro formats a distro for `grype db search --distro`, e.g. "ubuntu:24.04",
 // "debian:13", "alpine:3.24".
 func grypeDistro(id, version string) string {
+	if (id == "wolfi" || id == "chainguard") && version == "" {
+		return id + ":rolling"
+	}
 	if id == "" || version == "" {
 		return ""
 	}

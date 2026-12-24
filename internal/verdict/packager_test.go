@@ -639,7 +639,7 @@ func TestPackagersInTheTableAreRecognized(t *testing.T) {
 		known[thirdParty(d.Artifacts[0])] = true
 	}
 	for _, b := range advisory.Backports {
-		if !known[b.Packager] {
+		if !known[b.Packager] && !distroItself[b.Packager] {
 			t.Errorf("packagers.csv names %q, which whichphp never recognizes", b.Packager)
 		}
 	}
@@ -691,7 +691,7 @@ func TestPlaceholderCreationDate(t *testing.T) {
 // row must have one.
 func TestExtendedLTSRowsHaveAnUpdateCounter(t *testing.T) {
 	for _, b := range advisory.Backports {
-		if distroExtenders[b.Packager] && (b.Distro == "" || !debianUpdateRE.MatchString(b.Fixed)) {
+		if distroExtenders[b.Packager] && !distroItself[b.Packager] && (b.Distro == "" || !debianUpdateRE.MatchString(b.Fixed)) {
 			t.Errorf("%s PHP %d.%d: %q needs a distro and a debNNu counter", b.Packager, b.Branch[0], b.Branch[1], b.Fixed)
 		}
 	}
@@ -729,6 +729,9 @@ func TestRowsMatchTheirPackageFormat(t *testing.T) {
 func TestCentOS7IsEndOfLife(t *testing.T) {
 	d := doc(t, "centos", "7.9", "2026-10-25T00:00:00Z", nil, art{"php-fpm", "7.4.33-33.el7", "rpm", "", "", "/var/lib/rpm/Packages"})
 	listed := listing("ea-php74-php-fpm", "ea-php81-php-cli", "php")
+	for _, st := range listed {
+		st["php"] = []string{"7.4.33-40.el7"}
+	}
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: listed, Now: now})
 	if res := r.PHP[0].CVEs[cve19]; res.Verdict == FixedByDistroBackport || r.Distro.Support != "end-of-life" {
 		t.Fatalf("got %s (%s), support %s", res.Verdict, res.Why, r.Distro.Support)
@@ -759,5 +762,54 @@ func TestGetPageSpeedRowsNameTheirDist(t *testing.T) {
 		if strings.HasPrefix(b.Packager, "GetPageSpeed") && !distTagRE.MatchString(b.Fixed[strings.LastIndexByte(b.Fixed, '-')+1:]) {
 			t.Errorf("%s PHP %d.%d: %q has no dist tag", b.Packager, b.Branch[0], b.Branch[1], b.Fixed)
 		}
+	}
+}
+
+// The November CVEs start at builds of their own, and where a distro's October update
+// closed CVE-2026-115560, its security data doesn't list it.
+func TestNovemberBackports(t *testing.T) {
+	const upload, files, late = "CVE-2026-115560", "CVE-2026-126714", "CVE-2026-129481"
+	feed := listing("php8.1", "php")
+	delete(feed[upload], "php8.1")
+	delete(feed[upload], "php")
+	for _, st := range feed {
+		if _, ok := st["php"]; ok {
+			st["php"] = []string{"0:7.4.33-9.module+el8.10.0", "0:8.0.30-8.el9_9.2"}
+		}
+	}
+	for _, c := range []struct {
+		distro, release string
+		a               art
+		cve             string
+		want            Verdict
+	}{
+		{"debian", "12", art{"php7.4-fpm", "1:7.4.33-36+0~20261120.99+debian12~1.gbp53eaec", "deb", "", "", ""}, files, FixedByVendorBackport},
+		{"debian", "12", art{"php7.4-fpm", "1:7.4.33-31+0~20261021.82+debian12~1.gbp4e430a", "deb", "", "", ""}, files, Vulnerable},
+		{"debian", "11", art{"php7.4-fpm", "7.4.33-1+deb11u14", "deb", "", "", ""}, files, VulnerableEOL},
+		{"debian", "11", art{"php7.4-fpm", "7.4.33-1+deb11u15", "deb", "", "", ""}, files, FixedByVendorBackport},
+		{"cloudlinux", "8", art{"alt-php74-cli", "7.4.33-81.el8", "rpm", "", "", ""}, upload, FixedByVendorBackport},
+		{"cloudlinux", "8", art{"alt-php74-cli", "7.4.33-81.el8", "rpm", "", "", ""}, files, Vulnerable},
+		// Upstream 7.4 never had the bug, but the October backport brought it along.
+		{"cloudlinux", "8", art{"alt-php74-cli", "7.4.33-81.el8", "rpm", "", "", ""}, late, Vulnerable},
+		{"cloudlinux", "8", art{"alt-php74-cli", "7.4.33-84.el8", "rpm", "", "", ""}, late, FixedByVendorBackport},
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.29", "deb", "", "", ""}, upload, FixedByDistroBackport},
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.27", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"almalinux", "8.10", art{"php-fpm", "7.4.33-9.module_el8.10.0+4385+9e3d9df0", "rpm", "", "", ""}, upload, FixedByDistroBackport},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el9_9.2", "rpm", "", "", ""}, upload, FixedByDistroBackport},
+		// Another repository's build of the same PHP isn't Red Hat's.
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-42.el9", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+	} {
+		d := doc(t, c.distro, c.release, "2026-12-01T00:00:00Z", nil, c.a)
+		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: feed, Now: now})
+		if res := r.PHP[0].CVEs[c.cve]; res.Verdict != c.want {
+			t.Errorf("%s %s %s: %s (%s), want %s", c.distro, c.a.version, c.cve, res.Verdict, res.Why, c.want)
+		}
+	}
+	// The distro names the bug its own backport brought along.
+	a := art{"php8.1-fpm", "8.1.2-1ubuntu2.28", "deb", "", "", ""}
+	hits := map[grypejson.Key][]grypejson.Hit{{Name: a.name, Version: a.version}: {{CVE: late}}}
+	r := Evaluate(Inputs{Doc: doc(t, "ubuntu", "22.04", "2026-12-01T00:00:00Z", nil, a), GrypeRan: true, Feed: feed, Hits: hits, Now: now})
+	if res := r.PHP[0].CVEs[late]; res.Verdict != Vulnerable {
+		t.Errorf("a match for a backported bug: %s (%s)", res.Verdict, res.Why)
 	}
 }

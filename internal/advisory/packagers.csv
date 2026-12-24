@@ -7,7 +7,8 @@ packager,branch,distro,fixed,cves,source
 #
 # Every source is the packager's own statement: an advisory, a changelog, a tracker or
 # its repository. Blog and forum posts are pointers, never a source here.
-# Checked November 1, 2026.
+# Checked November 1, 2026; the November CVEs, in their own section at the end, on
+# December 24, 2026.
 
 # cPanel EasyApache 4 (ea-phpNN-php-cli, -fpm, -litespeed; ea-phpNN-php is the Apache
 # module on 5.x and 7.x). Releases look like 8.1.34-5.12.1.cpanel (rpm) and
@@ -15,6 +16,7 @@ packager,branch,distro,fixed,cves,source
 # (EA-13619, with made-up versions such as 7.3.34); replace the "none" rows when they ship.
 # None had shipped by November 1: the EA4 repository metadata for EL7 to EL10 and Ubuntu
 # 20.04 to 26.04 has no such build, and the EA4 change log (25.92) has no EA-13619 entry.
+# By December 24 only ea-php56 had, in the EL7 repository.
 cPanel,8.1,,8.1.34-5,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,8.0,,8.0.30-12,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,7.4,,7.4.33-19,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
@@ -22,7 +24,7 @@ cPanel,7.3,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/e
 cPanel,7.2,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,7.1,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,7.0,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,5.6,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,5.6,,5.6.41-1,CVE-2026-109618 CVE-2026-109619,https://httpupdate.cpanel.net/cpanelsync/repos/CentOS/7/EA4/repodata/
 cPanel,5.5,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,5.4,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 
@@ -228,3 +230,182 @@ TuxCare alt-php,7.3,alpine 3.24,7.3.33-r12,CVE-2026-109618 CVE-2026-109619,https
 TuxCare alt-php,7.4,alpine 3.24,7.4.33-r13,CVE-2026-109618 CVE-2026-109619,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1792686352.html
 TuxCare alt-php,8.0,alpine 3.24,8.0.30-r11,CVE-2026-109618 CVE-2026-109619,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1792601253.html
 TuxCare alt-php,8.1,alpine 3.24,8.1.34-r11,CVE-2026-109618 CVE-2026-109619,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1792601923.html
+
+# The session CVEs PHP fixed on November 19, 2026. CVE-2026-115560 often starts at another
+# build than CVE-2026-126714: the October backports for end-of-life branches turned upload
+# progress off for good, and it needs upload progress. PHP says CVE-2026-129481 affects 8.3
+# and later only, but some packagers name it for older branches, whose own backports had it.
+# cPanel shipped a backport for 7.4 only. Its commit names CVE-2026-115560 by the ID of
+# PHP's advisory, GHSA-658j-r8rw-q6mx.
+cPanel,7.4,,7.4.34-3,CVE-2026-115560 CVE-2026-126714,https://github.com/CpanelInc/ea-php74/commit/f00134eb3b7c6da3c270ae2a059717143c80cf55
+Freexian ELTS,7.4,debian 11,7.4.33-1+deb11u15,CVE-2026-115560 CVE-2026-126714,https://www.freexian.com/lts/extended/updates/ela-1891-1-php7.4/
+Freexian ELTS,7.3,debian 10,7.3.31-1~deb10u17,CVE-2026-115560 CVE-2026-126714,https://www.freexian.com/lts/extended/updates/ela-1892-1-php7.3/
+Freexian ELTS,7.0,debian 9,7.0.33-0+deb9u27,CVE-2026-115560 CVE-2026-126714,https://www.freexian.com/lts/extended/updates/ela-1893-1-php7.0/
+Sury,8.1,,8.1.34-13,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/928f637f/debian/changelog
+Sury,8.0,,1:8.0.30-30,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/16de7173/debian/changelog
+Sury,7.4,,1:7.4.33-36,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/53eaece5/debian/changelog
+Sury,7.3,,7.3.33-40,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/741c4270/debian/changelog
+Sury,7.2,,7.2.34-69,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/4745d15a/debian/changelog
+Sury,7.1,,7.1.33-84,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/d8b0f202/debian/changelog
+Sury,7.0,,7.0.33-96,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/4af8779e/debian/changelog
+Sury,5.6,,5.6.40-108,CVE-2026-115560 CVE-2026-126714,https://salsa.debian.org/php-team/php/-/raw/4f0c9a0b/debian/changelog
+Remi,8.1,,8.1.34-7,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
+Remi,8.0,,8.0.30-22,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
+Remi,7.4,,7.4.33-32,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
+Remi,7.3,,7.3.33-25,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
+Remi,7.2,,7.2.34-32,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
+# GetPageSpeed: the release whose changelog entry names the CVE, in the repository of each
+# dist tag. Its 8.0 and 8.1 entries call CVE-2026-115560 not applicable.
+GetPageSpeed,5.4,,5.4.45-29.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php54/x86_64/repodata/
+GetPageSpeed,5.6,,5.6.40-54.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php56/x86_64/repodata/
+GetPageSpeed,7.0,,7.0.33-56.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php70/x86_64/repodata/
+GetPageSpeed,7.1,,7.1.33-46.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php71/x86_64/repodata/
+GetPageSpeed,7.2,,7.2.34-41.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php72/x86_64/repodata/
+GetPageSpeed,7.3,,7.3.33-35.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php73/x86_64/repodata/
+GetPageSpeed,7.4,,7.4.33-45.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php74/x86_64/repodata/
+GetPageSpeed,8.0,,8.0.30-32.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php80/x86_64/repodata/
+GetPageSpeed,8.1,,8.1.34-16.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php81/x86_64/repodata/
+GetPageSpeed,7.0,,7.0.33-56.el6,CVE-2026-126714,https://extras.getpagespeed.com/redhat/6/php70/x86_64/repodata/
+GetPageSpeed,7.1,,7.1.33-46.el6,CVE-2026-126714,https://extras.getpagespeed.com/redhat/6/php71/x86_64/repodata/
+GetPageSpeed,7.2,,7.2.34-41.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/php72/x86_64/repodata/
+GetPageSpeed,7.4,,7.4.33-45.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/php74/x86_64/repodata/
+GetPageSpeed SCL,5.4,,5.4.45-29.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,5.6,,5.6.40-54.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.0,,7.0.33-56.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.1,,7.1.33-46.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.2,,7.2.34-41.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.3,,7.3.33-35.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.4,,7.4.33-45.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,8.0,,8.0.30-32.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,8.1,,8.1.34-16.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,7.2,,7.2.34-41.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/x86_64/repodata/
+GetPageSpeed SCL,7.4,,7.4.33-45.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/x86_64/repodata/
+GetPageSpeed SCL,5.6,,5.6.40-54.el9,CVE-2026-126714,https://extras.getpagespeed.com/redhat/9/x86_64/repodata/
+# CloudLinux says its October builds of 5.4 to 8.1 aren't exposed to CVE-2026-115560, so
+# those rows repeat the October releases. alt-php's other rows are from TuxCare's errata,
+# which cover the same builds.
+CloudLinux alt-php,5.4,,5.4.45-206,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795109601.html
+CloudLinux alt-php,5.5,,1:5.5.38-188,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795101632.html
+CloudLinux alt-php,5.6,,5.6.40-152,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795110463.html
+CloudLinux alt-php,7.0,,7.0.33-152,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795112739.html
+CloudLinux alt-php,7.1,,7.1.33-117,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795103571.html
+CloudLinux alt-php,7.2,,7.2.34-102,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795108894.html
+CloudLinux alt-php,7.3,,1:7.3.33-86,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795113570.html
+CloudLinux alt-php,7.4,,7.4.33-84,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795099218.html
+CloudLinux alt-php,8.0,,8.0.30-72,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795108037.html
+CloudLinux alt-php,8.1,,8.1.34-43,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795106697.html
+CloudLinux alt-php,8.2,,8.2.36-1,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795118091.html
+CloudLinux alt-php,8.3,,8.3.37-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795118276.html
+CloudLinux alt-php,8.4,,8.4.28-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795118482.html
+CloudLinux alt-php,8.5,,8.5.13-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/el8/CLSA-2026-1795118643.html
+CloudLinux alt-php,5.4,,5.4.45-203,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,5.5,,1:5.5.38-183,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,5.6,,5.6.40-147,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,7.0,,7.0.33-148,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,7.1,,7.1.33-114,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,7.2,,7.2.34-97,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,7.3,,1:7.3.33-82,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,7.4,,7.4.33-81,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,8.0,,8.0.30-69,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux alt-php,8.1,,8.1.34-39,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,5.4,,1:5.4.45-82.{el}.cloudlinux.12,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,5.5,,1:5.5.38-64.{el}.cloudlinux.13,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,5.6,,1:5.6.40-25.{el}.cloudlinux.20,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,7.0,,1:7.0.33-29.{el}.cloudlinux.19,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,7.1,,1:7.1.33-20.{el}.cloudlinux.19,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,7.2,,1:7.2.34-12.{el}.cloudlinux.20,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,7.3,,1:7.3.33-15.{el}.cloudlinux.20,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,7.4,,1:7.4.34-2.{el}.cloudlinux.2,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.0,,1:8.0.31-2.{el}.cloudlinux.2,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.1,,1:8.1.35-2.{el}.cloudlinux.2,CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.2,,1:8.2.36-1.{el}.cloudlinux~urgent,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.3,,1:8.3.37-1.{el}.cloudlinux~urgent,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.4,,1:8.4.28-1.{el}.cloudlinux~urgent,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,8.5,,1:8.5.13-1.{el}.cloudlinux~urgent,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/EA4/8/updates/x86_64/repodata/
+CloudLinux ea-php,5.4,,1:5.4.45-82.{el}.cloudlinux.9,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,5.5,,1:5.5.38-64.{el}.cloudlinux.10,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,5.6,,1:5.6.40-25.{el}.cloudlinux.18,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,7.0,,1:7.0.33-29.{el}.cloudlinux.17,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,7.1,,1:7.1.33-20.{el}.cloudlinux.17,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,7.2,,1:7.2.34-12.{el}.cloudlinux.18,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,7.3,,1:7.3.33-15.{el}.cloudlinux.18,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,7.4,,1:7.4.33-18.{el}.cloudlinux.13,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,8.0,,1:8.0.30-11.{el}.cloudlinux.1,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux ea-php,8.1,,1:8.1.34-4.{el}.cloudlinux.1,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
+CloudLinux,7.2,cloudlinux 8,1:7.2.24-1.module_el8.10.0+7349+7c76a223.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.3,cloudlinux 8,1:7.3.20-1.module_el8.10.0+7350+b272fdef.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.4,cloudlinux 8,1:7.4.33-8.module_el8.10.0+7351+30337cca.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.4,cloudlinux 8,1:7.4.33-9.module_el8.10.0+7360+681fa571.cloudlinux.1,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,8.0,cloudlinux 8,1:8.0.30-1.module_el8.10.0+7352+42d2b711.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,8.2,cloudlinux 8,1:8.2.35-1.module_el8.10.0+7353+f67151d2.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_8.1.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_9.2.cloudlinux.1,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.1,cloudlinux 9,1:8.1.32-1.module_el9.9.0+441+aadb97d2.cloudlinux.3,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.2,cloudlinux 9,1:8.2.35-1.module_el9.9.0+442+a1450321.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.3,cloudlinux 9,1:8.3.36-1.module_el9.9.0+443+6886e21a.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.3,cloudlinux 10,1:8.3.36-1.el10_2.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/10/cloudlinux-x86_64-server-10/x86_64/os/repodata/
+TuxCare,5.4,centos 7,5.4.16-48.el7.tuxcare.els21,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/centos7els/CLSA-2026-1792615126.html
+TuxCare,5.4,centos 7,5.4.16-48.el7.tuxcare.els23,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/centos7els/CLSA-2026-1795106529.html
+TuxCare,5.4,rhel 7,5.4.16-48.el7.tuxcare.els21,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/rhel7els/CLSA-2026-1792611997.html
+TuxCare,5.4,rhel 7,5.4.16-48.el7.tuxcare.els23,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/rhel7els/CLSA-2026-1795101528.html
+TuxCare,5.4,ol 7,5.4.16-48.el7.tuxcare.els21,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/oraclelinux7els/CLSA-2026-1792612051.html
+TuxCare,5.4,ol 7,5.4.16-48.el7.tuxcare.els23,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/oraclelinux7els/CLSA-2026-1795103572.html
+TuxCare,5.4,cloudlinux 7,5.4.16-48.el7.tuxcare.els24,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/cloudlinux7els/CLSA-2026-1792612635.html
+TuxCare,5.4,cloudlinux 7,5.4.16-48.el7.tuxcare.els25,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/cloudlinux7els/CLSA-2026-1795106319.html
+TuxCare,5.4,amzn 2,5.4.16-46.amzn2.0.8.tuxcare.els2,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/amazonlinux2els/CLSA-2026-1795100783.html
+TuxCare,7.4,centos 8,7.4.19-1.module_el8.5.0+2832+c98285d6.tuxcare.els33,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/centos8.5els/CLSA-2026-1795106750.html
+TuxCare,7.4,centos 8,7.4.6-4.module_el8.4.0+2833+2228c464.tuxcare.els34,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/centos8.4els/CLSA-2026-1795103154.html
+TuxCare,7.2,centos 8,7.2.24-1.module_el8+2831+c9bacd77.tuxcare.els31,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/centos-stream8els/CLSA-2026-1795106752.html
+TuxCare,8.0,almalinux 9,8.0.30-1.el9_2.tuxcare.els23,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/almalinux9.2esu/CLSA-2026-1795110293.html
+TuxCare,8.0,almalinux 9,8.0.30-3.el9_6.tuxcare.els13,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/almalinux9.6esu/CLSA-2026-1795107897.html
+TuxCare,8.0,almalinux 9,8.0.30-8.el9_8.1.tuxcare.els4,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/tuxcare9.8esu/CLSA-2026-1795106190.html
+TuxCare,7.3,debian 10,7.3.31-1~deb10u7+tuxcare.els10,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/debian10els/CLSA-2026-1794465998.html
+TuxCare,7.3,debian 10,7.3.31-1~deb10u7+tuxcare.els11,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/debian10els/CLSA-2026-1795112901.html
+TuxCare,7.4,debian 11,7.4.33-1+deb11u12+tuxcare.els2,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/debian11els/CLSA-2026-1792612253.html
+TuxCare,7.4,debian 11,7.4.33-1+deb11u12+tuxcare.els3,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/debian11els/CLSA-2026-1795112859.html
+TuxCare,7.0,ubuntu 16.04,7.0.33-0ubuntu0.16.04.17+tuxcare.els30,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_os/ubuntu16.04els/CLSA-2026-1795098569.html
+TuxCare,7.0,ubuntu 16.04,7.0.33-0ubuntu0.16.04.17+tuxcare.els31,CVE-2026-129481,https://security.tuxcare.com/errata/els_os/ubuntu16.04els/CLSA-2026-1795894276.html
+TuxCare,7.2,ubuntu 18.04,7.2.24-0ubuntu0.18.04.17+tuxcare.els21,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/ubuntu18.04els/CLSA-2026-1792599426.html
+TuxCare,7.2,ubuntu 18.04,7.2.24-0ubuntu0.18.04.17+tuxcare.els22,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/ubuntu18.04els/CLSA-2026-1795100041.html
+TuxCare,7.2,ubuntu 18.04,7.2.24-0ubuntu0.18.04.17+tuxcare.els23,CVE-2026-129481,https://security.tuxcare.com/errata/els_os/ubuntu18.04els/CLSA-2026-1796287630.html
+TuxCare,7.4,ubuntu 20.04,7.4.3-4ubuntu2.29+tuxcare.els10,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/ubuntu20.04els/CLSA-2026-1792612092.html
+TuxCare,7.4,ubuntu 20.04,7.4.3-4ubuntu2.29+tuxcare.els11,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/ubuntu20.04els/CLSA-2026-1795112361.html
+TuxCare,7.4,ubuntu 20.04,7.4.3-4ubuntu2.29+tuxcare.els12,CVE-2026-129481,https://security.tuxcare.com/errata/els_os/ubuntu20.04els/CLSA-2026-1796723105.html
+TuxCare,8.2,alpine 3.18,8.2.16.tuxcare.els10-r0,CVE-2026-115560,https://security.tuxcare.com/errata/els_os/alpinelinux3.18els/CLSA-2026-1792607732.html
+TuxCare,8.2,alpine 3.18,8.2.16.tuxcare.els12-r0,CVE-2026-126714,https://security.tuxcare.com/errata/els_os/alpinelinux3.18els/CLSA-2026-1795102926.html
+TuxCare alt-php,5.4,,5.4.45-211,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian13/CLSA-2026-1795110986.html
+TuxCare alt-php,5.5,,5.5.38-191,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian13/CLSA-2026-1795112598.html
+TuxCare alt-php,5.6,,5.6.40-155,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795110890.html
+TuxCare alt-php,7.0,,7.0.33-155,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795113686.html
+TuxCare alt-php,7.1,,7.1.33-119,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795104269.html
+TuxCare alt-php,7.2,,7.2.34-106,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795112623.html
+TuxCare alt-php,7.3,,7.3.33-90,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795114177.html
+TuxCare alt-php,7.4,,7.4.33-86,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795106970.html
+TuxCare alt-php,8.0,,8.0.30-74,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795109694.html
+TuxCare alt-php,8.1,,8.1.34-44,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795107936.html
+TuxCare alt-php,8.2,,8.2.36-1,CVE-2026-115560 CVE-2026-126714,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795118073.html
+TuxCare alt-php,8.3,,8.3.37-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795118240.html
+TuxCare alt-php,8.4,,8.4.28-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795118438.html
+TuxCare alt-php,8.5,,8.5.13-1,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/debian12/CLSA-2026-1795118610.html
+TuxCare alt-php,7.3,alpine 3.23,7.3.33-r14,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.23/CLSA-2026-1795106180.html
+TuxCare alt-php,7.4,alpine 3.23,7.4.33-r14,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.23/CLSA-2026-1795098863.html
+TuxCare alt-php,8.0,alpine 3.23,8.0.30-r12,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.23/CLSA-2026-1795099161.html
+TuxCare alt-php,8.1,alpine 3.23,8.1.34-r13,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.23/CLSA-2026-1795099007.html
+TuxCare alt-php,7.3,alpine 3.24,7.3.33-r14,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1795108026.html
+TuxCare alt-php,7.4,alpine 3.24,7.4.33-r14,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1795099094.html
+TuxCare alt-php,8.0,alpine 3.24,8.0.30-r12,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1795100761.html
+TuxCare alt-php,8.1,alpine 3.24,8.1.34-r13,CVE-2026-126714 CVE-2026-129481,https://security.tuxcare.com/errata/els_alt_php/alpinelinux3.24/CLSA-2026-1795100014.html
+
+# Distros whose October update turned upload progress off for good, so CVE-2026-115560 doesn't
+# affect it and their security data doesn't list it: Ubuntu 22.04 ("hard-disabled by
+# CVE-2026-109618_109619.patch in jammy and earlier") and Red Hat's PHP 8.0 and older, which
+# AlmaLinux, Rocky Linux and Oracle Linux rebuild.
+Ubuntu,8.1,ubuntu 22.04,8.1.2-1ubuntu2.28,CVE-2026-115560,https://ubuntu.com/security/CVE-2026-115560
+Red Hat,7.4,rhel 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,8.0,rhel 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,almalinux 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,8.0,almalinux 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,rocky 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,8.0,rocky 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,ol 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,8.0,ol 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json

@@ -322,3 +322,11 @@ func TestVersionAndUsage(t *testing.T) {
 		t.Errorf("unknown command: %d", code)
 	}
 }
+
+func TestGrypeDistro(t *testing.T) {
+	for in, want := range map[[2]string]string{{"debian", "12.15"}: "debian:12", {"chainguard", ""}: "chainguard:rolling", {"debian", ""}: "", {"", "1"}: ""} {
+		if got := grypeDistro(in[0], in[1]); got != want {
+			t.Errorf("%v: %q, want %q", in, got, want)
+		}
+	}
+}

@@ -162,6 +162,12 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 	if opt.FailOnMitigation {
 		before.Action, after.Action = withMitigation(before), withMitigation(after)
 	}
+	// An OK that leaves out a CVE the other report covers isn't one for that CVE.
+	for cve := range before.Verdicts {
+		if _, ok := after.Verdicts[cve]; !ok && after.Action == verdict.ActionOK {
+			after.Action = verdict.ActionUnknown
+		}
+	}
 	d := Diff{
 		Tool:           "whichphp",
 		Version:        opt.Version,

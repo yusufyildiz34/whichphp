@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"github.com/yusufyildiz34/whichphp/internal/phpini"
+	"github.com/yusufyildiz34/whichphp/internal/verdict"
 )
 
 // ConfigMapReader returns "kubectl get configmap <name> -n <namespace> -o json"
@@ -785,10 +786,13 @@ func (c *configMaps) applyConfig(ctx context.Context, cr *ContainerResult) {
 			read[p] = content
 		}
 	}
-	s := phpini.Evaluate(read, true, r.uploadDefault).Settings[phpini.UploadProgress]
+	evaluate := func(files map[string]string) phpini.Setting {
+		return verdict.OutsideFPM(phpini.Evaluate(files, true, r.uploadDefault).Settings[phpini.UploadProgress], r.builds)
+	}
+	s := evaluate(read)
 	cr.UploadProgress, cr.UploadProgressSetIn = s.Effective, s.SetIn
 	if len(stray) > 0 {
-		matters := phpini.Evaluate(files, true, r.uploadDefault).Settings[phpini.UploadProgress].Effective != s.Effective
+		matters := evaluate(files).Effective != s.Effective
 		paths := make([]string, 0, len(stray))
 		for p := range stray {
 			paths = append(paths, p)

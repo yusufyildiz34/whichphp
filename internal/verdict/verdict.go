@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 
@@ -187,10 +188,10 @@ type Inputs struct {
 var (
 	debRE = regexp.MustCompile(`^(php\d+(\.\d+)?-(cli|fpm|cgi|litespeed)|libapache2-mod-php\d+(\.\d+)?|libphp\d+(\.\d+)?-embed)$`)
 	// Alpine's "php84-fpm" and Wolfi's "php-8.4-fpm".
-	apkRE = regexp.MustCompile(`^php(\d{0,2}|-\d+\.\d+)(-fpm|-cgi|-apache2|-embed|-litespeed|-frankenphp)?$`)
+	apkRE = regexp.MustCompile(`^php(\d{0,2}|-\d+\.\d+)(-fpm|-cgi|-apache2?|-embed|-litespeed|-frankenphp)?$`)
 	// The RHEL family's "php-fpm", Software Collections' "php84-php-fpm", Amazon Linux's
 	// "php8.4-fpm" and SUSE's "php8-fpm" and "apache2-mod_php8".
-	rpmRE = regexp.MustCompile(`^(php(-(cli|fpm|cgi|embedded|litespeed))?|php\d+-php(-(cli|fpm|cgi|embedded|litespeed))?|php\d+(\.\d+)?(-(cli|fpm|cgi|modphp|embed|embedded|fastcgi|litespeed))?|apache2-mod_php\d+)$`)
+	rpmRE = regexp.MustCompile(`^(php(-(cli|fpm|cgi|embedded|litespeed))?|php\d+-php(-(cli|fpm|cgi|embedded|litespeed))?|php\d+(\.\d+)?-(cli|fpm|cgi|modphp|embed|embedded|fastcgi|litespeed)|php\d+\.\d+|apache2-mod_php\d+)$`)
 	// cPanel's EasyApache 4 builds, as rpm and deb, and CloudLinux's builds of them.
 	// "ea-phpNN-php" holds the Apache module on 5.x and 7.x and is empty on 8.x;
 	// "ea-phpNN" and "ea-php-cli" carry no PHP.
@@ -467,11 +468,7 @@ func Evaluate(in Inputs) Report {
 	files := doc.FileContents()
 	ini := phpini.Evaluate(files, in.ContentCaptured || len(files) > 0, UploadDefault(r.PHP))
 	r.Settings = ini.Settings
-	if s := r.Settings[phpini.UploadProgress]; s.Effective == "off-in-fpm-pool" && servesOutsideFPM(r.PHP) {
-		s.Effective = "on"
-		s.Why = "turned off in every FPM pool, but this image also has PHP that serves without FPM"
-		r.Settings[phpini.UploadProgress] = s
-	}
+	r.Settings[phpini.UploadProgress] = OutsideFPM(r.Settings[phpini.UploadProgress], r.PHP)
 	if ini.ContentSeen {
 		r.ConfigFiles = files
 	}
@@ -543,8 +540,12 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 	distro := strings.TrimSpace(in.Doc.Distro.ID + " " + in.Doc.Distro.VersionID)
 	ext, extended := extendedBackport(p, cve, distroKey(in.Doc.Distro))
 	switch {
-	case base == Fixed || base == NotAffected:
+	case base == Fixed || base == NotAffected && !(hit != nil && inBackports(cve)):
 		res.Verdict, res.Why = base, baseWhy
+	case extended && distroItself[ext.Packager] && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
+		res.Verdict = FixedByDistroBackport
+		res.Why = fmt.Sprintf("version %s looks old, but %s says that its updates from %s on aren't affected (%s)",
+			p.Version, ext.Packager, ext.Fixed, ext.Source)
 	case extended && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
 		res.Verdict = FixedByVendorBackport
 		res.Why = fmt.Sprintf("version %s looks old, but it is %s or later, %s's build with the fix for %s (%s)",
@@ -575,17 +576,23 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 		res.Why = fmt.Sprintf("no known security data for distro %q", nonEmpty(in.Doc.Distro.ID, "unknown"))
 	default:
 		st, checked := in.Feed[cve]
-		fix, listed := feedLists(st, p)
+		fixes, listed := feedLists(st, p)
 		switch {
 		case checked && !listed:
 			res.Verdict = NeedsVendorConfirmation
 			res.Why = fmt.Sprintf("the %s security data in Grype's database doesn't list %s for this package, so the absence of a match proves nothing", distro, cve)
+		case checked && len(fixes) == 0:
+			res.Verdict = NeedsVendorConfirmation
+			res.Why = fmt.Sprintf("the %s security data lists %s for this package without a fixed version, so the absence of a match proves nothing", distro, cve)
+		// Grype reports every build below the fix unless its configuration hides the
+		// package from it, by an exclude or another distro.
+		case checked && !slices.ContainsFunc(fixes, func(fix string) bool { return reaches(p, fix) }):
+			res.Verdict = Unknown
+			res.Why = fmt.Sprintf("version %s is older than %s, the first fixed one in the %s security data, but Grype reported no match; check Grype's configuration", p.Version, strings.Join(fixes, " or "), distro)
 		case checked:
 			res.Verdict = FixedByDistroBackport
 			res.Why = fmt.Sprintf("version %s looks old, but the %s security data lists %s and has no open match for it", p.Version, distro, cve)
-			if fix != "" {
-				res.Why += fmt.Sprintf(" (fixed in %s)", fix)
-			}
+			res.Why += fmt.Sprintf(" (fixed in %s)", strings.Join(fixes, " or "))
 		default:
 			res.Verdict, res.Unconfirmed = FixedByDistroBackport, true
 			res.Why = fmt.Sprintf("version %s looks old, but the %s security data has no open match for it (feed coverage not checked)", p.Version, distro)
@@ -603,7 +610,7 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 
 // sapiSuffixRE and modPHPRE find what a binary package's name adds to its PHP branch.
 var (
-	sapiSuffixRE = regexp.MustCompile(`-(cli|fpm|cgi|modphp|apache2|embed|embedded|fastcgi|litespeed|frankenphp)$`)
+	sapiSuffixRE = regexp.MustCompile(`-(cli|fpm|cgi|modphp|apache2?|embed|embedded|fastcgi|litespeed|frankenphp)$`)
 	modPHPRE     = regexp.MustCompile(`^(libapache2-mod-|apache2-mod_)`)
 )
 
@@ -631,25 +638,45 @@ func feedNames(p PHP) []string {
 }
 
 // feedLists reports whether a distro's security data for a CVE covers a package's own PHP
-// branch, and the first fixed version for it. The RHEL family calls every module
+// branch, and the fixed versions it gives for it. The RHEL family calls every module
 // stream's package "php", so there only a fix in the same branch counts: data for the
 // 8.2 stream says nothing about 8.0.
-func feedLists(st grypejson.FeedStatus, p PHP) (fix string, listed bool) {
+func feedLists(st grypejson.FeedStatus, p PHP) (fixes []string, listed bool) {
 	v, ok := phpver.Parse(p.Version)
 	for _, name := range feedNames(p) {
-		fixes, found := st[strings.ToLower(name)]
+		all, found := st[strings.ToLower(name)]
 		if !found {
 			continue
 		}
-		for _, f := range fixes {
-			if fv, parsed := phpver.Parse(f); ok && parsed && fv.Branch() == v.Branch() {
-				return f, true
+		for _, f := range all {
+			if fv, parsed := phpver.Parse(f); ok && parsed && fv.Branch() == v.Branch() && !slices.Contains(fixes, f) {
+				fixes = append(fixes, f)
 			}
 		}
 		// "php8.3" and "php83" name their branch; "php" and "php8" don't.
-		listed = listed || branchNameRE.MatchString(name)
+		listed = listed || len(fixes) > 0 || branchNameRE.MatchString(name)
 	}
-	return "", listed
+	return fixes, listed
+}
+
+// moduleRE finds a module build in an rpm release. AlmaLinux and Rocky number theirs
+// apart from Red Hat's, whose data covers them.
+var moduleRE = regexp.MustCompile(`\.module[+_].*$`)
+
+// reaches reports whether a package is at or above a fixed version of its distro. The PHP
+// version is compared by itself too: a rebuild with a higher epoch sorts above any fix.
+func reaches(p PHP, fix string) bool {
+	v, ok1 := phpver.Parse(p.Version)
+	f, ok2 := phpver.Parse(fix)
+	cmp := pkgCompare(p.Type)
+	if !ok1 || !ok2 || cmp == nil || phpver.Less(v.Triple(), f.Triple()) {
+		return false
+	}
+	installed := p.Version
+	if p.Type == "rpm" {
+		installed, fix = moduleRE.ReplaceAllString(installed, ""), moduleRE.ReplaceAllString(fix, "")
+	}
+	return cmp(installed, fix) >= 0
 }
 
 var branchNameRE = regexp.MustCompile(`\d\.?\d`)
@@ -679,13 +706,21 @@ func UploadDefault(php []PHP) string {
 	return out
 }
 
-func servesOutsideFPM(php []PHP) bool {
+func inBackports(cve string) bool {
+	a, _ := advisory.ByID(cve)
+	return a.InBackports
+}
+
+// OutsideFPM corrects a setting that only FPM's pools turn off for an image that also has
+// PHP serving without FPM.
+func OutsideFPM(s phpini.Setting, php []PHP) phpini.Setting {
 	for _, p := range php {
-		if p.SAPI != "cli" && p.SAPI != "fpm" {
-			return true
+		if s.Effective == "off-in-fpm-pool" && p.SAPI != "cli" && p.SAPI != "fpm" {
+			s.Effective = "on"
+			s.Why = "turned off in every FPM pool, but this image also has PHP that serves without FPM"
 		}
 	}
-	return false
+	return s
 }
 
 func uploadNote(r Report) string {
@@ -754,10 +789,20 @@ func pkgValid(typ, v string) bool {
 	return typ != "apk" || pkgver.ValidAPK(v)
 }
 
-// Packagers that extend a distro release's support after the distro's own ends, with
+// Rows of packagers.csv for a distro's own packages: from the distro itself, where its
+// security data leaves out a CVE that its update for another one closed, and from
+// packagers that extend a release's support after the distro's own ends, with
 // builds that carry no marker of their own. Their packagers.csv rows are scoped to a
 // distro release, and a build at or above the row's version can only have come from them.
-var distroExtenders = map[string]bool{"Freexian ELTS": true}
+var (
+	distroExtenders = map[string]bool{"Freexian ELTS": true, "Ubuntu": true, "Red Hat": true}
+	distroItself    = map[string]bool{"Ubuntu": true, "Red Hat": true}
+)
+
+// redHatRE matches the releases of Red Hat's PHP and its rebuilds, a module's
+// ("8.module+el8.10.0+25117+30337cca") or an update's ("8.el9_8.1"). Other repositories' builds
+// for the same release ("42.el9") number theirs apart.
+var redHatRE = regexp.MustCompile(`\.(module[+_]el\d+|el\d+_\d+)\.`)
 
 // debianUpdateRE finds Debian's stable-update counter, "deb11u" in "7.4.33-1+deb11u14".
 var debianUpdateRE = regexp.MustCompile(`deb\d+u`)
@@ -786,6 +831,9 @@ func extendedBackport(p PHP, cve, distro string) (advisory.Backport, bool) {
 	found := false
 	for _, b := range advisory.Backports {
 		if !distroExtenders[b.Packager] || b.Distro != distro || b.Branch != v.Branch() || b.Fixed == "" || !b.Covers(cve) {
+			continue
+		}
+		if b.Packager == "Red Hat" && !redHatRE.MatchString(p.Version) {
 			continue
 		}
 		if !sameDebianLine(p.Version, b.Fixed) || pkgver.CompareEpoch(p.Version, b.Fixed) > 0 || !pkgValid(p.Type, b.Fixed) {
@@ -827,7 +875,7 @@ var rebasesSupported = map[string]bool{"Sury": true, "Remi": true, "cPanel": tru
 func byPackager(p PHP, cve, distro string, builtBeforeFix bool) (Verdict, string) {
 	base, why := ByVersion(p.Version, cve)
 	v, ok := phpver.Parse(p.Version)
-	if !ok || base == Fixed || base == NotAffected {
+	if !ok || base == Fixed || base == NotAffected && !inBackports(cve) {
 		return base, fmt.Sprintf("%s build: %s", p.Provider, why)
 	}
 	b := v.Branch()
@@ -853,6 +901,8 @@ func byPackager(p PHP, cve, distro string, builtBeforeFix bool) (Verdict, string
 		}
 	}
 	switch {
+	case base == NotAffected && !found:
+		return base, fmt.Sprintf("%s build: %s", p.Provider, why)
 	// Fixed only on the row's own distro build; another build of the same stream can
 	// only show that a build is older.
 	case found && exact && cmp(p.Version, first.Fixed) >= 0:
@@ -861,6 +911,8 @@ func byPackager(p PHP, cve, distro string, builtBeforeFix bool) (Verdict, string
 	case found && cmp(p.Version, first.Fixed) < 0:
 		return Vulnerable, fmt.Sprintf("%s's first PHP %d.%d build with the fix is %s; this build is older (%s)",
 			p.Provider, b[0], b[1], first.Fixed, first.Source)
+	case base == NotAffected:
+		return NeedsVendorConfirmation, fmt.Sprintf("%s names %s for its PHP %d.%d builds, and whichphp can't tell whether this one has the fix (%s)", p.Provider, cve, b[0], b[1], first.Source)
 	case noFix != "":
 		return base, fmt.Sprintf("%s; %s published no fix for PHP %d.%d (%s)", why, p.Provider, b[0], b[1], noFix)
 	case builtBeforeFix && base == VulnerableEOL:
