@@ -69,27 +69,26 @@ func TestBaseAdvice(t *testing.T) {
 		want string
 	}{
 		{"supported branch", &BaseImage{Image: "php", PHPVersion: "8.4.26", Variant: "apache", OS: "trixie"}, []PHP{cli("8.4.26", Vulnerable)},
-			"Rebuild it on the current php:8.4-apache, which has 8.4.27 or later"},
+			"Rebuild it on the current php:8.4-apache, which has 8.4.29 or later"},
 		// The official image stopped building bullseye before the fix; the floating tag got it.
 		{"an old Debian release", &BaseImage{Image: "php", PHPVersion: "8.2.20", Variant: "fpm", OS: "bullseye"}, []PHP{cli("8.2.20", Vulnerable)},
-			"the current php:8.2-fpm, which has 8.2.35"},
+			"the current php:8.2-fpm, which has 8.2.37"},
 		{"Alpine", &BaseImage{Image: "php", PHPVersion: "8.3.35", Variant: "fpm", OS: "alpine3.18"}, []PHP{cli("8.3.35", Vulnerable)},
-			"the current php:8.3-fpm-alpine, which has 8.3.36"},
+			"the current php:8.3-fpm-alpine, which has 8.3.38"},
 		{"variant not shown", &BaseImage{Image: "php", PHPVersion: "8.3.35"}, []PHP{cli("8.3.35", Vulnerable)},
-			"a current php:8.3 image of the same variant (cli or zts), which has 8.3.36"},
+			"a current php:8.3 image of the same variant (cli or zts), which has 8.3.38"},
 		{"end-of-life branch", &BaseImage{Image: "php", PHPVersion: "8.1.34", Variant: "fpm"}, []PHP{cli("8.1.34", VulnerableEOL)}, "PHP 8.1 gets no upstream fix"},
 		{"base already fixed", &BaseImage{Image: "php", PHPVersion: "8.4.27", Variant: "apache"}, []PHP{cli("8.4.27", Fixed)}, ""},
 		// The base's PHP was replaced by a fixed one; a vulnerable distro package elsewhere in
 		// the image isn't fixed by a new base.
 		{"base PHP replaced", &BaseImage{Image: "php", PHPVersion: "8.4.26", Variant: "apache"}, []PHP{cli("8.4.27", Fixed), debianPHP}, ""},
 		{"no PHP left from the base", &BaseImage{Image: "php", PHPVersion: "8.4.26"}, []PHP{debianPHP}, ""},
-		// A pre-release base isn't an end-of-life branch.
-		{"pre-release branch", &BaseImage{Image: "php", PHPVersion: "8.6.0RC2"}, []PHP{cli("8.6.0RC2", Vulnerable)}, ""},
+		{"pre-release branch", &BaseImage{Image: "php", PHPVersion: "8.6.0RC2"}, []PHP{cli("8.6.0RC2", Vulnerable)}, "which has 8.6.1 or later"},
 		{"Bitnami", &BaseImage{Image: "bitnami/php-fpm", PHPVersion: "8.2.26"}, []PHP{cli("8.2.26", Vulnerable)}, ""},
 		{"no base", nil, []PHP{cli("8.4.26", Vulnerable)}, ""},
 	}
 	for _, c := range cases {
-		got := baseAdvice(c.base, c.php)
+		got := baseAdvice(c.base, c.php, now)
 		if (c.want == "") != (got == "") || !strings.Contains(got, c.want) {
 			t.Errorf("%s: got %q, want it to contain %q", c.name, got, c.want)
 		}

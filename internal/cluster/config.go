@@ -785,10 +785,10 @@ func (c *configMaps) applyConfig(ctx context.Context, cr *ContainerResult) {
 			read[p] = content
 		}
 	}
-	s := phpini.Evaluate(read, true).Settings[phpini.UploadProgress]
+	s := phpini.Evaluate(read, true, r.uploadDefault).Settings[phpini.UploadProgress]
 	cr.UploadProgress, cr.UploadProgressSetIn = s.Effective, s.SetIn
 	if len(stray) > 0 {
-		matters := phpini.Evaluate(files, true).Settings[phpini.UploadProgress].Effective != s.Effective
+		matters := phpini.Evaluate(files, true, r.uploadDefault).Settings[phpini.UploadProgress].Effective != s.Effective
 		paths := make([]string, 0, len(stray))
 		for p := range stray {
 			paths = append(paths, p)

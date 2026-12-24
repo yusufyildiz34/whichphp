@@ -34,6 +34,7 @@ var configPath = regexp.MustCompile(`(?i)(^|/)(etc|usr/local/etc|opt)/.*(php|fpm
 var (
 	iniLine     = regexp.MustCompile(`^\s*([A-Za-z0-9_.]+)\s*=\s*(.*)$`)
 	poolLine    = regexp.MustCompile(`^\s*php_(admin_)?(value|flag)\[([A-Za-z0-9_.]+)\]\s*=\s*(.*)$`)
+	hostOrPath  = regexp.MustCompile(`(?i)^(host|path)\s*=`)
 	sectionLine = regexp.MustCompile(`^\s*\[\s*([^\]]*?)\s*\]\s*([;#].*)?$`)
 	includeLine = regexp.MustCompile(`^\s*include\s*=\s*(.*?)\s*(;.*)?$`)
 )
@@ -75,8 +76,9 @@ type poolOverride struct {
 
 // Evaluate computes effective settings from file contents keyed by path. contentSeen
 // tells whether the SBOM was produced with file-content capture; without it the
-// settings can't be known.
-func Evaluate(files map[string]string, contentSeen bool) Result {
+// settings can't be known. uploadDefault is the compiled default of UploadProgress in the
+// image's PHP, "on", "off" or "unknown", which holds where no file sets it.
+func Evaluate(files map[string]string, contentSeen bool, uploadDefault string) Result {
 	res := Result{Settings: map[string]Setting{}, ContentSeen: contentSeen}
 	if !contentSeen {
 		for d := range directives {
@@ -164,6 +166,8 @@ func Evaluate(files map[string]string, contentSeen bool) Result {
 		label string
 		value *bool
 		setIn string
+		// partlyOn is the file whose [HOST=] or [PATH=] section turns it on.
+		partlyOn string
 	}
 	values := map[string][]treeValue{}
 	roots := make([]string, 0, len(trees))
@@ -184,14 +188,27 @@ func Evaluate(files map[string]string, contentSeen bool) Result {
 			cur[d] = treeValue{label: t.label}
 		}
 		for _, e := range t.entries {
+			special := false
 			for _, l := range e.lines {
+				if m := sectionLine.FindStringSubmatch(l); m != nil {
+					special = hostOrPath.MatchString(unquote(m[1]))
+					continue
+				}
 				m := iniLine.FindStringSubmatch(l)
 				if m == nil {
 					continue
 				}
 				d := strings.ToLower(m[1])
+				if special {
+					// It holds for one host or path only, so an off there turns nothing
+					// off for the rest, and an on still counts.
+					if v := parseBool(m[2]); directives[d] && (v == nil || *v) {
+						cur[d] = treeValue{label: t.label, value: cur[d].value, setIn: cur[d].setIn, partlyOn: e.path}
+					}
+					continue
+				}
 				if directives[d] {
-					cur[d] = treeValue{label: t.label, value: parseBool(m[2]), setIn: e.path}
+					cur[d] = treeValue{label: t.label, value: parseBool(m[2]), setIn: e.path, partlyOn: cur[d].partlyOn}
 				}
 			}
 		}
@@ -212,22 +229,49 @@ func Evaluate(files map[string]string, contentSeen bool) Result {
 			serving = all
 		}
 		var s Setting
-		on := false
+		// PHP's own default for the other directive is on.
+		def := "on"
+		if d == UploadProgress {
+			def = uploadDefault
+		}
+		base := "off"
 		if len(serving) == 0 {
-			on = true
-			s.Why = "no php.ini or conf.d files in the image, so PHP's compiled default (on) applies"
+			base = def
+			s.Why = "no php.ini or conf.d files in the image, so PHP's compiled default (" + def + ") applies"
 		} else {
+			unset, partly := false, false
 			for _, v := range serving {
-				if v.value == nil || *v.value {
-					on = true
+				switch {
+				case v.setIn != "" && (v.value == nil || *v.value):
+					base = "on"
+				case v.setIn == "":
+					unset = true
 				}
 				if v.setIn != "" {
 					s.SetIn = append(s.SetIn, v.setIn)
 				}
+				if v.partlyOn != "" {
+					partly = true
+					if v.partlyOn != v.setIn {
+						s.SetIn = append(s.SetIn, v.partlyOn)
+					}
+				}
 			}
-			if on {
+			switch {
+			case base == "on":
+				s.Why = "turned on, or set to a value whichphp can't read, in the php.ini/conf.d files that serve web traffic"
+			case partly:
+				base = "on"
+				s.Why = "turned on for a host or path in the php.ini/conf.d files that serve web traffic"
+			case unset && def == "on":
+				base = "on"
 				s.Why = "not turned off in the php.ini/conf.d files that serve web traffic"
-			} else {
+			case unset && def == "off":
+				s.Why = "off by default in this PHP, and not turned on in the php.ini/conf.d files that serve web traffic"
+			case unset:
+				base = "unknown"
+				s.Why = "not set in the php.ini/conf.d files that serve web traffic, and the packager may have kept it on by default"
+			default:
 				s.Why = "turned off in every php.ini/conf.d tree that serves web traffic"
 			}
 		}
@@ -261,19 +305,17 @@ func Evaluate(files map[string]string, contentSeen bool) Result {
 		case poolOn && poolOff:
 			s.Effective = "on"
 			s.Why = "turned on in one FPM pool and off in another"
-		case poolOn && !on:
+		case poolOn && base != "on":
 			s.Effective = "on"
-			s.Why = "off in php.ini/conf.d, but an FPM pool turns it on or sets a value whichphp can't read"
-		case on && poolOff && inherits:
-			s.Effective = "on"
-			s.Why = "on in php.ini/conf.d; an FPM pool turns it off, but another pool doesn't"
-		case on && poolOff:
+			s.Why = "not on in php.ini/conf.d, but an FPM pool turns it on or sets a value whichphp can't read"
+		case base != "off" && poolOff && inherits:
+			s.Effective = base
+			s.Why = base + " in php.ini/conf.d; an FPM pool turns it off, but another pool doesn't"
+		case base != "off" && poolOff:
 			s.Effective = "off-in-fpm-pool"
-			s.Why = "on in php.ini/conf.d, but turned off in every FPM pool"
-		case on:
-			s.Effective = "on"
+			s.Why = base + " in php.ini/conf.d, but turned off in every FPM pool"
 		default:
-			s.Effective = "off"
+			s.Effective = base
 		}
 		res.Settings[d] = s
 	}
@@ -485,9 +527,9 @@ func unquote(s string) string {
 }
 
 func treeLabel(root string) string {
-	r := "/" + root
+	r := "/" + root + "/"
 	switch {
-	case strings.Contains(r, "/cli"):
+	case strings.Contains(r, "/cli/"):
 		return "cli"
 	case strings.Contains(r, "/fpm"):
 		return "fpm"

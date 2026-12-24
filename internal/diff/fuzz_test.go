@@ -5,7 +5,6 @@ import (
 	"encoding/json"
 	"testing"
 
-	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/verdict"
 )
 
@@ -22,7 +21,7 @@ func assertProvenOK(t *testing.T, r verdict.Report) {
 	fix := func(v verdict.Verdict) bool {
 		return v == verdict.Fixed || v == verdict.FixedByDistroBackport || v == verdict.FixedByVendorBackport || v == verdict.NotAffected
 	}
-	for _, cve := range advisory.CVEs {
+	for _, cve := range []string{cve1, cve2} {
 		if !fix(r.Verdicts[cve]) {
 			t.Fatalf("OK with %s %q", cve, r.Verdicts[cve])
 		}

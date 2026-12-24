@@ -33,7 +33,7 @@ func withFiles(action verdict.Action, version string, v verdict.Verdict, files m
 	r := rep(action, version, v)
 	r.ConfigFiles = files
 	if version != "" {
-		r.Settings = phpini.Evaluate(files, true).Settings
+		r.Settings = phpini.Evaluate(files, true, "on").Settings
 	}
 	return r
 }

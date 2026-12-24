@@ -12,6 +12,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/phpini"
 	"github.com/yusufyildiz34/whichphp/internal/verdict"
 )
@@ -22,10 +23,11 @@ const (
 )
 
 func cves(v verdict.Verdict, why string) map[string]verdict.CVEResult {
-	return map[string]verdict.CVEResult{
-		"CVE-2026-109618": {Verdict: v, Why: why},
-		"CVE-2026-109619": {Verdict: v, Why: why},
+	out := map[string]verdict.CVEResult{}
+	for _, cve := range advisory.CVEs {
+		out[cve] = verdict.CVEResult{Verdict: v, Why: why}
 	}
+	return out
 }
 
 // sample is a pre-fix image pulled from Docker Hub, with one vulnerable source build,
@@ -72,8 +74,8 @@ func sarifOf(t *testing.T, r verdict.Report) sarifRun {
 
 func TestSARIF(t *testing.T) {
 	run := sarifOf(t, sample())
-	// A rule per CVE, an "unproven" rule per CVE, and the mitigation rule.
-	if len(run.Tool.Driver.Rules) != 5 {
+	// A rule per CVE, an "unproven" rule per CVE, and the upload progress rule.
+	if len(run.Tool.Driver.Rules) != 2*len(advisory.CVEs)+1 {
 		t.Fatalf("got %d rules", len(run.Tool.Driver.Rules))
 	}
 	names := map[string]bool{}
@@ -86,7 +88,7 @@ func TestSARIF(t *testing.T) {
 	if run.Tool.Driver.Rules[0].Properties["security-severity"] != "9.2" {
 		t.Errorf("CVE rules need security-severity: %v", run.Tool.Driver.Rules[0].Properties)
 	}
-	// 2 CVEs for the vulnerable binary, 2 for the unknown one, 1 for the mitigation;
+	// Every CVE for the vulnerable binary and for the unknown one, 1 for upload progress;
 	// none for the backported package.
 	levels := map[string]int{}
 	for _, res := range run.Results {
@@ -102,7 +104,7 @@ func TestSARIF(t *testing.T) {
 			t.Errorf("missing primaryLocationLineHash: %+v", res.PartialFingerprints)
 		}
 	}
-	if len(run.Results) != 5 || levels["error"] != 2 || levels["warning"] != 3 {
+	if n := len(advisory.CVEs); len(run.Results) != 2*n+1 || levels["error"] != n || levels["warning"] != n+1 {
 		t.Fatalf("got %d results, levels %v", len(run.Results), levels)
 	}
 	// Uncertain results use a rule without a security-severity, so code scanning
@@ -169,7 +171,7 @@ func TestSARIFMitigationBranches(t *testing.T) {
 		r.Settings[phpini.UploadProgress] = phpini.Setting{Effective: effective}
 		got := ""
 		for _, res := range sarifOf(t, r).Results {
-			if res.RuleID == mitigationRule {
+			if res.RuleID == uploadRule {
 				got = res.Level
 			}
 		}
@@ -251,7 +253,7 @@ func isIRI(s string) bool {
 
 func TestOpenVEX(t *testing.T) {
 	doc := vexOf(t, sample(), VEXOptions{})
-	if doc.Context != "https://openvex.dev/ns/v0.2.0" || doc.Timestamp != "2026-10-31T12:00:00Z" || len(doc.Statements) != 6 ||
+	if doc.Context != "https://openvex.dev/ns/v0.2.0" || doc.Timestamp != "2026-10-31T12:00:00Z" || len(doc.Statements) != 3*len(advisory.CVEs) ||
 		!strings.HasPrefix(doc.Author, "whichphp") {
 		t.Fatalf("got %+v", doc)
 	}
@@ -262,7 +264,7 @@ func TestOpenVEX(t *testing.T) {
 			t.Error("affected needs an action statement")
 		}
 	}
-	if status["affected"] != 2 || status["fixed"] != 2 || status["under_investigation"] != 2 {
+	if n := len(advisory.CVEs); status["affected"] != n || status["fixed"] != n || status["under_investigation"] != n {
 		t.Fatalf("got %v", status)
 	}
 	p := doc.Statements[0].Products[0]
@@ -443,16 +445,13 @@ func TestCycloneDX(t *testing.T) {
 	}
 
 	// The three builds are in three states, so each CVE is listed once per build.
-	if len(bom.Vulnerabilities) != 6 {
+	if len(bom.Vulnerabilities) != 3*len(advisory.CVEs) {
 		t.Fatalf("got %d vulnerabilities", len(bom.Vulnerabilities))
 	}
 	states := map[string]int{}
 	for i, v := range bom.Vulnerabilities {
 		states[v.Analysis.State]++
-		wantID := "CVE-2026-109618"
-		if i >= 3 {
-			wantID = "CVE-2026-109619"
-		}
+		wantID := advisory.CVEs[i/3]
 		if v.ID != wantID || v.Source != (cdxSource{Name: "NVD", URL: "https://nvd.nist.gov/vuln/detail/" + wantID}) {
 			t.Errorf("vulnerability %d: %s, %+v", i, v.ID, v.Source)
 		}
@@ -463,7 +462,7 @@ func TestCycloneDX(t *testing.T) {
 			t.Errorf("vulnerability %s: bom-ref %s, affects %+v", v.ID, v.BOMRef, v.Affects)
 		}
 	}
-	if states["exploitable"] != 2 || states["resolved"] != 2 || states["in_triage"] != 2 {
+	if n := len(advisory.CVEs); states["exploitable"] != n || states["resolved"] != n || states["in_triage"] != n {
 		t.Errorf("states: %v", states)
 	}
 	if d := bom.Vulnerabilities[1].Analysis.Detail; d != "libphp 8.4.26 (upstream-build, apache-module): VULNERABLE: 8.4.26 is older than 8.4.27" {
@@ -500,7 +499,7 @@ func TestCycloneDXAnalysis(t *testing.T) {
 		r.PHP = []verdict.PHP{{Name: "php7.4-fpm", Version: "1:7.4.33-31", Type: "deb", Source: verdict.SourceThirdParty,
 			Provider: "Sury", SAPI: "fpm", CVEs: res}}
 		bom, _ := cdxOf(t, r)
-		if len(bom.Vulnerabilities) != 2 {
+		if len(bom.Vulnerabilities) != len(advisory.CVEs) {
 			t.Fatalf("%s: got %d vulnerabilities", c.verdict, len(bom.Vulnerabilities))
 		}
 		for _, v := range bom.Vulnerabilities {
@@ -543,6 +542,7 @@ func TestCycloneDXSplitsDifferingStates(t *testing.T) {
 		"CVE-2026-109618/pkg:generic/php@8.4.26 exploitable pkg:generic/php@8.4.26",
 		"CVE-2026-109619 exploitable pkg:generic/php@7.2.34,pkg:generic/php@8.4.26",
 	}
+	got = got[:min(3, len(got))] // the other CVEs have no results here
 	if strings.Join(got, "\n") != strings.Join(want, "\n") {
 		t.Fatalf("got\n%s\nwant\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"))
 	}
@@ -556,7 +556,7 @@ func TestCycloneDXNoPHP(t *testing.T) {
 	r := sample()
 	r.PHP, r.Action = nil, verdict.ActionNoPHP
 	bom, raw := cdxOf(t, r)
-	if !strings.Contains(raw, `"components": []`) || len(bom.Vulnerabilities) != 2 {
+	if !strings.Contains(raw, `"components": []`) || len(bom.Vulnerabilities) != len(advisory.CVEs) {
 		t.Fatalf("got:\n%s", raw)
 	}
 	// The same words as OpenVEX, and never a state that would hide a finding.
@@ -584,7 +584,7 @@ func TestCycloneDXDirectory(t *testing.T) {
 	if strings.Contains(raw, "/home/me") {
 		t.Errorf("the BOM leaks a local path:\n%s", raw)
 	}
-	if len(bom.Vulnerabilities) != 2 || bom.Vulnerabilities[0].Analysis.State != "resolved" {
+	if len(bom.Vulnerabilities) != len(advisory.CVEs) || bom.Vulnerabilities[0].Analysis.State != "resolved" {
 		t.Errorf("vulnerabilities: %+v", bom.Vulnerabilities)
 	}
 	r.PHP = nil

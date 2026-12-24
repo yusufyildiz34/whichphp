@@ -103,7 +103,8 @@ func OpenVEX(w io.Writer, r verdict.Report, opt VEXOptions) error {
 		Version:   1,
 		Tooling:   strings.TrimSpace("whichphp " + r.Version),
 	}
-	for _, cve := range advisory.CVEs {
+	for _, a := range advisory.Advisories {
+		cve := a.ID
 		if len(r.PHP) == 0 {
 			doc.Statements = append(doc.Statements, vexStatement{
 				Vulnerability: vexVuln{Name: cve},
@@ -129,7 +130,7 @@ func OpenVEX(w io.Writer, r verdict.Report, opt VEXOptions) error {
 			case "not_affected":
 				st.Justification = "vulnerable_code_not_present"
 			case "affected":
-				st.ActionStatement = "Rebuild or replace the image with PHP " + fixedReleases() +
+				st.ActionStatement = "Rebuild or replace the image with PHP " + a.FixedReleases() +
 					", or a distro package that carries the backport. PHP 8.1 and older get no upstream fix."
 			}
 			doc.Statements = append(doc.Statements, st)

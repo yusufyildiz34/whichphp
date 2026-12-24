@@ -3,6 +3,7 @@ package verdict
 import (
 	"fmt"
 	"strings"
+	"time"
 
 	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/phpver"
@@ -88,7 +89,7 @@ func hasPath(php []PHP, path string) bool {
 // baseAdvice says what to rebuild on when the PHP the base shipped, still in the image
 // under /usr/local, is vulnerable. Another vulnerable PHP in the image (a distro package)
 // isn't fixed by a new base, so it gets no advice here.
-func baseAdvice(b *BaseImage, php []PHP) string {
+func baseAdvice(b *BaseImage, php []PHP, now time.Time) string {
 	if b == nil || b.Image != "php" {
 		return ""
 	}
@@ -97,13 +98,17 @@ func baseAdvice(b *BaseImage, php []PHP) string {
 		return ""
 	}
 	br := v.Branch()
-	fixed, supported := advisory.Fixed[br]
+	newest, supported := advisory.Security[br]
+	since, ended := advisory.BranchEnded(br, now)
 	switch {
 	case !supported && phpver.Less([3]int{br[0], br[1], 0}, [3]int{8, 2, 0}):
-		return fmt.Sprintf("This image was built on the official php image with PHP %s. PHP %d.%d gets no upstream fix: move it to a php image of a supported branch (8.2 or later) and rebuild.",
+		return fmt.Sprintf("This image was built on the official php image with PHP %s. PHP %d.%d gets no upstream fix: move it to a php image of a supported branch and rebuild.",
 			b.PHPVersion, br[0], br[1])
 	case !supported:
 		return ""
+	case ended:
+		return fmt.Sprintf("This image was built on the official php image with PHP %s. PHP %d.%d got its last security fixes on %s: move it to a php image of a supported branch and rebuild.",
+			b.PHPVersion, br[0], br[1], since.Format("January 2, 2006"))
 	}
 	// The floating tags: the official image stops building old Debian and Alpine
 	// releases, so a tag with the base's own release may never get the fix.
@@ -119,7 +124,7 @@ func baseAdvice(b *BaseImage, php []PHP) string {
 		image = fmt.Sprintf("a current php:%s image of the same variant (cli or zts)", tag)
 	}
 	return fmt.Sprintf("This image was built on the official php image with PHP %s. Rebuild it on %s, which has %s or later.",
-		b.PHPVersion, image, phpver.FormatTriple(fixed))
+		b.PHPVersion, image, phpver.FormatTriple(newest))
 }
 
 // baseVulnerable reports whether the image still holds the base's own PHP, an upstream

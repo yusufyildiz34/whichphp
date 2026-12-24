@@ -229,7 +229,7 @@ func TestChanges(t *testing.T) {
 	if d.Action != (Change{"ACTION_NEEDED", "OK"}) || d.UploadProgress != (Change{"on", "off"}) {
 		t.Errorf("action %+v, upload progress %+v", d.Action, d.UploadProgress)
 	}
-	if d.Verdicts[cve1] != (VerdictChange{Before: "VULNERABLE", After: "FIXED_BY_DISTRO_BACKPORT"}) || len(d.Verdicts) != 2 {
+	if d.Verdicts[cve1] != (VerdictChange{Before: "VULNERABLE", After: "FIXED_BY_DISTRO_BACKPORT"}) || len(d.Verdicts) != len(advisory.CVEs) {
 		t.Errorf("verdicts: %+v", d.Verdicts)
 	}
 	if got := pairs(d); !reflect.DeepEqual(got, []string{
@@ -441,11 +441,11 @@ func TestTable(t *testing.T) {
 	for _, want := range []string{
 		"PHP builds:\n" +
 			"  changed    libphp 8.4.26 → 8.4.27 (apache-module)\n" +
-			"    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED\n" +
+			"    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED\n" +
 			"  changed    php-cli 8.4.26 → 8.4.27 (cli)\n" +
-			"    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED\n" +
+			"    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED\n" +
 			"  added      php-fpm 8.4.27 (fpm)\n" +
-			"    CVE-2026-109618, CVE-2026-109619: FIXED\n",
+			"    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: FIXED\n",
 		"Notes on the after image:\n  - session.upload_progress.enabled is on by default in this image. Until PHP fixes CVE-2026-115560, turn it off server-wide.\n",
 		"\nResult: Fixed by this change: ACTION NEEDED → OK (exit 0)\n",
 	} {
@@ -469,7 +469,7 @@ func TestTableShowsEveryKindOfChange(t *testing.T) {
 	for _, want := range []string{
 		"  changed    php8.2-fpm 8.2.29-1~deb12u1 → php8.4-fpm 8.4.27-1 (fpm)\n",
 		"  changed    libapache2-mod-php8.2 8.2.29-1~deb12u1 → libphp 8.4.27 (apache-module, matched by SAPI)\n",
-		"  removed    php8.2-cgi 8.2.29-1~deb12u1 (cgi)\n    CVE-2026-109618, CVE-2026-109619: VULNERABLE\n",
+		"  removed    php8.2-cgi 8.2.29-1~deb12u1 (cgi)\n    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE\n",
 	} {
 		if !strings.Contains(buf.String(), want) {
 			t.Errorf("table lacks %q:\n%s", want, buf.String())
@@ -583,7 +583,7 @@ func TestUnconfirmedBackport(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, want := range []string{
-		"    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED_BY_DISTRO_BACKPORT (unconfirmed)\n",
+		"    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED_BY_DISTRO_BACKPORT (unconfirmed)\n",
 		"Result: Better, but not proven fixed: ACTION NEEDED → OK (exit 0)\n",
 	} {
 		if !strings.Contains(buf.String(), want) {

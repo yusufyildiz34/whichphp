@@ -33,15 +33,15 @@ type Backport struct {
 	Distro string
 	// Fixed is the first fixed package version, compared the way the package's own
 	// format orders versions. "{el}" in it stands for the installed build's EL dist tag
-	// ("el8"). Empty means the packager published no fix.
+	// ("el8"). Empty means the packager published no fix for CVEs.
 	Fixed string
 	CVEs  []string
 	// Source links to the packager's own statement.
 	Source string
 }
 
-// Fixes reports whether the row's build fixes cve.
-func (b Backport) Fixes(cve string) bool { return slices.Contains(b.CVEs, cve) }
+// Covers reports whether the row says something about cve.
+func (b Backport) Covers(cve string) bool { return slices.Contains(b.CVEs, cve) }
 
 // Backports are the rows of packagers.csv.
 var Backports = mustParseBackports(packagersCSV)
@@ -122,17 +122,14 @@ func ParseBackports(data []byte) ([]Backport, error) {
 			}
 			b.CVEs = append(b.CVEs, c)
 		}
-		if b.Fixed != "" && len(b.CVEs) == 0 {
-			return nil, fmt.Errorf("line %d: a fixed build must name the CVEs it fixes", line)
+		if len(b.CVEs) == 0 {
+			return nil, fmt.Errorf("line %d: a row must name the CVEs its source covers", line)
 		}
 		if b.Fixed != "" && !fixedRE.MatchString(strings.ReplaceAll(b.Fixed, "{el}", "el0")) {
 			return nil, fmt.Errorf("line %d: %q isn't [epoch:]version-release with a numeric epoch and {el} as the only placeholder", line, b.Fixed)
 		}
 		if v, ok := phpver.Parse(b.Fixed); b.Fixed != "" && (!ok || v.Branch() != b.Branch) {
 			return nil, fmt.Errorf("line %d: %q isn't a PHP %d.%d version", line, b.Fixed, b.Branch[0], b.Branch[1])
-		}
-		if b.Fixed == "" && len(b.CVEs) > 0 {
-			return nil, fmt.Errorf("line %d: a row without a fix applies to every CVE; leave the CVEs empty", line)
 		}
 		if u, err := url.Parse(b.Source); err != nil || u.Scheme != "https" || u.Host == "" {
 			return nil, fmt.Errorf("line %d: source %q isn't an https URL", line, b.Source)

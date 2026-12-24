@@ -291,6 +291,7 @@ type imageFlags struct {
 	noGrype          bool
 	maxDBAgeDays     int
 	failOnMitigation bool
+	failOnBehind     bool
 	skipFeedCheck    bool
 	keep             string
 	verbose          bool
@@ -310,7 +311,8 @@ func newImageFlags(out io.Writer) *imageFlags {
 	f.fs.StringVar(&f.grypeJSON, "grype-json", "", "use existing Grype JSON output instead of running grype")
 	f.fs.BoolVar(&f.noGrype, "no-grype", false, "don't use Grype; distro packages get UNKNOWN")
 	f.fs.IntVar(&f.maxDBAgeDays, "max-db-age", 7, "days after which Grype's database counts as stale (0 to disable)")
-	f.fs.BoolVar(&f.failOnMitigation, "fail-on-mitigation", false, "exit 1 when session.upload_progress is on (CVE-2026-115560)")
+	f.fs.BoolVar(&f.failOnMitigation, "fail-on-mitigation", false, "exit 1 when session.upload_progress.enabled is on")
+	f.fs.BoolVar(&f.failOnBehind, "fail-on-behind", false, "exit 1 when an upstream PHP build is older than the newest security release of its branch")
 	f.fs.BoolVar(&f.skipFeedCheck, "skip-feed-check", false, "don't ask Grype's database whether distro feeds list the CVEs")
 	f.fs.StringVar(&f.keep, "keep", "", "directory to keep the SBOM and Grype output in")
 	f.fs.BoolVar(&f.verbose, "verbose", false, "show Syft and Grype progress")
@@ -456,7 +458,7 @@ func scan(ctx context.Context, f *imageFlags, input string, stderr io.Writer, ca
 
 	var tools runner.Tools
 	if needSyft || needGrypeBin {
-		t, err := runner.Find(needGrypeBin)
+		t, err := runner.Find(needSyft, needGrypeBin)
 		if err != nil && (needSyft || f.grypeJSON == "") {
 			return verdict.Report{}, err
 		}
@@ -499,7 +501,7 @@ func scan(ctx context.Context, f *imageFlags, input string, stderr io.Writer, ca
 
 	in := verdict.Inputs{
 		Doc: doc, Input: input, ContentCaptured: captured, Now: time.Now(),
-		MaxDBAge: time.Duration(f.maxDBAgeDays) * 24 * time.Hour, FailOnMitigation: f.failOnMitigation,
+		MaxDBAge: time.Duration(f.maxDBAgeDays) * 24 * time.Hour, FailOnMitigation: f.failOnMitigation, FailOnBehind: f.failOnBehind,
 		ToolVersion: version,
 	}
 
@@ -526,14 +528,22 @@ func scan(ctx context.Context, f *imageFlags, input string, stderr io.Writer, ca
 					in.DBBuilt = s.Built
 				}
 			}
+			if f.grypeJSON != "" {
+				// The matches are as old as the database they came from, not this one.
+				if built := grypejson.LoadBuilt(f.grypeJSON); !built.IsZero() {
+					in.DBBuilt = built
+				}
+			}
 			if !f.skipFeedCheck && hasDistroPHP(doc) {
 				key := grypeDistro(doc.Distro.ID, doc.Distro.VersionID)
 				if cached, ok := cache[key]; ok && key != "" {
 					in.Feed = cached
 				} else {
-					in.Feed = feedCoverage(ctx, tools, stderr, f, doc, dir)
-					if cache != nil && key != "" {
-						cache[key] = in.Feed
+					feed, complete := feedCoverage(ctx, tools, stderr, f, doc, dir)
+					in.Feed = feed
+					// A failed lookup may work for the next image.
+					if cache != nil && key != "" && complete {
+						cache[key] = feed
 					}
 				}
 			}
@@ -548,53 +558,53 @@ func scan(ctx context.Context, f *imageFlags, input string, stderr io.Writer, ca
 	return rep, nil
 }
 
-// feedCoverage asks Grype's database whether the image's distro security data lists
+// feedCoverage asks Grype's database what the image's distro security data lists for
 // each CVE. Grype filters by distro itself (--distro), so release naming differences
 // don't matter: Grype's output writes Ubuntu 24.04 as "24.4" and RHEL as "redhat",
 // while Syft reports "24.04" and "rhel". Comparing those ourselves gave false
-// NEEDS_VENDOR_CONFIRMATION verdicts. It returns nil when the answer can't be trusted, and verdicts then fall
-// back to match-only evidence. The raw outputs are saved in dir.
-func feedCoverage(ctx context.Context, tools runner.Tools, stderr io.Writer, f *imageFlags, doc *syftjson.Document, dir string) map[string]grypejson.FeedStatus {
+// NEEDS_VENDOR_CONFIRMATION verdicts. A CVE whose answer can't be trusted is left out,
+// and complete is then false: no match proves nothing for it. The raw outputs are saved
+// in dir.
+func feedCoverage(ctx context.Context, tools runner.Tools, stderr io.Writer, f *imageFlags, doc *syftjson.Document, dir string) (feed map[string]grypejson.FeedStatus, complete bool) {
 	distro := grypeDistro(doc.Distro.ID, doc.Distro.VersionID)
 	if distro == "" {
-		return nil
+		return nil, false
 	}
-	out := map[string]grypejson.FeedStatus{}
+	feed, complete = map[string]grypejson.FeedStatus{}, true
 	for _, cve := range advisory.CVEs {
-		// First make sure the database knows the CVE at all and that we can read the output.
-		all, err := tools.DBSearch(ctx, cve, "")
-		saveRaw(dir, "dbsearch-"+cve+".json", all)
+		st, err := feedStatus(ctx, tools, cve, distro, dir)
 		if err != nil {
-			progress(stderr, f, "Couldn't search Grype's database (%v); distro verdicts use matches only.", err)
-			return nil
+			progress(stderr, f, "Couldn't tell from Grype's database whether %s lists %s (%v).", distro, cve, err)
+			complete = false
+			continue
 		}
-		if entries, err := grypejson.ParseSearch(all); err != nil || len(entries) == 0 {
-			progress(stderr, f, "Couldn't read Grype's database search output; distro verdicts use matches only.")
-			return nil
-		}
-		filtered, err := tools.DBSearch(ctx, cve, distro)
-		saveRaw(dir, "dbsearch-"+cve+"-"+strings.ReplaceAll(distro, ":", "-")+".json", filtered)
-		if err != nil {
-			progress(stderr, f, "Couldn't search Grype's database for %s (%v); distro verdicts use matches only.", distro, err)
-			return nil
-		}
-		entries, err := grypejson.ParseSearch(filtered)
-		if err != nil {
-			return nil
-		}
-		st := grypejson.FeedStatus{}
-		for _, e := range entries {
-			if e.Package != "" && !strings.Contains(strings.ToLower(e.Package), "php") {
-				continue
-			}
-			st.Listed = true
-			if st.FixVersion == "" {
-				st.FixVersion, st.Package = e.FixVersion, e.Package
-			}
-		}
-		out[cve] = st
+		feed[cve] = st
 	}
-	return out
+	return feed, complete
+}
+
+func feedStatus(ctx context.Context, tools runner.Tools, cve, distro, dir string) (grypejson.FeedStatus, error) {
+	// First make sure the database knows the CVE at all and that we can read the output.
+	all, err := tools.DBSearch(ctx, cve, "")
+	saveRaw(dir, "dbsearch-"+cve+".json", all)
+	if err != nil {
+		return nil, err
+	}
+	if entries, err := grypejson.ParseSearch(all); err != nil {
+		return nil, err
+	} else if len(entries) == 0 {
+		return nil, errors.New("the database has no distro data for it")
+	}
+	filtered, err := tools.DBSearch(ctx, cve, distro)
+	saveRaw(dir, "dbsearch-"+cve+"-"+strings.ReplaceAll(distro, ":", "-")+".json", filtered)
+	if err != nil {
+		return nil, err
+	}
+	entries, err := grypejson.ParseSearch(filtered)
+	if err != nil {
+		return nil, err
+	}
+	return grypejson.FeedOf(entries), nil
 }
 
 // grypeDistro formats a distro for `grype db search --distro`, e.g. "ubuntu:24.04",

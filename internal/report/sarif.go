@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"net/url"
-	"sort"
 	"strings"
 
 	"github.com/yusufyildiz34/whichphp/internal/advisory"
@@ -15,8 +14,8 @@ import (
 	"github.com/yusufyildiz34/whichphp/internal/verdict"
 )
 
-// mitigationRule is the SARIF rule for an image whose upload progress setting is on.
-const mitigationRule = advisory.MitigationCVE
+// uploadRule is the SARIF rule for an image whose upload progress setting is on.
+const uploadRule = "upload-progress-on"
 
 // unprovenRule is the rule for a CVE whose fix whichphp could neither prove nor
 // disprove. It has no security-severity, so code scanning doesn't rate an unknown as
@@ -92,8 +91,8 @@ type sarifLogical struct {
 
 // SARIF writes the report as SARIF 2.1.0, for GitHub code scanning and similar tools.
 // Each PHP binary or package that is vulnerable, or whose status is uncertain, gets one
-// result per CVE. An image whose upload progress setting is on gets a result for the
-// CVE-2026-115560 mitigation. Fixed and not-affected PHP gets no result.
+// result per CVE. An image whose upload progress setting is on gets a result of
+// its own. Fixed and not-affected PHP gets no result.
 //
 // Text from the image (package names, versions, paths) is escaped, so it can't add
 // links or placeholders to a message. Locations are paths inside the image.
@@ -153,11 +152,11 @@ func SARIF(w io.Writer, r verdict.Report) error {
 			level = "note" // the image's settings couldn't be read
 		}
 		results = append(results, sarifResult{
-			RuleID: mitigationRule, RuleIndex: index[mitigationRule], Level: level,
-			Message: sarifText{Text: sarifEscape(fmt.Sprintf("%s is %s in %s: %s. %s has no fix yet; set %s = 0 server-wide.",
-				advisory.MitigationSetting, s.Effective, label, s.Why, advisory.MitigationCVE, advisory.MitigationSetting))},
+			RuleID: uploadRule, RuleIndex: index[uploadRule], Level: level,
+			Message: sarifText{Text: sarifEscape(fmt.Sprintf("%s is %s in %s: %s. PHP fixed for %s turns it off by default; set it to 0 server-wide unless you need it.",
+				phpini.UploadProgress, s.Effective, label, s.Why, advisory.UploadProgressCVE))},
 			Locations:           []sarifLocation{sarifLoc(where)},
-			PartialFingerprints: map[string]string{"primaryLocationLineHash": fingerprint(mitigationRule, repo, advisory.MitigationSetting)},
+			PartialFingerprints: map[string]string{"primaryLocationLineHash": fingerprint(uploadRule, repo, phpini.UploadProgress)},
 		})
 	}
 
@@ -217,18 +216,19 @@ func fingerprint(parts ...string) string {
 }
 
 func sarifRules() []sarifRule {
-	fixed := fixedReleases()
 	var rules []sarifRule
-	for _, cve := range advisory.CVEs {
-		props := map[string]any{"tags": []string{"security", "php", "container", "php2shell"}}
-		if score, ok := advisory.Severity[cve]; ok {
-			props["security-severity"] = score
+	for _, a := range advisory.Advisories {
+		cve, fixed := a.ID, a.FixedReleases()
+		tags := []string{"security", "php", "container"}
+		if a.Group == "PHP2Shell" {
+			tags = append(tags, "php2shell")
 		}
+		props := map[string]any{"tags": tags, "security-severity": a.Severity}
 		rules = append(rules, sarifRule{
 			ID:               cve,
 			Name:             "PHPNotFixedFor" + strings.ReplaceAll(strings.TrimPrefix(cve, "CVE-"), "-", "_"),
-			ShortDescription: sarifText{Text: "PHP in this image isn't fixed for PHP2Shell (" + cve + ")"},
-			FullDescription:  sarifText{Text: cve + " (PHP2Shell) is fixed in PHP " + fixed + ". PHP 8.1 and older get no upstream fix; distros may backport it."},
+			ShortDescription: sarifText{Text: "PHP in this image isn't fixed for " + cve + " (" + a.Group + ")"},
+			FullDescription:  sarifText{Text: cve + " (" + a.Group + ") is fixed in PHP " + fixed + ". PHP 8.1 and older get no upstream fix; distros may backport it."},
 			HelpURI:          "https://nvd.nist.gov/vuln/detail/" + cve,
 			Help: sarifText{
 				Text: "Rebuild the image on a base with PHP " + fixed + ", or a distro package that carries the backport, then recreate running containers. Save their logs first.",
@@ -250,45 +250,23 @@ func sarifRules() []sarifRule {
 				Markdown: "Check with the image's vendor or distro whether the PHP build includes the fix, or rebuild on a base with PHP " + fixed + ". See [verdicts](" + repoURL + "#verdicts).",
 			},
 			DefaultConfiguration: map[string]string{"level": "warning"},
-			Properties:           map[string]any{"tags": []string{"security", "php", "container", "php2shell"}},
+			Properties:           map[string]any{"tags": tags},
 		})
 	}
+	const setting = phpini.UploadProgress
 	rules = append(rules, sarifRule{
-		ID:               mitigationRule,
+		ID:               uploadRule,
 		Name:             "UploadProgressOn",
-		ShortDescription: sarifText{Text: "The " + advisory.MitigationCVE + " mitigation is not applied"},
-		FullDescription:  sarifText{Text: advisory.MitigationCVE + " has no fix yet. Until it does, the mitigation is " + advisory.MitigationSetting + " = 0, set server-wide."},
-		HelpURI:          "https://nvd.nist.gov/vuln/detail/" + advisory.MitigationCVE,
+		ShortDescription: sarifText{Text: "PHP session upload progress is on"},
+		FullDescription: sarifText{Text: setting + " lets a request write to a session. PHP turned it off by default when it fixed " + advisory.UploadProgressCVE +
+			"; with it on, everything that shares the sessions must use the same session.serialize_handler, even after the update."},
+		HelpURI: "https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx",
 		Help: sarifText{
-			Text:     "Set " + advisory.MitigationSetting + " = 0 in the image's php.ini or conf.d, and in every PHP-FPM pool that overrides it.",
-			Markdown: "Set `" + advisory.MitigationSetting + " = 0` in the image's `php.ini` or `conf.d`, and in every PHP-FPM pool that overrides it. Runtime configuration can change it, which whichphp can't see.",
+			Text:     "Set " + setting + " = 0 in the image's php.ini or conf.d, and in every PHP-FPM pool that overrides it, or update to a PHP that turns it off by default.",
+			Markdown: "Set `" + setting + " = 0` in the image's `php.ini` or `conf.d`, and in every PHP-FPM pool that overrides it, or update to a PHP that turns it off by default. Runtime configuration can change it, which whichphp can't see.",
 		},
 		DefaultConfiguration: map[string]string{"level": "warning"},
 		Properties:           map[string]any{"tags": []string{"security", "php", "container", "configuration"}},
 	})
 	return rules
-}
-
-// fixedReleases lists the first fixed release of each branch, newest first, e.g.
-// "8.5.12, 8.4.27, 8.3.36 or 8.2.35".
-func fixedReleases() string {
-	var branches [][2]int
-	for b := range advisory.Fixed {
-		branches = append(branches, b)
-	}
-	sort.Slice(branches, func(i, j int) bool {
-		if branches[i][0] != branches[j][0] {
-			return branches[i][0] > branches[j][0]
-		}
-		return branches[i][1] > branches[j][1]
-	})
-	var out []string
-	for _, b := range branches {
-		v := advisory.Fixed[b]
-		out = append(out, fmt.Sprintf("%d.%d.%d", v[0], v[1], v[2]))
-	}
-	if len(out) < 2 {
-		return strings.Join(out, "")
-	}
-	return strings.Join(out[:len(out)-1], ", ") + " or " + out[len(out)-1]
 }

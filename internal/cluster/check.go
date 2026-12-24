@@ -62,6 +62,8 @@ type ImageResult struct {
 	Error   string `json:"error,omitempty"`
 	// files are the image's PHP configuration files, by path.
 	files map[string]string
+	// uploadDefault is the compiled default of session.upload_progress.enabled.
+	uploadDefault string
 	// arch is the architecture of the image Syft read, as its report says.
 	arch string
 }
@@ -423,6 +425,7 @@ func summarize(input, platform string, rep verdict.Report, err error) ImageResul
 	r.arch = rep.Image.Architecture
 	r.Retried = rep.Image.ReadRetried
 	r.files = rep.ConfigFiles
+	r.uploadDefault = verdict.UploadDefault(rep.PHP)
 	if len(rep.Verdicts) > 0 {
 		r.Verdicts = map[string]string{}
 		for k, v := range rep.Verdicts {
@@ -493,6 +496,8 @@ func advice(c ContainerResult) string {
 		return "The tag now points to a new image, but that one isn't fixed either: rebuild the image on a fixed PHP or move to a fixed tag."
 	case c.TagResult != nil && c.TagResult.Action == ActionUnknown:
 		return "The tag now points to a new image, but whichphp couldn't prove that one fixed: run whichphp image on the tag. If it isn't fixed, rebuild the image on a fixed PHP or move to a fixed tag."
+	case c.TagResult != nil && c.TagResult.Action == ActionNoPHP:
+		return "The tag now points to a new image in which whichphp finds no PHP, which doesn't prove it fixed: check what serves PHP there before you redeploy."
 	case c.TagResult != nil:
 		return "The tag now points to a new image, which couldn't be checked: run whichphp image on the tag. If it isn't fixed, rebuild the image on a fixed PHP or move to a fixed tag."
 	case c.FromDocker && c.Running == "":
@@ -509,7 +514,7 @@ func advice(c ContainerResult) string {
 
 // fixedTag reports whether the tag now points to an image that fixes the container.
 func fixedTag(c ContainerResult) bool {
-	return c.TagResult != nil && (c.TagResult.Action == ActionOK || c.TagResult.Action == ActionNoPHP)
+	return c.TagResult != nil && c.TagResult.Action == ActionOK
 }
 
 // PullPolicy returns the container's imagePullPolicy, or the Kubernetes default

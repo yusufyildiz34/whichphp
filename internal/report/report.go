@@ -5,9 +5,11 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"slices"
 	"sort"
 	"strings"
 	"text/tabwriter"
+	"time"
 	"unicode"
 
 	"github.com/yusufyildiz34/whichphp/internal/advisory"
@@ -78,8 +80,8 @@ func Table(out io.Writer, r verdict.Report) error {
 	}
 	if r.Image.Created != "" {
 		built := ""
-		if r.Image.BuiltBeforeFix != nil && *r.Image.BuiltBeforeFix {
-			built = ", before the Oct 21, 2026 fixes"
+		if t, err := time.Parse("2006-01-02", r.Image.MissedFix); err == nil {
+			built = ", before the " + t.Format("Jan 2, 2006") + " fixes"
 		}
 		fmt.Fprintf(w, "Created: %s%s\n", clean(r.Image.Created), built)
 	}
@@ -101,7 +103,7 @@ func Table(out io.Writer, r verdict.Report) error {
 	}
 
 	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
-	fmt.Fprintln(tw, "PHP\tVERSION\tSOURCE\tSAPI\t"+strings.Join(shortCVEs(), "\t"))
+	fmt.Fprintln(tw, "PHP\tVERSION\tSOURCE\tSAPI\t"+strings.Join(groups(), "\t"))
 	for _, p := range r.PHP {
 		src := p.Source
 		if p.Provider != "" {
@@ -111,8 +113,8 @@ func Table(out io.Writer, r verdict.Report) error {
 		for i := range cells {
 			cells[i] = strings.ReplaceAll(clean(cells[i]), "\t", " ")
 		}
-		for _, c := range advisory.CVEs {
-			cells = append(cells, string(p.CVEs[c].Verdict))
+		for _, g := range groups() {
+			cells = append(cells, string(groupVerdict(p, g)))
 		}
 		fmt.Fprintln(tw, strings.Join(cells, "\t"))
 	}
@@ -153,7 +155,7 @@ func Table(out io.Writer, r verdict.Report) error {
 			s := r.Settings[n]
 			fmt.Fprintf(w, "  %s = %s: %s\n", n, s.Effective, clean(s.Why))
 			if n == phpini.UploadProgress && (s.Effective == "on" || s.Effective == "unknown") {
-				fmt.Fprintf(w, "    %s has no fix yet; turning this off server-wide is the mitigation.\n", advisory.MitigationCVE)
+				fmt.Fprintf(w, "    PHP fixed for %s turns this off by default; on older PHP, turn it off server-wide until you update.\n", advisory.UploadProgressCVE)
 			}
 		}
 	}
@@ -170,18 +172,33 @@ func Table(out io.Writer, r verdict.Report) error {
 	return w.err
 }
 
-func shortCVEs() []string {
-	out := make([]string, len(advisory.CVEs))
-	for i, c := range advisory.CVEs {
-		out[i] = strings.TrimPrefix(c, "CVE-")
+// groups are the names the table shows CVEs under, one column each: verdicts per CVE
+// would make it too wide, and the reasons below it name every CVE.
+func groups() []string {
+	var out []string
+	for _, a := range advisory.Advisories {
+		if !slices.Contains(out, a.Group) {
+			out = append(out, a.Group)
+		}
 	}
 	return out
+}
+
+// groupVerdict is a build's worst verdict in a group.
+func groupVerdict(p verdict.PHP, group string) verdict.Verdict {
+	var worst verdict.Verdict
+	for _, a := range advisory.Advisories {
+		if res, ok := p.CVEs[a.ID]; ok && a.Group == group {
+			worst = verdict.Worse(worst, res.Verdict)
+		}
+	}
+	return worst
 }
 
 func describe(a verdict.Action) string {
 	switch a {
 	case verdict.ActionOK:
-		return "OK: every PHP in this image is fixed for both CVEs (exit 0)"
+		return "OK: every PHP in this image is fixed for the CVEs whichphp checks (exit 0)"
 	case verdict.ActionNeeded:
 		return "ACTION NEEDED: rebuild or replace this image (exit 1)"
 	case verdict.ActionUnknown:

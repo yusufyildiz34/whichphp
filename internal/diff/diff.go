@@ -196,6 +196,16 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 		}
 		d.Verdicts[cve] = c
 	}
+	for _, cve := range cveOrder(d.Verdicts) {
+		c := d.Verdicts[cve]
+		if len(before.PHP) > 0 && len(after.PHP) > 0 && (c.Before == "") != (c.After == "") {
+			side := "before"
+			if c.After == "" {
+				side = "after"
+			}
+			d.Notes = append(d.Notes, fmt.Sprintf("The %s report has no verdict for %s, so the change doesn't show whether it is fixed there.", side, cve))
+		}
+	}
 	d.Outcome = outcome(d)
 	d.Summary = summaries[d.Outcome]
 	return d

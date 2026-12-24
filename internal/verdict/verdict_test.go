@@ -6,6 +6,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/grypejson"
 	"github.com/yusufyildiz34/whichphp/internal/syftjson"
 )
@@ -52,6 +53,18 @@ func TestByVersion(t *testing.T) {
 			t.Errorf("ByVersion(%q, %s) = %s (%s), want %s", c.version, c.cve, got, why, c.want)
 		}
 	}
+}
+
+// listing is security data that lists every CVE for these source packages.
+func listing(packages ...string) map[string]grypejson.FeedStatus {
+	out := map[string]grypejson.FeedStatus{}
+	for _, cve := range advisory.CVEs {
+		out[cve] = grypejson.FeedStatus{}
+		for _, p := range packages {
+			out[cve][p] = nil
+		}
+	}
+	return out
 }
 
 type art struct {
@@ -127,7 +140,7 @@ func TestOfficialPrefixImage(t *testing.T) {
 
 func TestOfficialFixedWithMitigationFile(t *testing.T) {
 	files := map[string]string{"/usr/local/etc/php/conf.d/mitigate.ini": "session.upload_progress.enabled = 0\n"}
-	d := doc(t, "debian", "13.7", "2026-10-22T00:00:00Z", files, official("8.4.27"))
+	d := doc(t, "debian", "13.7", "2026-11-22T00:00:00Z", files, official("8.4.28"))
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now})
 	if r.Verdicts[cve18] != Fixed || r.Action != ActionOK || r.Settings["session.upload_progress.enabled"].Effective != "off" {
 		t.Fatalf("got %v / %s / %+v", r.Verdicts, r.Action, r.Settings)
@@ -140,10 +153,7 @@ func ubuntuBackport() art {
 
 func TestUbuntuBackport(t *testing.T) {
 	d := doc(t, "ubuntu", "24.04", "2026-10-25T00:00:00Z", nil, ubuntuBackport())
-	feed := map[string]grypejson.FeedStatus{
-		cve18: {Listed: true, Package: "php8.3", FixVersion: "8.3.6-0ubuntu0.24.04.13"},
-		cve19: {Listed: true, Package: "php8.3", FixVersion: "8.3.6-0ubuntu0.24.04.13"},
-	}
+	feed := listing("php8.3")
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Hits: map[grypejson.Key][]grypejson.Hit{}, Feed: feed, Now: now})
 	if r.Verdicts[cve18] != FixedByDistroBackport || r.Action != ActionOK {
 		t.Fatalf("got %v / %s", r.Verdicts, r.Action)
@@ -154,7 +164,7 @@ func TestUbuntuBackport(t *testing.T) {
 // output relies on this to avoid claiming "fixed" from the absence of a match.
 func TestBackportConfirmation(t *testing.T) {
 	d := doc(t, "ubuntu", "24.04", "2026-10-25T00:00:00Z", nil, ubuntuBackport())
-	listed := map[string]grypejson.FeedStatus{cve18: {Listed: true}, cve19: {Listed: true}}
+	listed := listing("php8.3")
 	cases := []struct {
 		name        string
 		in          Inputs
@@ -175,7 +185,7 @@ func TestBackportConfirmation(t *testing.T) {
 
 func TestUbuntuFeedDoesNotListCVE(t *testing.T) {
 	d := doc(t, "ubuntu", "24.04", "2026-10-25T00:00:00Z", nil, ubuntuBackport())
-	feed := map[string]grypejson.FeedStatus{cve18: {Listed: false}, cve19: {Listed: false}}
+	feed := listing("php8.2") // for another branch
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: feed, Now: now})
 	if r.Verdicts[cve18] != NeedsVendorConfirmation || r.Action != ActionUnknown || r.Action.ExitCode() != 2 {
 		t.Fatalf("got %v / %s", r.Verdicts, r.Action)
@@ -218,7 +228,7 @@ func TestSuryBuildFollowsUpstream(t *testing.T) {
 func TestSuryDebianRepositoryBuild(t *testing.T) {
 	a := art{"php8.3-fpm", "8.3.35-1+0~20261001.55+debian12~1.gbp1a2b3c", "deb", "", "", "/var/lib/dpkg/status"}
 	d := doc(t, "debian", "12.12", "2026-10-15T00:00:00Z", nil, a)
-	feed := map[string]grypejson.FeedStatus{cve18: {Listed: true}, cve19: {Listed: true}}
+	feed := listing("php8.2")
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: feed, Now: now})
 	if r.PHP[0].Provider != "Sury" || r.Verdicts[cve18] != Vulnerable || r.Action != ActionNeeded {
 		t.Fatalf("got %+v / %v / %s", r.PHP[0], r.Verdicts, r.Action)
@@ -269,9 +279,144 @@ func TestNoPHP(t *testing.T) {
 }
 
 func TestFailOnMitigation(t *testing.T) {
-	d := doc(t, "debian", "13.7", "2026-10-25T00:00:00Z", map[string]string{"/usr/local/etc/php/conf.d/docker-php-ext-sodium.ini": "extension=sodium\n"}, official("8.4.27"))
-	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now, FailOnMitigation: true})
-	if r.Action != ActionNeeded {
-		t.Fatalf("upload_progress on with --fail-on-mitigation should need action, got %s (%+v)", r.Action, r.Settings)
+	const ini = "/usr/local/etc/php/conf.d/docker-php-ext-sodium.ini"
+	for _, c := range []struct {
+		version, ini, setting string
+		action                Action
+	}{
+		// PHP turned upload progress off by default in the November 19 releases.
+		{"8.4.28", "extension=sodium\n", "off", ActionOK},
+		{"8.4.28", "session.upload_progress.enabled = 1\n", "on", ActionNeeded},
+		{"8.4.27", "extension=sodium\n", "on", ActionNeeded},
+	} {
+		d := doc(t, "debian", "13.7", "2026-11-25T00:00:00Z", map[string]string{ini: c.ini}, official(c.version))
+		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now, FailOnMitigation: true})
+		if got := r.Settings["session.upload_progress.enabled"]; got.Effective != c.setting || r.Action != c.action {
+			t.Errorf("%s with %q: %+v, action %s; want %s, %s", c.version, c.ini, got, r.Action, c.setting, c.action)
+		}
+	}
+}
+
+// The compiled default of a backport isn't known, and a php-cli next to the server's
+// PHP doesn't decide it.
+func TestUploadDefault(t *testing.T) {
+	php := func(sapi, version, source string, v Verdict) PHP {
+		return PHP{Name: "php", Version: version, SAPI: sapi, Source: source, CVEs: map[string]CVEResult{advisory.UploadProgressCVE: {Verdict: v}}}
+	}
+	fixed, old := php("fpm", "8.4.28", SourceUpstream, Fixed), php("cli", "8.4.27", SourceUpstream, Vulnerable)
+	backport := php("fpm", "8.3.6-0ubuntu0.24.04.15", SourceDistro, FixedByDistroBackport)
+	for want, builds := range map[string][]PHP{"off": {fixed, old}, "on": {old}, "unknown": {fixed, backport}} {
+		if got := UploadDefault(builds); got != want {
+			t.Errorf("got %s, want %s", got, want)
+		}
+	}
+}
+
+// Each CVE has its own fixed releases, affected range and pre-releases.
+func TestByVersionPerCVE(t *testing.T) {
+	const nov, late = "CVE-2026-126714", "CVE-2026-129481"
+	for _, c := range []struct {
+		version, cve string
+		want         Verdict
+	}{
+		{"8.4.27", cve18, Fixed}, {"8.4.27", nov, Vulnerable}, {"8.4.28", nov, Fixed},
+		{"8.2.35", nov, Vulnerable}, {"8.2.35", late, NotAffected}, {"8.3.36", late, Vulnerable},
+		{"7.4.33", nov, VulnerableEOL}, {"7.4.33", late, NotAffected},
+		{"8.6.0RC5", cve18, Fixed}, {"8.6.0RC5", nov, Vulnerable}, {"8.6.0", nov, Fixed},
+		{"8.6.1RC1", cve18, Unknown},  // was VULNERABLE: "predates RC4"
+		{"8.7.0-dev", cve18, Unknown}, // was FIXED, whenever it was built
+	} {
+		if got, why := ByVersion(c.version, c.cve); got != c.want {
+			t.Errorf("ByVersion(%q, %s) = %s (%s), want %s", c.version, c.cve, got, why, c.want)
+		}
+	}
+}
+
+// PHP packages of Wolfi, Amazon Linux and SUSE were not recognized, so an image with
+// one got NO_PHP and exit code 0.
+func TestDistroPackageNames(t *testing.T) {
+	for _, c := range []struct{ distro, release, typ, name, sapi string }{
+		{"wolfi", "20230201", "apk", "php-8.4", "cli"},
+		{"wolfi", "20230201", "apk", "php-8.4-fpm", "fpm"},
+		{"amzn", "2023", "rpm", "php8.3-fpm", "fpm"},
+		{"amzn", "2023", "rpm", "php8.3-modphp", "apache-module"},
+		{"sles", "15.7", "rpm", "php8-cli", "cli"},
+		{"sles", "15.7", "rpm", "php8-fpm", "fpm"},
+		{"sles", "15.7", "rpm", "apache2-mod_php8", "apache-module"},
+		{"rhel", "10.1", "rpm", "php8.4-fpm", "fpm"},
+		{"rhel", "9.6", "rpm", "php84-php", "apache-module"},
+		{"debian", "12", "deb", "libphp8.2-embed", "embedded"},
+	} {
+		php := Find(doc(t, c.distro, c.release, "", nil, art{c.name, "8.3.20-1", c.typ, "", "", "/db"}))
+		if len(php) != 1 || php[0].SAPI != c.sapi {
+			t.Errorf("%s %s: %+v, want one build, %s", c.distro, c.name, php, c.sapi)
+		}
+	}
+	for _, name := range []string{"php8-mbstring", "php8.3-common", "php-composer2", "php8-pear"} {
+		if php := Find(doc(t, "sles", "15.7", "", nil, art{name, "8.3.20-1", "rpm", "", "", "/db"})); len(php) != 0 {
+			t.Errorf("%s isn't PHP itself: %+v", name, php)
+		}
+	}
+}
+
+// Security data for one PHP branch says nothing about another, so no match there
+// proves no backport. Each of these got a confirmed one.
+func TestFeedCoversOnlyItsBranch(t *testing.T) {
+	feed := func(name string, fixes ...string) map[string]grypejson.FeedStatus {
+		out := listing()
+		for _, st := range out {
+			st[name] = fixes
+		}
+		return out
+	}
+	for _, c := range []struct {
+		distro, release string
+		a               art
+		feed            map[string]grypejson.FeedStatus
+		want            Verdict
+	}{
+		{"debian", "12", art{"php8.4-fpm", "8.4.21-1~deb13u1", "deb", "pkg:deb/debian/php8.4-fpm@8.4.21?upstream=php8.4", "", "/db"}, feed("php8.2", "8.2.35-1~deb12u1"), NeedsVendorConfirmation},
+		// Every module stream's package is called php.
+		{"almalinux", "8.10", art{"php-fpm", "8.0.30-1.module_el8.8.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0", "0:8.2.35-1.module+el8.10.0"), NeedsVendorConfirmation},
+		{"almalinux", "8.10", art{"php-fpm", "8.2.30-9.module_el8.10.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0", "0:8.2.30-9.module+el8.10.0"), FixedByDistroBackport},
+		{"sles", "15.7", art{"php8-fpm", "8.3.20-150700.3.9.1", "rpm", "pkg:rpm/sles/php8-fpm@8.3.20?upstream=php8-fpm-8.3.20-150700.3.9.1.src.rpm", "", "/db"}, feed("php8-fpm", "0:8.3.20-150700.3.9.1"), FixedByDistroBackport},
+	} {
+		d := doc(t, c.distro, c.release, "2026-12-01T00:00:00Z", nil, c.a)
+		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: c.feed, Now: now})
+		if res := r.PHP[0].CVEs[cve18]; res.Verdict != c.want {
+			t.Errorf("%s %s: %s (%s), want %s", c.distro, c.a.name, res.Verdict, res.Why, c.want)
+		}
+	}
+}
+
+func TestBehindSecurityRelease(t *testing.T) {
+	for _, c := range []struct {
+		version string
+		fail    bool
+		behind  string
+		action  Action
+	}{
+		{"8.4.28", false, "8.4.29", ActionOK},
+		{"8.4.28", true, "8.4.29", ActionNeeded},
+		{"8.4.29", true, "", ActionOK},
+		{"8.7.0", true, "", ActionOK},
+	} {
+		d := doc(t, "debian", "13.7", "2026-12-20T00:00:00Z", nil, official(c.version))
+		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now, FailOnBehind: c.fail})
+		if r.PHP[0].Behind != c.behind || r.Action != c.action {
+			t.Errorf("%s, fail %v: behind %q, %s; want %q, %s", c.version, c.fail, r.PHP[0].Behind, r.Action, c.behind, c.action)
+		}
+	}
+	// A distro keeps the old version number, which says nothing about later fixes.
+	if r := Evaluate(Inputs{Doc: doc(t, "ubuntu", "24.04", "", nil, ubuntuBackport()), Now: now}); r.PHP[0].Behind != "" {
+		t.Errorf("distro package: behind %q", r.PHP[0].Behind)
+	}
+}
+
+// Without proof that the distro's data covers the CVE, no match isn't a fix.
+func TestUnconfirmedBackportIsUnknown(t *testing.T) {
+	d := doc(t, "ubuntu", "24.04", "2026-12-01T00:00:00Z", nil, ubuntuBackport())
+	if r := Evaluate(Inputs{Doc: d, GrypeRan: true, Now: now}); r.Action != ActionUnknown {
+		t.Errorf("got %s, want UNKNOWN", r.Action)
 	}
 }

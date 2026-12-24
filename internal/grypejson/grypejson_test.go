@@ -1,6 +1,11 @@
 package grypejson
 
-import "testing"
+import (
+	"os"
+	"path/filepath"
+	"testing"
+	"time"
+)
 
 func TestParseMatchesUsesRelatedIDs(t *testing.T) {
 	b := []byte(`{"matches":[
@@ -53,5 +58,43 @@ func TestParseStatus(t *testing.T) {
 	s, err := ParseStatus([]byte(`{"schemaVersion":"v6.1.10","built":"2026-10-30T06:23:28Z","path":"/x"}`))
 	if err != nil || s.Built.IsZero() {
 		t.Fatalf("got %+v, %v", s, err)
+	}
+}
+
+// Grype moves what a user's ignore rules filter out to ignoredMatches. The package is
+// still affected, so those count.
+func TestIgnoredMatchesCount(t *testing.T) {
+	const cve = "CVE-2026-109618"
+	b := []byte(`{"matches":[],"ignoredMatches":[{"vulnerability":{"id":"` + cve + `","fix":{"versions":["8.2.35-1~deb12u1"],"state":"fixed"}},
+		"artifact":{"name":"php8.2-fpm","version":"8.2.30-1~deb12u1"},"appliedIgnoreRules":[{"fix-state":"fixed"}]}]}`)
+	hits, err := ParseMatches(b, []string{cve})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if h := hits[Key{"php8.2-fpm", "8.2.30-1~deb12u1"}]; len(h) != 1 || h[0].CVE != cve {
+		t.Fatalf("got %+v", hits)
+	}
+}
+
+func TestLoadBuilt(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "grype.json")
+	for content, want := range map[string]string{
+		`{"matches":[],"descriptor":{"db":{"status":{"built":"2026-09-01T06:00:00Z"}}}}`: "2026-09-01T06:00:00Z",
+		`{"matches":[]}`: "0001-01-01T00:00:00Z",
+		`not JSON`:       "0001-01-01T00:00:00Z",
+	} {
+		if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if got := LoadBuilt(path).Format(time.RFC3339); got != want {
+			t.Errorf("%s: got %s, want %s", content, got, want)
+		}
+	}
+}
+
+func TestFeedOf(t *testing.T) {
+	st := FeedOf([]FeedEntry{{Package: "PHP", FixVersion: "7.4.33-8"}, {Package: "php", FixVersion: "8.2.35-1"}, {Package: "php"}, {}})
+	if got := st["php"]; len(st) != 1 || len(got) != 2 {
+		t.Fatalf("got %v", st)
 	}
 }

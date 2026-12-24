@@ -29,10 +29,10 @@ type Tools struct {
 }
 
 // Find locates syft and grype, honoring WHICHPHP_SYFT and WHICHPHP_GRYPE.
-func Find(needGrype bool) (Tools, error) {
+func Find(needSyft, needGrype bool) (Tools, error) {
 	t := Tools{Syft: os.Getenv("WHICHPHP_SYFT"), Grype: os.Getenv("WHICHPHP_GRYPE")}
 	var missing []string
-	if t.Syft == "" {
+	if needSyft && t.Syft == "" {
 		if p, err := exec.LookPath("syft"); err == nil {
 			t.Syft = p
 		} else {
@@ -169,10 +169,15 @@ func finalError(msg string) string {
 // Match runs Grype on a Syft JSON SBOM and writes Grype JSON to out.
 func (t Tools) Match(ctx context.Context, sbom, dir string) (string, error) {
 	out := filepath.Join(dir, "grype.json")
+	// dir can hold the output of an earlier run, which must not pass for this one's.
+	if err := os.Remove(out); err != nil && !errors.Is(err, os.ErrNotExist) {
+		return "", err
+	}
 	args := []string{"sbom:" + sbom, "-o", "json", "--file", out}
 	if _, err := t.run(ctx, t.Grype, args...); err != nil {
 		var exit *exec.ExitError
-		// Grype exits non-zero only with --fail-on; any other failure is real.
+		// With fail-on-severity in the user's configuration, Grype writes its output
+		// and exits non-zero; any other failure leaves none.
 		if !errors.As(err, &exit) {
 			return "", fmt.Errorf("grype failed: %w", err)
 		}

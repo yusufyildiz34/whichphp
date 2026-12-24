@@ -246,10 +246,11 @@ func cdxKey(p verdict.PHP) string {
 	return strings.Join([]string{phpPURL(p), p.Name, p.Version, p.Type, p.Source, p.Provider, p.SAPI}, "\x00")
 }
 
-// cdxRatings is PHP's CVSS v4.0 score for the CVE, or nil when advisory.Severity has
+// cdxRatings is PHP's CVSS v4.0 score for the CVE, or nil when the advisory has
 // none.
 func cdxRatings(cve string) []cdxRating {
-	score, err := strconv.ParseFloat(advisory.Severity[cve], 64)
+	a, _ := advisory.ByID(cve)
+	score, err := strconv.ParseFloat(a.Severity, 64)
 	if err != nil {
 		return nil
 	}

@@ -113,7 +113,7 @@ func ParseReport(b []byte) (verdict.Report, error) {
 // sets the exit code and the result of a comparison, as verdict.Evaluate sets it:
 //
 //   - OK: PHP was found, and every verdict, of the image and of each build, is a fix or
-//     not affected, for every CVE whichphp checks;
+//     not affected, for the same CVEs in the image and in each build;
 //   - UNKNOWN: PHP was found, and no verdict is vulnerable;
 //   - ACTION_NEEDED: PHP was found (its verdicts may all be fixed, when upload progress
 //     on counts as action needed);
@@ -148,7 +148,13 @@ func consistent(r verdict.Report) error {
 		case unproven != nil:
 			return fmt.Errorf("the action OK contradicts its verdict %q, which isn't a fix", *unproven)
 		}
-		for _, cve := range advisory.CVEs {
+		// Another version of whichphp may check other CVEs, but every version checks
+		// the first one's.
+		cves := []string{advisory.CVEs[0], advisory.CVEs[1]}
+		for cve := range r.Verdicts {
+			cves = append(cves, cve)
+		}
+		for _, cve := range cves {
 			if _, ok := r.Verdicts[cve]; !ok {
 				return fmt.Errorf("the action OK contradicts its lack of a verdict for %s", cve)
 			}

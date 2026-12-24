@@ -61,7 +61,7 @@ func runDiff(args []string, stdout, stderr io.Writer) int {
 	noGrype := fs.Bool("no-grype", false, "don't use Grype; distro packages get UNKNOWN")
 	skipFeedCheck := fs.Bool("skip-feed-check", false, "don't ask Grype's database whether distro feeds list the CVEs")
 	maxDBAge := fs.Int("max-db-age", 7, "days after which Grype's database counts as stale (0 to disable)")
-	failOnMitigation := fs.Bool("fail-on-mitigation", false, "count session.upload_progress on as action needed, in both images (CVE-2026-115560)")
+	failOnMitigation := fs.Bool("fail-on-mitigation", false, "count session.upload_progress on as action needed, in both images")
 	verbose := fs.Bool("verbose", false, "show Syft and Grype progress")
 	pos, err := parseInterspersed(fs, args)
 	if err != nil {

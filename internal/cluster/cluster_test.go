@@ -368,12 +368,13 @@ func TestRedeployRules(t *testing.T) {
 	for _, w := range res.Workloads {
 		wl[w.Namespace] = w
 	}
-	for ns, want := range map[string]bool{"mixed": false, "slim": true, "never": false, "default": false, "latest": true, "unsure": false} {
+	for ns, want := range map[string]bool{"mixed": false, "slim": false, "never": false, "default": false, "latest": true, "unsure": false} {
 		if w := wl[ns]; w.Redeploy != want || (w.Restart != "") != want {
 			t.Errorf("%s: redeploy %v, restart %q, want %v", ns, w.Redeploy, w.Restart, want)
 		}
 	}
 	for ns, want := range map[string]string{
+		"slim":    "whichphp finds no PHP, which doesn't prove it fixed",
 		"never":   "with imagePullPolicy Never the nodes use only images already on them. Pin fixed@" + d('b') + " in the pod spec and load that image onto every node",
 		"default": "imagePullPolicy IfNotPresent",
 		"unsure":  "couldn't prove that one fixed",

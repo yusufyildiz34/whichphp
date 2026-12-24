@@ -60,7 +60,7 @@ func command(ctx context.Context, name, env string, args ...string) ([]byte, err
 
 // clusterTools, clusterScan and clusterResolve check images; tests replace them.
 var (
-	clusterTools   = func() error { _, err := runner.Find(true); return err }
+	clusterTools   = func() error { _, err := runner.Find(true, true); return err }
 	clusterContext = func() (context.Context, context.CancelFunc) {
 		return signal.NotifyContext(context.Background(), os.Interrupt)
 	}

@@ -196,7 +196,7 @@ func TestClusterReadsConfigMaps(t *testing.T) {
 	}
 	clusterScan = func(context.Context, *imageFlags, string, string, io.Writer, feedCache) (verdict.Report, error) {
 		return verdict.Report{Action: verdict.ActionNeeded, PHP: []verdict.PHP{{Name: "php-fpm", Version: "8.4.26"}},
-			Verdicts: map[string]verdict.Verdict{"CVE-2026-109618": verdict.Vulnerable}, ConfigFiles: files, Settings: phpini.Evaluate(files, true).Settings}, nil
+			Verdicts: map[string]verdict.Verdict{"CVE-2026-109618": verdict.Vulnerable}, ConfigFiles: files, Settings: phpini.Evaluate(files, true, "on").Settings}, nil
 	}
 	var stdout, stderr bytes.Buffer
 	if code := run([]string{"cluster", "--context", "lab", "--kubeconfig", "/tmp/kc"}, &stdout, &stderr); code != 1 {

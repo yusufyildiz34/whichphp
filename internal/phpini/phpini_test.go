@@ -6,14 +6,14 @@ import (
 )
 
 func TestNoConfigFilesMeansCompiledDefault(t *testing.T) {
-	r := Evaluate(map[string]string{}, true)
+	r := Evaluate(map[string]string{}, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "on" {
 		t.Fatalf("upload_progress = %q, want on (compiled default)", got)
 	}
 }
 
 func TestWithoutContentIsUnknown(t *testing.T) {
-	r := Evaluate(nil, false)
+	r := Evaluate(nil, false, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "unknown" {
 		t.Fatalf("upload_progress = %q, want unknown", got)
 	}
@@ -23,7 +23,7 @@ func TestOffInConfD(t *testing.T) {
 	files := map[string]string{
 		"/usr/local/etc/php/conf.d/zz-whichphp.ini": "; mitigation\nsession.upload_progress.enabled = Off\n",
 	}
-	r := Evaluate(files, true)
+	r := Evaluate(files, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "off" {
 		t.Fatalf("upload_progress = %q, want off", got)
 	}
@@ -35,7 +35,7 @@ func TestConfDOverridesPhpIni(t *testing.T) {
 		"/etc/php/8.3/fpm/conf.d/99-mitigate.ini": "session.upload_progress.enabled=0\n",
 		"/etc/php/8.3/cli/php.ini":                "session.upload_progress.enabled = On\n",
 	}
-	r := Evaluate(files, true)
+	r := Evaluate(files, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "off" {
 		t.Fatalf("upload_progress = %q, want off (CLI tree ignored, conf.d wins)", got)
 	}
@@ -45,7 +45,7 @@ func TestOffOnlyInFPMPool(t *testing.T) {
 	files := map[string]string{
 		"/usr/local/etc/php-fpm.d/www.conf": "[www]\nphp_admin_flag[session.upload_progress.enabled] = off\n",
 	}
-	r := Evaluate(files, true)
+	r := Evaluate(files, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "off-in-fpm-pool" {
 		t.Fatalf("upload_progress = %q, want off-in-fpm-pool", got)
 	}
@@ -71,15 +71,15 @@ func TestOnInFPMPool(t *testing.T) {
 		},
 	}
 	for name, files := range cases {
-		s := Evaluate(files, true).Settings[UploadProgress]
+		s := Evaluate(files, true, "on").Settings[UploadProgress]
 		if s.Effective != "on" {
 			t.Errorf("%s: upload_progress = %q (%s), want on", name, s.Effective, s.Why)
 		}
 	}
-	if s := Evaluate(cases["one pool on, another off"], true).Settings[UploadProgress]; s.Why != "turned on in one FPM pool and off in another" {
+	if s := Evaluate(cases["one pool on, another off"], true, "on").Settings[UploadProgress]; s.Why != "turned on in one FPM pool and off in another" {
 		t.Errorf("why %q", s.Why)
 	}
-	if s := Evaluate(cases["pool turns it off, then on again"], true).Settings[UploadProgress]; len(s.SetIn) != 2 {
+	if s := Evaluate(cases["pool turns it off, then on again"], true, "on").Settings[UploadProgress]; len(s.SetIn) != 2 {
 		t.Errorf("set in %v: want each file once", s.SetIn)
 	}
 }
@@ -99,7 +99,7 @@ func TestFPMPoolsEach(t *testing.T) {
 		for k, v := range ini {
 			files[k] = v
 		}
-		s := Evaluate(files, true).Settings[UploadProgress]
+		s := Evaluate(files, true, "on").Settings[UploadProgress]
 		if s.Effective != c.want {
 			t.Errorf("%s: upload_progress = %q (%s), want %s", name, s.Effective, s.Why, c.want)
 		}
@@ -114,7 +114,7 @@ func TestFPMPoolsEach(t *testing.T) {
 		"/usr/local/etc/php-fpm.d/www.conf":       "[www]\nphp_admin_flag[session.upload_progress.enabled]=off\n",
 		"/usr/local/etc/php-fpm.d/zz-docker.conf": "[global]\ndaemonize = no\n[www]\nlisten = 9000\n",
 	}
-	if s := Evaluate(files, true).Settings[UploadProgress]; s.Effective != "off-in-fpm-pool" {
+	if s := Evaluate(files, true, "on").Settings[UploadProgress]; s.Effective != "off-in-fpm-pool" {
 		t.Errorf("www across two files: %q (%s)", s.Effective, s.Why)
 	}
 }
@@ -194,7 +194,7 @@ func TestFPMPoolsIncludedAndQuoted(t *testing.T) {
 		}, "off-in-fpm-pool"},
 	} {
 		c.files["/usr/local/etc/php/php.ini"] = "session.upload_progress.enabled=on\n"
-		if s := Evaluate(c.files, true).Settings[UploadProgress]; s.Effective != c.want {
+		if s := Evaluate(c.files, true, "on").Settings[UploadProgress]; s.Effective != c.want {
 			t.Errorf("%s: upload_progress = %q (%s), want %s", name, s.Effective, s.Why, c.want)
 		}
 	}
@@ -205,7 +205,7 @@ func TestOffInPhpIniAndFPMPool(t *testing.T) {
 		"/usr/local/etc/php/php.ini":        "session.upload_progress.enabled=0\n",
 		"/usr/local/etc/php-fpm.d/www.conf": "[www]\nphp_admin_flag[session.upload_progress.enabled]=off\n",
 	}
-	if s := Evaluate(files, true).Settings[UploadProgress]; s.Effective != "off" {
+	if s := Evaluate(files, true, "on").Settings[UploadProgress]; s.Effective != "off" {
 		t.Fatalf("upload_progress = %q (%s), want off", s.Effective, s.Why)
 	}
 }
@@ -214,7 +214,7 @@ func TestCommentedLineIgnored(t *testing.T) {
 	files := map[string]string{
 		"/etc/php/8.3/apache2/php.ini": ";session.upload_progress.enabled = Off\n",
 	}
-	r := Evaluate(files, true)
+	r := Evaluate(files, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "on" {
 		t.Fatalf("upload_progress = %q, want on", got)
 	}
@@ -224,7 +224,7 @@ func TestNonPHPPathIgnored(t *testing.T) {
 	files := map[string]string{
 		"/etc/nginx/conf.d/site.ini": "session.upload_progress.enabled = Off\n",
 	}
-	r := Evaluate(files, true)
+	r := Evaluate(files, true, "on")
 	if got := r.Settings[UploadProgress].Effective; got != "on" {
 		t.Fatalf("upload_progress = %q, want on (nginx path is not PHP config)", got)
 	}
@@ -252,7 +252,7 @@ func TestReadsAndReadsDir(t *testing.T) {
 		}
 		if want && !strings.Contains(p, "..") {
 			off := "session.upload_progress.enabled = Off\nphp_admin_flag[session.upload_progress.enabled] = off\n"
-			if res := Evaluate(map[string]string{p: off}, true); res.Settings[UploadProgress].Effective == "on" {
+			if res := Evaluate(map[string]string{p: off}, true, "on"); res.Settings[UploadProgress].Effective == "on" {
 				t.Errorf("%s: Reads says yes, but Evaluate ignores it", p)
 			}
 		}
@@ -284,7 +284,7 @@ func TestEvaluateSamePathTwice(t *testing.T) {
 			"/" + dir + "/php.ini": "session.upload_progress.enabled = Off\n",
 		}
 		for i := 0; i < 20; i++ {
-			res := Evaluate(files, true)
+			res := Evaluate(files, true, "on")
 			if got := res.Settings[UploadProgress].Effective; got != "off" {
 				t.Fatalf("%s, run %d: got %q, want the absolute path's value, off", dir, i, got)
 			}
@@ -361,5 +361,46 @@ func TestLayout(t *testing.T) {
 	}
 	if NewLayout(nil).Reads("/usr/local/etc/php/php.ini") {
 		t.Error("an image without configuration files shows no place PHP reads")
+	}
+}
+
+// A [HOST=] or [PATH=] section holds for that host or path only.
+func TestHostAndPathSections(t *testing.T) {
+	const ini = "/usr/local/etc/php/php.ini"
+	for _, c := range []struct{ content, def, want string }{
+		{"[PATH=/var/www/admin]\nsession.upload_progress.enabled = 0\n", "on", "on"},
+		{"[HOST=example.com]\nsession.upload_progress.enabled = 1\n", "off", "on"},
+		{"session.upload_progress.enabled = 0\n[HOST=example.com]\nsession.upload_progress.enabled = 1\n", "on", "on"},
+		{"[PATH=/x]\nfoo = 1\n[Session]\nsession.upload_progress.enabled = 0\n", "on", "off"},
+	} {
+		if s := Evaluate(map[string]string{ini: c.content}, true, c.def).Settings[UploadProgress]; s.Effective != c.want {
+			t.Errorf("%q, default %s: %+v, want %s", c.content, c.def, s, c.want)
+		}
+	}
+}
+
+func TestCompiledDefault(t *testing.T) {
+	ext := map[string]string{"/usr/local/etc/php/conf.d/sodium.ini": "extension=sodium\n"}
+	pool := map[string]string{"/usr/local/etc/php-fpm.d/www.conf": "[www]\nphp_admin_flag[session.upload_progress.enabled] = on\n"}
+	for _, def := range []string{"on", "off", "unknown"} {
+		for _, files := range []map[string]string{{}, ext} {
+			if s := Evaluate(files, true, def).Settings[UploadProgress]; s.Effective != def {
+				t.Errorf("default %s with %v: %+v", def, files, s)
+			}
+		}
+		if s := Evaluate(pool, true, def).Settings[UploadProgress]; s.Effective != "on" {
+			t.Errorf("default %s with a pool that turns it on: %+v", def, s)
+		}
+	}
+}
+
+// "/client" isn't a cli tree.
+func TestClientDirectoryServes(t *testing.T) {
+	files := map[string]string{
+		"/etc/php/8.3/fpm/php.ini": "session.upload_progress.enabled = 0\n",
+		"/opt/client/php/php.ini":  "session.upload_progress.enabled = 1\n",
+	}
+	if s := Evaluate(files, true, "on").Settings[UploadProgress]; s.Effective != "on" {
+		t.Errorf("got %+v", s)
 	}
 }

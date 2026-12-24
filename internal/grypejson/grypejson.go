@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"time"
 )
@@ -22,28 +23,41 @@ type Hit struct {
 // Key identifies an artifact by name and version, as Grype reports it.
 type Key struct{ Name, Version string }
 
+type match struct {
+	Vulnerability struct {
+		ID        string `json:"id"`
+		Namespace string `json:"namespace"`
+		Fix       struct {
+			Versions []string `json:"versions"`
+			State    string   `json:"state"`
+		} `json:"fix"`
+	} `json:"vulnerability"`
+	RelatedVulnerabilities []struct {
+		ID string `json:"id"`
+	} `json:"relatedVulnerabilities"`
+	MatchDetails []struct {
+		Type    string `json:"type"`
+		Matcher string `json:"matcher"`
+	} `json:"matchDetails"`
+	Artifact struct {
+		Name    string `json:"name"`
+		Version string `json:"version"`
+	} `json:"artifact"`
+}
+
+// matchDoc is Grype's output. Matches that the user's own Grype configuration filters
+// out (ignore rules, only-fixed, VEX documents) are in IgnoredMatches; they are still
+// what the distro's data says about the package, so they count.
 type matchDoc struct {
-	Matches []struct {
-		Vulnerability struct {
-			ID        string `json:"id"`
-			Namespace string `json:"namespace"`
-			Fix       struct {
-				Versions []string `json:"versions"`
-				State    string   `json:"state"`
-			} `json:"fix"`
-		} `json:"vulnerability"`
-		RelatedVulnerabilities []struct {
-			ID string `json:"id"`
-		} `json:"relatedVulnerabilities"`
-		MatchDetails []struct {
-			Type    string `json:"type"`
-			Matcher string `json:"matcher"`
-		} `json:"matchDetails"`
-		Artifact struct {
-			Name    string `json:"name"`
-			Version string `json:"version"`
-		} `json:"artifact"`
-	} `json:"matches"`
+	Matches        []match `json:"matches"`
+	IgnoredMatches []match `json:"ignoredMatches"`
+	Descriptor     struct {
+		DB struct {
+			Status struct {
+				Built time.Time `json:"built"`
+			} `json:"status"`
+		} `json:"db"`
+	} `json:"descriptor"`
 }
 
 // LoadMatches reads `grype -o json` output and returns hits for the given CVEs.
@@ -53,6 +67,20 @@ func LoadMatches(path string, cves []string) (map[Key][]Hit, error) {
 		return nil, err
 	}
 	return ParseMatches(b, cves)
+}
+
+// LoadBuilt returns when the database behind a `grype -o json` output was built, or zero
+// when the output doesn't say.
+func LoadBuilt(path string) time.Time {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return time.Time{}
+	}
+	var d matchDoc
+	if json.Unmarshal(b, &d) != nil {
+		return time.Time{}
+	}
+	return d.Descriptor.DB.Status.Built
 }
 
 // ParseMatches decodes Grype JSON and returns hits for the given CVEs, keyed by artifact.
@@ -71,7 +99,7 @@ func ParseMatches(b []byte, cves []string) (map[Key][]Hit, error) {
 		want[c] = true
 	}
 	out := map[Key][]Hit{}
-	for _, m := range d.Matches {
+	for _, m := range append(d.Matches, d.IgnoredMatches...) {
 		ids := []string{m.Vulnerability.ID}
 		for _, r := range m.RelatedVulnerabilities {
 			ids = append(ids, r.ID)
@@ -122,11 +150,25 @@ type FeedEntry struct {
 	OS, OSVersion, Package, FixVersion, FixState, Namespace string
 }
 
-// FeedStatus says whether a distro's security data lists a CVE.
-type FeedStatus struct {
-	Listed     bool
-	FixVersion string
-	Package    string
+// FeedStatus is what a distro's security data lists for a CVE: the first fixed versions
+// per package name in lower case, one per PHP branch where one name covers several.
+type FeedStatus map[string][]string
+
+// FeedOf collects search results into a FeedStatus.
+func FeedOf(entries []FeedEntry) FeedStatus {
+	out := FeedStatus{}
+	for _, e := range entries {
+		name := strings.ToLower(e.Package)
+		if name == "" {
+			continue
+		}
+		fixes := out[name]
+		if e.FixVersion != "" && !slices.Contains(fixes, e.FixVersion) {
+			fixes = append(fixes, e.FixVersion)
+		}
+		out[name] = fixes
+	}
+	return out
 }
 
 // ParseSearch reads `grype db search --vuln <id> -o json` output. The format has changed

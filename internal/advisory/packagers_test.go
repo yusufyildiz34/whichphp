@@ -12,7 +12,7 @@ func TestParseBackports(t *testing.T) {
 	bs, err := ParseBackports([]byte(header +
 		"# a comment\n" +
 		"Remi,7.4,,7.4.33-31,CVE-2026-109618 CVE-2026-109619,https://example.org/a\n" +
-		"Remi,7.3,,none,,https://example.org/b\n" +
+		"Remi,7.3,,none,CVE-2026-109618,https://example.org/b\n" +
 		"Freexian ELTS,7.3,debian 10,7.3.31-1~deb10u12,CVE-2026-109619,https://example.org/c\n"))
 	if err != nil {
 		t.Fatal(err)
@@ -20,13 +20,13 @@ func TestParseBackports(t *testing.T) {
 	if len(bs) != 3 {
 		t.Fatalf("got %d rows, want 3", len(bs))
 	}
-	if b := bs[0]; b.Packager != "Remi" || b.Branch != [2]int{7, 4} || b.Fixed != "7.4.33-31" || !b.Fixes("CVE-2026-109618") || !b.Fixes("CVE-2026-109619") {
+	if b := bs[0]; b.Packager != "Remi" || b.Branch != [2]int{7, 4} || b.Fixed != "7.4.33-31" || !b.Covers("CVE-2026-109618") || !b.Covers("CVE-2026-109619") {
 		t.Errorf("row 1 = %+v", b)
 	}
-	if b := bs[1]; b.Fixed != "" || len(b.CVEs) != 0 {
-		t.Errorf(`"none" row = %+v, want no fixed version and no CVEs`, b)
+	if b := bs[1]; b.Fixed != "" || !b.Covers("CVE-2026-109618") || b.Covers("CVE-2026-109619") {
+		t.Errorf(`"none" row = %+v, want no fixed version and one CVE`, b)
 	}
-	if b := bs[2]; b.Distro != "debian 10" || b.Fixes("CVE-2026-109618") || !b.Fixes("CVE-2026-109619") {
+	if b := bs[2]; b.Distro != "debian 10" || b.Covers("CVE-2026-109618") || !b.Covers("CVE-2026-109619") {
 		t.Errorf("row 3 = %+v", b)
 	}
 }
@@ -41,7 +41,7 @@ func TestParseBackportsRejects(t *testing.T) {
 		"unknown CVE":        "Remi,7.4,,7.4.33-31,CVE-2026-0001,https://example.org/\n",
 		"fixed without CVEs": "Remi,7.4,,7.4.33-31,,https://example.org/\n",
 		"empty fixed":        "Remi,7.4,,,CVE-2026-109618,https://example.org/\n",
-		"no fix with CVEs":   "Remi,7.3,,none,CVE-2026-109618,https://example.org/\n",
+		"no fix, no CVEs":    "Remi,7.3,,none,,https://example.org/\n",
 		"other placeholder":  "CloudLinux ea-php,8.2,,1:8.2.34-2.{dist}.cloudlinux.1,CVE-2026-109618,https://example.org/\n",
 		"rpm's (none) epoch": "Remi,7.4,,(none):7.4.33-81,CVE-2026-109618,https://example.org/\n",
 		"no release":         "Remi,7.4,,7.4.33,CVE-2026-109618,https://example.org/\n",

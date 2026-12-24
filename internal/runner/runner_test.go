@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"testing"
@@ -195,5 +196,36 @@ func TestCutOffReadsOnlyTheFinalError(t *testing.T) {
 	tools := Tools{Syft: syft, Retrying: func(string) { t.Error("retried on a warning") }}
 	if _, retried, err := tools.SBOM(context.Background(), "registry:php:8.4", "", t.TempDir()); err == nil || retried != "" || !strings.Contains(err.Error(), "MANIFEST_UNKNOWN") {
 		t.Errorf("err %v, retried %q", err, retried)
+	}
+}
+
+// With --keep, the directory can hold an earlier run's grype.json. When Grype failed,
+// that file was read as this image's matches.
+func TestMatchIgnoresEarlierOutput(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("needs a shell script")
+	}
+	dir := t.TempDir()
+	grype := filepath.Join(dir, "grype")
+	if err := os.WriteFile(grype, []byte("#!/bin/sh\necho broken >&2\nexit 1\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "grype.json"), []byte(`{"matches":[]}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if out, err := (Tools{Grype: grype}).Match(context.Background(), "sbom.json", dir); err == nil {
+		t.Fatalf("got %s, want an error", out)
+	}
+}
+
+func TestFindOnlyWhatIsNeeded(t *testing.T) {
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("WHICHPHP_SYFT", "")
+	t.Setenv("WHICHPHP_GRYPE", "/opt/grype")
+	if _, err := Find(false, true); err != nil {
+		t.Errorf("an SBOM on disk needs no syft: %v", err)
+	}
+	if _, err := Find(true, true); err == nil {
+		t.Error("found a syft that isn't there")
 	}
 }

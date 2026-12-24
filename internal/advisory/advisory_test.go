@@ -1,6 +1,11 @@
 package advisory
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
+
+var now = time.Date(2026, 12, 24, 0, 0, 0, 0, time.UTC)
 
 func TestSupport(t *testing.T) {
 	cases := []struct {
@@ -15,6 +20,13 @@ func TestSupport(t *testing.T) {
 		{"ubuntu", "20.04", EndOfLife},
 		{"alpine", "3.24.2", Supported},
 		{"alpine", "3.18.4", EndOfLife},
+		{"alpine", "3.21.10", EndOfLife},
+		{"alpine", "3.25.1", Supported},
+		{"alpine", "3.26.0", SupportUnknown}, // newer than whichphp knows
+		{"ubuntu", "26.10", Supported},
+		{"ubuntu", "25.10", EndOfLife},
+		{"debian", "14", SupportUnknown},
+		{"debian", "forky/sid", SupportUnknown},
 		{"rhel", "9.6", Supported},
 		{"centos", "7", EndOfLife},
 		{"centos", "8", EndOfLife},
@@ -24,7 +36,7 @@ func TestSupport(t *testing.T) {
 		{"debian", "", SupportUnknown},
 	}
 	for _, c := range cases {
-		if got := Support(c.id, c.ver); got != c.want {
+		if got := Support(c.id, c.ver, now); got != c.want {
 			t.Errorf("Support(%q, %q) = %v, want %v", c.id, c.ver, got, c.want)
 		}
 	}

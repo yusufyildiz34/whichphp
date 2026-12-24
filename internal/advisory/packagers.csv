@@ -18,13 +18,13 @@ packager,branch,distro,fixed,cves,source
 cPanel,8.1,,8.1.34-5,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,8.0,,8.0.30-12,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 cPanel,7.4,,7.4.33-19,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,7.3,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,7.2,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,7.1,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,7.0,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,5.6,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,5.5,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
-cPanel,5.4,,none,,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,7.3,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,7.2,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,7.1,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,7.0,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,5.6,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,5.5,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
+cPanel,5.4,,none,CVE-2026-109618 CVE-2026-109619,https://support.cpanel.net/hc/en-us/articles/44397389677335-Critical-PHP-Security-Release-CVE-2026-109618-and-CVE-2026-109619
 
 # Freexian Extended LTS for Debian releases past Debian's own LTS. Its builds continue
 # Debian's numbering (+debNNuM) and carry no marker, so each row is scoped to its release.
@@ -58,9 +58,9 @@ Remi,8.0,,8.0.30-21,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgi
 Remi,7.4,,7.4.33-31,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php74/php.git/plain/php.spec
 Remi,7.3,,7.3.33-24,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php73/php.git/plain/php.spec
 Remi,7.2,,7.2.34-31,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php72/php.git/plain/php.spec
-Remi,7.1,,none,,https://git.remirepo.net/cgit/rpms/scl-php71/php.git/plain/php.spec
-Remi,7.0,,none,,https://git.remirepo.net/cgit/rpms/scl-php70/php.git/plain/php.spec
-Remi,5.6,,none,,https://git.remirepo.net/cgit/rpms/scl-php56/php.git/plain/php.spec
+Remi,7.1,,none,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php71/php.git/plain/php.spec
+Remi,7.0,,none,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php70/php.git/plain/php.spec
+Remi,5.6,,none,CVE-2026-109618 CVE-2026-109619,https://git.remirepo.net/cgit/rpms/scl-php56/php.git/plain/php.spec
 
 # GetPageSpeed (extras.getpagespeed.com), from its own advisory GPSA-2026-0001, which its
 # repositories also publish as updateinfo. Its builds carry no release marker; whichphp

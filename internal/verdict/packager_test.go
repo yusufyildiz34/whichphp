@@ -23,7 +23,7 @@ func withBackports(t *testing.T, rows string) {
 }
 
 const synthetic = `Remi,7.4,,7.4.33-31,CVE-2026-109618 CVE-2026-109619,https://example.org/remi-74
-Remi,7.3,,none,,https://example.org/remi-73
+Remi,7.3,,none,CVE-2026-109618 CVE-2026-109619,https://example.org/remi-73
 Sury,8.0,,1:8.0.30-25,CVE-2026-109618 CVE-2026-109619,https://example.org/sury-80
 Sury,7.4,,1:7.4.33-31,CVE-2026-109619,https://example.org/sury-74
 Freexian ELTS,7.3,debian 10,7.3.31-1~deb10u12,CVE-2026-109618 CVE-2026-109619,https://example.org/ela
@@ -486,8 +486,8 @@ func TestTuxCareBuilds(t *testing.T) {
 // leave its verdicts as they were: these are the verdicts from before whichphp had one.
 func TestAlpineDistroBuildsUnchanged(t *testing.T) {
 	apk := func(name, v string) art { return art{name, v, "apk", "", "", "/lib/apk/db/installed"} }
-	listed := map[string]grypejson.FeedStatus{cve18: {Listed: true}, cve19: {Listed: true}}
-	unlisted := map[string]grypejson.FeedStatus{cve18: {Listed: false}, cve19: {Listed: false}}
+	listed := listing("php82", "php83", "php84")
+	unlisted := listing()
 	cases := []struct {
 		name, release, created string
 		a                      art
@@ -548,7 +548,7 @@ Remi,7.4,rhel 9,7.4.33-40,CVE-2026-109618 CVE-2026-109619,https://example.org/rh
 // doesn't know. It must never reach the distro's security data, which doesn't cover it
 // and would read the absence of a match as a backport.
 func TestUnknownEaPHPBuilder(t *testing.T) {
-	listed := map[string]grypejson.FeedStatus{cve18: {Listed: true}, cve19: {Listed: true}}
+	listed := listing("ea-php74-php-fpm", "ea-php81-php-cli", "php")
 	for _, c := range []struct {
 		distro, ver string
 		a           art
@@ -556,7 +556,7 @@ func TestUnknownEaPHPBuilder(t *testing.T) {
 		{"almalinux", "9.6", art{"ea-php74-php-fpm", "7.4.33-18.24.9", "rpm", "", "", "/var/lib/rpm/rpmdb.sqlite"}},
 		{"ubuntu", "24.04", art{"ea-php81-php-cli", "8.1.34-4+11.9~hardened", "deb", "", "", "/var/lib/dpkg/status"}},
 	} {
-		d := doc(t, c.distro, c.ver, "2026-10-25T00:00:00Z", nil, c.a)
+		d := doc(t, c.distro, c.ver, "2026-11-25T00:00:00Z", nil, c.a)
 		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: listed, Now: now})
 		p := r.PHP[0]
 		if p.Source != SourceThirdParty || p.CVEs[cve19].Verdict != NeedsVendorConfirmation || r.Action != ActionUnknown {
@@ -647,7 +647,7 @@ func TestPackagersInTheTableAreRecognized(t *testing.T) {
 
 func TestScopedRowsReplaceGeneralOnes(t *testing.T) {
 	withBackports(t, `Remi,7.4,,7.4.33-31,CVE-2026-109618 CVE-2026-109619,https://example.org/any
-Remi,7.4,centos 7,none,,https://example.org/el7
+Remi,7.4,centos 7,none,CVE-2026-109618 CVE-2026-109619,https://example.org/el7
 Remi,8.1,,1:8.1.34-6,CVE-2026-109618 CVE-2026-109619,https://example.org/any
 Remi,8.1,rhel 9,8.1.34-40,CVE-2026-109618 CVE-2026-109619,https://example.org/rhel9
 `)
@@ -728,7 +728,7 @@ func TestRowsMatchTheirPackageFormat(t *testing.T) {
 // GetPageSpeed build whose SBOM lacks the Vendor tag, is never taken for a backport.
 func TestCentOS7IsEndOfLife(t *testing.T) {
 	d := doc(t, "centos", "7.9", "2026-10-25T00:00:00Z", nil, art{"php-fpm", "7.4.33-33.el7", "rpm", "", "", "/var/lib/rpm/Packages"})
-	listed := map[string]grypejson.FeedStatus{cve18: {Listed: true}, cve19: {Listed: true}}
+	listed := listing("ea-php74-php-fpm", "ea-php81-php-cli", "php")
 	r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: listed, Now: now})
 	if res := r.PHP[0].CVEs[cve19]; res.Verdict == FixedByDistroBackport || r.Distro.Support != "end-of-life" {
 		t.Fatalf("got %s (%s), support %s", res.Verdict, res.Why, r.Distro.Support)
