@@ -5,6 +5,7 @@ package diff
 import (
 	"fmt"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 
@@ -162,11 +163,11 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 	if opt.FailOnMitigation {
 		before.Action, after.Action = withMitigation(before), withMitigation(after)
 	}
-	// An OK that leaves out a CVE the other report covers isn't one for that CVE.
-	for cve := range before.Verdicts {
-		if _, ok := after.Verdicts[cve]; !ok && after.Action == verdict.ActionOK {
-			after.Action = verdict.ActionUnknown
-		}
+	// An OK that leaves out a CVE isn't one for that CVE, be it one the other report
+	// covers or one this version does.
+	unchecked := lacks(after, before)
+	if len(unchecked) > 0 && after.Action == verdict.ActionOK {
+		after.Action = verdict.ActionUnknown
 	}
 	d := Diff{
 		Tool:           "whichphp",
@@ -202,19 +203,38 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 		}
 		d.Verdicts[cve] = c
 	}
-	for _, cve := range cveOrder(d.Verdicts) {
-		c := d.Verdicts[cve]
-		if len(before.PHP) > 0 && len(after.PHP) > 0 && (c.Before == "") != (c.After == "") {
-			side := "before"
-			if c.After == "" {
-				side = "after"
-			}
-			d.Notes = append(d.Notes, fmt.Sprintf("The %s report has no verdict for %s, so the change doesn't show whether it is fixed there.", side, cve))
+	for _, r := range []struct {
+		side string
+		cves []string
+	}{{"before", lacks(before, after)}, {"after", unchecked}} {
+		if len(r.cves) > 0 {
+			d.Notes = append(d.Notes, fmt.Sprintf("The %s report has no verdict for %s, so the change doesn't show whether that is fixed there. Scan the image again.", r.side, strings.Join(r.cves, ", ")))
 		}
 	}
 	d.Outcome = outcome(d)
 	d.Summary = summaries[d.Outcome]
 	return d
+}
+
+// lacks lists the CVEs that the other report or this version of whichphp covers and a
+// report with PHP doesn't.
+func lacks(r, other verdict.Report) []string {
+	var out []string
+	if len(r.PHP) == 0 {
+		return nil
+	}
+	for _, cve := range advisory.CVEs {
+		if _, ok := r.Verdicts[cve]; !ok {
+			out = append(out, cve)
+		}
+	}
+	for cve := range other.Verdicts {
+		if _, ok := r.Verdicts[cve]; !ok && !slices.Contains(advisory.CVEs, cve) {
+			out = append(out, cve)
+		}
+	}
+	sort.Strings(out)
+	return out
 }
 
 // ExitCode is the after image's exit code, as "whichphp image" gives it: 0 for OK or no

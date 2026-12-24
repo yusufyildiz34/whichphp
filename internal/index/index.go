@@ -392,6 +392,8 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 				e.FirstFixedDigest, e.FirstFixedSeen = "", ""
 			}
 			if e.Error != "" {
+				// Nothing was judged, so the next scan still meets the old rules.
+				e.Rules = j.prev.Rules
 				if e.LastAction = j.prev.Action; e.LastAction == "" {
 					e.LastAction = j.prev.LastAction
 				}

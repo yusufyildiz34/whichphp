@@ -255,7 +255,8 @@ Remi,7.4,,7.4.33-32,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/en
 Remi,7.3,,7.3.33-25,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
 Remi,7.2,,7.2.34-32,CVE-2026-115560 CVE-2026-126714,https://rpms.remirepo.net/enterprise/8/safe/x86_64/repodata/
 # GetPageSpeed: the release whose changelog entry names the CVE, in the repository of each
-# dist tag. Its 8.0 and 8.1 entries call CVE-2026-115560 not applicable.
+# dist tag. Its 8.0 and 8.1 entries call CVE-2026-115560 not applicable ("code absent"),
+# which PHP's advisory contradicts, so no row says so.
 GetPageSpeed,5.4,,5.4.45-29.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php54/x86_64/repodata/
 GetPageSpeed,5.6,,5.6.40-54.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php56/x86_64/repodata/
 GetPageSpeed,7.0,,7.0.33-56.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php70/x86_64/repodata/
@@ -263,8 +264,8 @@ GetPageSpeed,7.1,,7.1.33-46.el7,CVE-2026-126714,https://extras.getpagespeed.com/
 GetPageSpeed,7.2,,7.2.34-41.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php72/x86_64/repodata/
 GetPageSpeed,7.3,,7.3.33-35.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php73/x86_64/repodata/
 GetPageSpeed,7.4,,7.4.33-45.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php74/x86_64/repodata/
-GetPageSpeed,8.0,,8.0.30-32.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php80/x86_64/repodata/
-GetPageSpeed,8.1,,8.1.34-16.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php81/x86_64/repodata/
+GetPageSpeed,8.0,,8.0.30-32.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php80/x86_64/repodata/
+GetPageSpeed,8.1,,8.1.34-16.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/php81/x86_64/repodata/
 GetPageSpeed,7.0,,7.0.33-56.el6,CVE-2026-126714,https://extras.getpagespeed.com/redhat/6/php70/x86_64/repodata/
 GetPageSpeed,7.1,,7.1.33-46.el6,CVE-2026-126714,https://extras.getpagespeed.com/redhat/6/php71/x86_64/repodata/
 GetPageSpeed,7.2,,7.2.34-41.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/php72/x86_64/repodata/
@@ -276,8 +277,8 @@ GetPageSpeed SCL,7.1,,7.1.33-46.el7,CVE-2026-126714,https://extras.getpagespeed.
 GetPageSpeed SCL,7.2,,7.2.34-41.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
 GetPageSpeed SCL,7.3,,7.3.33-35.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
 GetPageSpeed SCL,7.4,,7.4.33-45.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
-GetPageSpeed SCL,8.0,,8.0.30-32.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
-GetPageSpeed SCL,8.1,,8.1.34-16.el7,CVE-2026-115560 CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,8.0,,8.0.30-32.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
+GetPageSpeed SCL,8.1,,8.1.34-16.el7,CVE-2026-126714,https://extras.getpagespeed.com/redhat/7/x86_64/repodata/
 GetPageSpeed SCL,7.2,,7.2.34-41.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/x86_64/repodata/
 GetPageSpeed SCL,7.4,,7.4.33-45.amzn2,CVE-2026-126714,https://extras.getpagespeed.com/amzn/2/x86_64/repodata/
 GetPageSpeed SCL,5.6,,5.6.40-54.el9,CVE-2026-126714,https://extras.getpagespeed.com/redhat/9/x86_64/repodata/
@@ -335,12 +336,12 @@ CloudLinux ea-php,8.1,,1:8.1.34-4.{el}.cloudlinux.1,CVE-2026-115560,https://clou
 CloudLinux,7.2,cloudlinux 8,1:7.2.24-1.module_el8.10.0+7349+7c76a223.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,7.3,cloudlinux 8,1:7.3.20-1.module_el8.10.0+7350+b272fdef.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,7.4,cloudlinux 8,1:7.4.33-8.module_el8.10.0+7351+30337cca.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
-CloudLinux,7.4,cloudlinux 8,1:7.4.33-9.module_el8.10.0+7360+681fa571.cloudlinux.1,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.4,cloudlinux 8,1:7.4.33-9.module_el8.10.0+7360+681fa571.cloudlinux.1,CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,8.0,cloudlinux 8,1:8.0.30-1.module_el8.10.0+7352+42d2b711.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,8.2,cloudlinux 8,1:8.2.35-1.module_el8.10.0+7353+f67151d2.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_8.1.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
-CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_9.2.cloudlinux.1,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
-CloudLinux,8.1,cloudlinux 9,1:8.1.32-1.module_el9.9.0+441+aadb97d2.cloudlinux.3,CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_9.2.cloudlinux.1,CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
+CloudLinux,8.1,cloudlinux 9,1:8.1.32-1.module_el9.9.0+441+aadb97d2.cloudlinux.3,CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
 CloudLinux,8.2,cloudlinux 9,1:8.2.35-1.module_el9.9.0+442+a1450321.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
 CloudLinux,8.3,cloudlinux 9,1:8.3.36-1.module_el9.9.0+443+6886e21a.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
 CloudLinux,8.3,cloudlinux 10,1:8.3.36-1.el10_2.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/10/cloudlinux-x86_64-server-10/x86_64/os/repodata/

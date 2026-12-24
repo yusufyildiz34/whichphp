@@ -339,6 +339,7 @@ func TestDistroPackageNames(t *testing.T) {
 	for _, c := range []struct{ distro, release, typ, name, sapi string }{
 		{"wolfi", "20230201", "apk", "php-8.4", "cli"},
 		{"wolfi", "20230201", "apk", "php-8.4-fpm", "fpm"},
+		{"wolfi", "20230201", "apk", "php-8.4-apache", "apache-module"},
 		{"amzn", "2023", "rpm", "php8.3-fpm", "fpm"},
 		{"amzn", "2023", "rpm", "php8.3-modphp", "apache-module"},
 		{"sles", "15.7", "rpm", "php8-cli", "cli"},
@@ -383,6 +384,8 @@ func TestFeedCoversOnlyItsBranch(t *testing.T) {
 		// Older than the fix without a match: something hid the package from Grype.
 		{"debian", "12", art{"php8.2-fpm", "8.2.29-1~deb12u1", "deb", "", "", "/db"}, feed("php8.2", "8.2.35-1~deb12u1"), Unknown},
 		{"debian", "12", art{"php8.2-fpm", "2:8.2.29-1~custom1", "deb", "", "", "/db"}, feed("php8.2", "8.2.35-1~deb12u1"), Unknown},
+		{"ubuntu", "24.04", art{"php8.3-fpm", "2:8.3.6-1~custom1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
+		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6-1~custom1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
 		{"rhel", "9.9", art{"php-fpm", "8.2.34-1.module+el9.8.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:8.2.35-1.module+el9.8.0+2+b"), Unknown},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-7.el9_8", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1", "0:8.0.30-8.el9_9.2"), Unknown},
 		// AlmaLinux's build number is lower than Red Hat's for the same release.

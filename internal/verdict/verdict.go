@@ -542,11 +542,11 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 	switch {
 	case base == Fixed || base == NotAffected && !(hit != nil && inBackports(cve)):
 		res.Verdict, res.Why = base, baseWhy
-	case extended && distroItself[ext.Packager] && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
+	case extended && hit == nil && distroItself[ext.Packager] && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
 		res.Verdict = FixedByDistroBackport
 		res.Why = fmt.Sprintf("version %s looks old, but %s says that its updates from %s on aren't affected (%s)",
 			p.Version, ext.Packager, ext.Fixed, ext.Source)
-	case extended && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
+	case extended && !distroItself[ext.Packager] && pkgCompare(p.Type)(p.Version, ext.Fixed) >= 0:
 		res.Verdict = FixedByVendorBackport
 		res.Why = fmt.Sprintf("version %s looks old, but it is %s or later, %s's build with the fix for %s (%s)",
 			p.Version, ext.Fixed, ext.Packager, nonEmpty(distro, "this distro"), ext.Source)
@@ -663,13 +663,18 @@ func feedLists(st grypejson.FeedStatus, p PHP) (fixes []string, listed bool) {
 // apart from Red Hat's, whose data covers them.
 var moduleRE = regexp.MustCompile(`\.module[+_].*$`)
 
-// reaches reports whether a package is at or above a fixed version of its distro. The PHP
-// version is compared by itself too: a rebuild with a higher epoch sorts above any fix.
+// reaches reports whether a package is at or above a fixed version of its distro. A
+// rebuild with an epoch of its own, or on Ubuntu one without Ubuntu's name, isn't the
+// distro's. Another unmarked rebuild can't be told apart.
 func reaches(p PHP, fix string) bool {
 	v, ok1 := phpver.Parse(p.Version)
 	f, ok2 := phpver.Parse(fix)
 	cmp := pkgCompare(p.Type)
-	if !ok1 || !ok2 || cmp == nil || phpver.Less(v.Triple(), f.Triple()) {
+	if !ok1 || !ok2 || cmp == nil || phpver.Less(v.Triple(), f.Triple()) || pkgver.CompareEpoch(p.Version, fix) != 0 {
+		return false
+	}
+	// Ubuntu names itself in every version of a package it changes.
+	if strings.Contains(fix, "ubuntu") && !strings.Contains(p.Version, "ubuntu") {
 		return false
 	}
 	installed := p.Version
@@ -799,10 +804,20 @@ var (
 	distroItself    = map[string]bool{"Ubuntu": true, "Red Hat": true}
 )
 
-// redHatRE matches the releases of Red Hat's PHP and its rebuilds, a module's
-// ("8.module+el8.10.0+25117+30337cca") or an update's ("8.el9_8.1"). Other repositories' builds
-// for the same release ("42.el9") number theirs apart.
-var redHatRE = regexp.MustCompile(`\.(module[+_]el\d+|el\d+_\d+)\.`)
+// ownBuildRE matches the versions a distro itself gives its PHP, for the distros that have
+// rows of their own: Ubuntu's "8.1.2-1ubuntu2.29", and for Red Hat and its rebuilds a
+// module ("7.4.33-8.module+el8.10.0+25117+30337cca") or an update ("8.0.30-8.el9_8.1").
+// Other repositories' builds for the same release ("8.0.30-42.el9") number theirs apart.
+var ownBuildRE = map[string]*regexp.Regexp{
+	"Ubuntu":  regexp.MustCompile(`-\d+ubuntu\d+(\.\d+)*$`),
+	"Red Hat": regexp.MustCompile(`-\d+\.(module[+_]el\d+(\.\d+)*\+\d+\+[0-9a-f]+|el\d+_\d+(\.\d+)?)$`),
+}
+
+func sameTriple(a, b string) bool {
+	x, ok1 := phpver.Parse(a)
+	y, ok2 := phpver.Parse(b)
+	return ok1 && ok2 && x.Triple() == y.Triple()
+}
 
 // debianUpdateRE finds Debian's stable-update counter, "deb11u" in "7.4.33-1+deb11u14".
 var debianUpdateRE = regexp.MustCompile(`deb\d+u`)
@@ -833,7 +848,7 @@ func extendedBackport(p PHP, cve, distro string) (advisory.Backport, bool) {
 		if !distroExtenders[b.Packager] || b.Distro != distro || b.Branch != v.Branch() || b.Fixed == "" || !b.Covers(cve) {
 			continue
 		}
-		if b.Packager == "Red Hat" && !redHatRE.MatchString(p.Version) {
+		if re := ownBuildRE[b.Packager]; re != nil && (!re.MatchString(p.Version) || !sameTriple(p.Version, b.Fixed)) {
 			continue
 		}
 		if !sameDebianLine(p.Version, b.Fixed) || pkgver.CompareEpoch(p.Version, b.Fixed) > 0 || !pkgValid(p.Type, b.Fixed) {

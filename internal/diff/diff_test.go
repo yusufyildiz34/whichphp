@@ -652,7 +652,16 @@ func TestAfterReportLacksCVE(t *testing.T) {
 		delete(after.PHP[0].CVEs, cve)
 	}
 	d := Compare(before, after, Options{})
-	if d.Outcome == Fixed || d.ExitCode() != 2 || len(d.Notes) != len(advisory.CVEs)-2 {
+	if d.Outcome == Fixed || d.ExitCode() != 2 || len(d.Notes) != 1 || !strings.Contains(d.Notes[0], advisory.CVEs[4]) {
 		t.Fatalf("outcome %s, exit %d, notes %q", d.Outcome, d.ExitCode(), d.Notes)
+	}
+	// Two old reports agree on what they leave out.
+	before = image("app:1", build("php-fpm", "8.4.26", "fpm", verdict.Vulnerable))
+	for _, cve := range advisory.CVEs[2:] {
+		delete(before.Verdicts, cve)
+		delete(before.PHP[0].CVEs, cve)
+	}
+	if d := Compare(before, after, Options{}); d.Outcome != Improved || d.ExitCode() != 2 {
+		t.Errorf("two old reports: outcome %s, exit %d", d.Outcome, d.ExitCode())
 	}
 }

@@ -253,3 +253,46 @@ func TestFirstFixedAfterFailedScan(t *testing.T) {
 		t.Fatalf("got %+v", e)
 	}
 }
+
+// The date of a fix under old rules must not outlive them, even when the first scan
+// under the new ones fails, nor an entry that is no longer OK.
+func TestFirstFixedIsDropped(t *testing.T) {
+	const ref, key = "php:8.4", "php:8.4|linux/amd64"
+	for name, c := range map[string]struct {
+		rules  string
+		action verdict.Action
+		fail   bool
+		keep   bool
+	}{
+		"same rules, still OK":        {currentRules, verdict.ActionOK, false, true},
+		"same rules, failed, then OK": {currentRules, verdict.ActionOK, true, true},
+		"same rules, now unknown":     {currentRules, verdict.ActionUnknown, false, false},
+		"old rules, failed, then OK":  {"CVE-2026-109618 CVE-2026-109619", verdict.ActionOK, true, false},
+	} {
+		idx := &Index{Schema: SchemaVersion, Entries: []Entry{{Ref: ref, Platform: "linux/amd64", TagDigest: "sha256:old", Action: "OK", Rules: c.rules, FirstFixedSeen: "2026-10-22T00:00:00Z"}}}
+		f := &fake{digests: map[string]string{ref: "sha256:new"}, reports: map[string]verdict.Report{key: report("sha256:i", c.action, verdict.Fixed)}}
+		opt := Options{Platforms: amd, Now: clock("2026-12-24T00:00:00Z")}
+		if c.fail {
+			f.errs = map[string]error{key: errors.New("syft failed")}
+			idx, _ = Update(context.Background(), []Image{{Ref: ref}}, idx, f.resolve, f.scan, opt)
+			f.errs = nil
+		}
+		idx, _ = Update(context.Background(), []Image{{Ref: ref}}, idx, f.resolve, f.scan, opt)
+		if e := idx.Entries[0]; (e.FirstFixedSeen != "") != c.keep || e.Rules != currentRules {
+			t.Errorf("%s: %+v", name, e)
+		}
+	}
+}
+
+// Publishing depends on the control tags, so new rules reach them first.
+func TestControlTagsAreRescannedFirst(t *testing.T) {
+	entry := func(ref string) Entry {
+		return Entry{Ref: ref, Platform: "linux/amd64", TagDigest: "sha256:t", Action: "OK", ScannedAt: "2026-12-23T00:00:00Z"}
+	}
+	f := &fake{digests: map[string]string{"a:1": "sha256:t", "control:1": "sha256:t"}}
+	Update(context.Background(), []Image{{Ref: "a:1"}, {Ref: "control:1", Kind: "demo"}}, &Index{Schema: SchemaVersion, Entries: []Entry{entry("a:1"), entry("control:1")}},
+		f.resolve, f.scan, Options{Platforms: amd, RescanAfter: 7 * 24 * time.Hour, MaxScans: 1, Now: clock("2026-12-24T00:00:00Z")})
+	if len(f.scans) != 1 || f.scans[0] != "control:1|linux/amd64" {
+		t.Fatalf("scans %v", f.scans)
+	}
+}

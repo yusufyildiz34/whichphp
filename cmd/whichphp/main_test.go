@@ -330,3 +330,16 @@ func TestGrypeDistro(t *testing.T) {
 		}
 	}
 }
+
+// Matches read from a file are as old as their own database, with or without a Grype
+// on PATH to ask for its own.
+func TestGrypeFileAge(t *testing.T) {
+	sbom, grype := fixture(t, "app:1", nil)
+	if err := os.WriteFile(grype, []byte(`{"matches":[],"descriptor":{"db":{"status":{"built":"2026-01-01T00:00:00Z"}}}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	_, out, stderr := runCLI("image", "--sbom", sbom, "--grype-json", grype, "--skip-feed-check", "-o", "json")
+	if !strings.Contains(out, `"grypeDBBuilt": "2026-01-01T00:00:00Z"`) || !strings.Contains(out, "more than") {
+		t.Errorf("the age of the file's database is lost: %s%s", out, stderr)
+	}
+}

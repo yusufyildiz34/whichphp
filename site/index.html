@@ -498,7 +498,7 @@
     }
     if (e.distro) rows.push("<dt>Base OS</dt><dd>" + esc(e.distro) + "</dd>");
     if (e.imageDigest) rows.push('<dt>Digest</dt><dd><span class="mono" title="' + esc(e.imageDigest) + '">' + esc(shortDigest(e.imageDigest)) + "</span></dd>");
-    if (e.firstFixedSeen) rows.push("<dt>First seen fixed</dt><dd>" + esc(fmtDate(e.firstFixedSeen)) + "</dd>");
+    if (e.firstFixedSeen && s.key === "fixed") rows.push("<dt>First seen fixed</dt><dd>" + esc(fmtDate(e.firstFixedSeen)) + "</dd>");
     if (s.detail) rows.push("<dt>Last scan</dt><dd>Failed, so there is no verdict yet. We retry it in the next daily run." +
       '<div class="err mono" title="' + esc(s.detail) + '">' + esc(s.detail.length > 240 ? s.detail.slice(0, 240) + "…" : s.detail) + "</div></dd>");
     return '<div class="plat"><h3>' + esc(e.platform) + "<span>" + esc(!isNaN(realDate(e.imageCreated)) ? "built " + fmtDate(e.imageCreated) : "") +

@@ -796,13 +796,31 @@ func TestNovemberBackports(t *testing.T) {
 		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.27", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"almalinux", "8.10", art{"php-fpm", "7.4.33-9.module_el8.10.0+4385+9e3d9df0", "rpm", "", "", ""}, upload, FixedByDistroBackport},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el9_9.2", "rpm", "", "", ""}, upload, FixedByDistroBackport},
-		// Another repository's build of the same PHP isn't Red Hat's.
+		{"rhel", "9.10", art{"php-fpm", "8.0.30-9.el9_10", "rpm", "", "", ""}, upload, FixedByDistroBackport},
+		{"cloudlinux", "9", art{"php-fpm", "1:8.0.30-8.el9_9.2.cloudlinux.1", "rpm", "", "", ""}, cve18, FixedByVendorBackport},
+		{"cloudlinux", "9", art{"php-fpm", "1:8.0.30-8.el9_9.2.cloudlinux.1", "rpm", "", "", ""}, files, FixedByVendorBackport},
+		// Its row for the CVE is on another line of builds.
+		{"amzn", "2", art{"php-fpm", "5.4.16-46.amzn2.0.8.tuxcare.els2", "rpm", "", "", ""}, cve19, NeedsVendorConfirmation},
+		// Other builds of the same PHP aren't the distro's.
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.34-1+custom1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-99.el9_0.example", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-42.el9", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 	} {
 		d := doc(t, c.distro, c.release, "2026-12-01T00:00:00Z", nil, c.a)
 		r := Evaluate(Inputs{Doc: d, GrypeRan: true, Feed: feed, Now: now})
 		if res := r.PHP[0].CVEs[c.cve]; res.Verdict != c.want {
 			t.Errorf("%s %s %s: %s (%s), want %s", c.distro, c.a.version, c.cve, res.Verdict, res.Why, c.want)
+		}
+	}
+	// The distro's current data wins over a row.
+	for _, a := range []struct {
+		distro, release string
+		art
+	}{{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.29", "deb", "", "", ""}}, {"rhel", "9.9", art{"php-fpm", "8.0.30-8.el9_9.2", "rpm", "", "", ""}}} {
+		hits := map[grypejson.Key][]grypejson.Hit{{Name: a.name, Version: a.version}: {{CVE: upload}}}
+		r := Evaluate(Inputs{Doc: doc(t, a.distro, a.release, "2026-12-01T00:00:00Z", nil, a.art), GrypeRan: true, Feed: feed, Hits: hits, Now: now})
+		if res := r.PHP[0].CVEs[upload]; res.Verdict != Vulnerable {
+			t.Errorf("%s with a match: %s (%s)", a.distro, res.Verdict, res.Why)
 		}
 	}
 	// The distro names the bug its own backport brought along.

@@ -451,8 +451,8 @@ Missing an image? [Suggest it](https://github.com/yusufyildiz34/whichphp/issues/
 | 8.2 (end of life on Dec 31, 2026) | 8.2.35 | 8.2.36 | 8.2.37 |
 | 8.1 and older | No upstream release (see [Packagers that backport](#packagers-that-backport)) | No upstream release | No upstream release |
 
-- **Affected versions.** NVD lists CVE-2026-109618 as affecting PHP from 7.3.0 and CVE-2026-109619 from 5.4.0. PHP's advisories say CVE-2026-115560 starts with 5.4.0, CVE-2026-126714 with 4.1.0 and CVE-2026-129481 with 8.3.
-- **The session fixes** cover [CVE-2026-115560](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx), [CVE-2026-126714](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) and [CVE-2026-129481](https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7), which affects 8.3 and later only. PHP rates each of them critical (CVSS v4.0 9.2).
+- **Affected versions.** NVD lists CVE-2026-109618 as affecting PHP from 7.3.0 and CVE-2026-109619 from 5.4.0. PHP's advisories say CVE-2026-115560 starts with 5.4.0, CVE-2026-126714 with 4.1.0 and CVE-2026-129481 with 8.3, although some October backports brought it to older branches.
+- **The session fixes** cover [CVE-2026-115560](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx), [CVE-2026-126714](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) and [CVE-2026-129481](https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7), which affects 8.3 and later, and some older builds with an October backport. PHP rates each of them critical (CVSS v4.0 9.2).
 - **Upload progress is now off by default.** The November 19 releases changed the compiled default of `session.upload_progress.enabled` to off. If your configuration turns it on, PHP's advisory says that everything sharing those sessions must use the same `session.serialize_handler`, even after the update. On older PHP, set it to 0 server-wide until you update.
 
 ### Why `php -v` lies

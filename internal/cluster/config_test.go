@@ -834,3 +834,22 @@ func FuzzDockerInspect(f *testing.F) {
 		}
 	})
 }
+
+// A pool that turns upload progress off says nothing about an Apache module in the image.
+func TestPoolsDontCoverOtherSAPIs(t *testing.T) {
+	files := map[string]string{"/etc/php/8.4/fpm/pool.d/www.conf": "[www]\nphp_admin_flag[session.upload_progress.enabled] = off\n"}
+	for want, sapis := range map[string][]string{"off-in-fpm-pool": {"fpm"}, "on": {"fpm", "apache-module"}} {
+		r := withFiles(verdict.ActionNeeded, "8.4.26", verdict.Vulnerable, files)
+		build := r.PHP[0]
+		r.PHP = nil
+		for _, sapi := range sapis {
+			build.SAPI = sapi
+			r.PHP = append(r.PHP, build)
+		}
+		cr := ContainerResult{Result: summarize("app:1", "", r, nil)}
+		(&configMaps{}).applyConfig(context.Background(), &cr)
+		if cr.UploadProgress != want {
+			t.Errorf("%v: %q, want %q", sapis, cr.UploadProgress, want)
+		}
+	}
+}
