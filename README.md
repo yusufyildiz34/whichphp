@@ -8,7 +8,7 @@
 <h3>Is the PHP in your container image really fixed for PHP2Shell?</h3>
 
 <p>whichphp finds PHP builds inside an image, without running it, and tells you<br>
-whether CVE-2026-109618 and CVE-2026-109619 are fixed, and why.</p>
+whether PHP2Shell and the session vulnerabilities PHP fixed a month later are fixed, and why.</p>
 
 <p>
 <a href="https://github.com/yusufyildiz34/whichphp/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/yusufyildiz34/whichphp/ci.yml?branch=main&label=CI"></a>
@@ -52,7 +52,7 @@ whether CVE-2026-109618 and CVE-2026-109619 are fixed, and why.</p>
 > [!IMPORTANT]
 > **Update to PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 or 8.2.37** (December 17, 2026) or later. PHP2Shell was fixed on October 21, but PHP fixed three more critical session vulnerabilities on November 19 (CVE-2026-115560, CVE-2026-126714 and CVE-2026-129481) and two in its Apache module on December 17. PHP 8.1 and older get no upstream release with any of these fixes.
 >
-> **whichphp v0.4.0 and older** still say CVE-2026-115560 has no fix, and report `session.upload_progress.enabled` as on in images where PHP now turns it off by default.
+> **whichphp v0.4.0 and older** check only the two PHP2Shell CVEs, still say CVE-2026-115560 has no fix, and can miss PHP packages on Amazon Linux, Wolfi and SUSE. Use v0.5.0 or later.
 
 > [!NOTE]
 > whichphp is new: v0.1.0 was its first release. [Report a wrong verdict](https://github.com/yusufyildiz34/whichphp/issues/new?template=wrong-verdict.yml) with evidence and it gets fixed in the next release and the next [index](https://yusufyildiz34.github.io/whichphp/) run.
@@ -101,25 +101,37 @@ whichphp image docker-archive:image.tar
 ```
 
 ```text
-$ whichphp image php:8.4.26-apache
+$ whichphp image --platform linux/amd64 php:8.4.26-apache
 Image:   php:8.4.26-apache
+Digest:  sha256:6985ff1ba36e5fda4a3257bef73c30b04ba657c29cf9cbaafc3f4d4ea0268a51 (amd64)
 Distro:  debian 13.7 (supported)
+Created: 2026-10-21T00:32:27Z, before the Oct 21, 2026 fixes
 Serves:  apache mod_php
 Base:    php:8.4.26-apache-trixie (from the image's environment)
 
-PHP      VERSION  SOURCE          SAPI           2026-109618  2026-109619
-libphp   8.4.26   upstream-build  apache-module  VULNERABLE   VULNERABLE
-php-cli  8.4.26   upstream-build  cli            VULNERABLE   VULNERABLE
+PHP      VERSION  SOURCE          SAPI           PHP2Shell   PHP sessions
+libphp   8.4.26   upstream-build  apache-module  VULNERABLE  VULNERABLE
+php-cli  8.4.26   upstream-build  cli            VULNERABLE  VULNERABLE
 
 Why:
   libphp 8.4.26 (CVE-2026-109618, CVE-2026-109619): 8.4.26 is older than 8.4.27, the first fixed 8.4 release
+  libphp 8.4.26 (CVE-2026-115560, CVE-2026-126714, CVE-2026-129481): 8.4.26 is older than 8.4.28, the first fixed 8.4 release
     evidence: /usr/lib/apache2/modules/libphp.so
-  ...
+  php-cli 8.4.26 (CVE-2026-109618, CVE-2026-109619): 8.4.26 is older than 8.4.27, the first fixed 8.4 release
+  php-cli 8.4.26 (CVE-2026-115560, CVE-2026-126714, CVE-2026-129481): 8.4.26 is older than 8.4.28, the first fixed 8.4 release
+    evidence: /usr/local/bin/php
+
+Settings (image defaults; runtime config can override):
+  session.upload_progress.enabled = on: not turned off in the php.ini/conf.d files that serve web traffic
+    PHP fixed for CVE-2026-115560 turns this off by default; on older PHP, turn it off server-wide until you update.
 
 Notes:
-  - This image was built on the official php image with PHP 8.4.26. Rebuild it on the current php:8.4-apache, which has 8.4.27 or later.
+  - This image was built on the official php image with PHP 8.4.26. Rebuild it on the current php:8.4-apache, which has 8.4.29 or later.
+  - session.upload_progress.enabled is on in this image. Until its PHP is fixed for CVE-2026-115560, turn it off server-wide.
+  - PHP 8.4.26 is behind 8.4.29, a security release of December 17, 2026 that also fixes CVEs whichphp gives no verdict for.
 
 Result: ACTION NEEDED: rebuild or replace this image (exit 1)
+A verdict covers the PHP in this image only. It says nothing about earlier compromise.
 ```
 
 **Which image to rebuild on.** An image built on an official `php` image inherits its environment (`PHP_VERSION`, the php.net download URL, `APACHE_CONFDIR`), so whichphp can tell which `php` image an app image came from, even years later, without asking a registry. When that PHP is still in the image and vulnerable, the report names the floating `php` tag to rebuild on (`php:8.4-apache`, `php:8.4-fpm-alpine`: the official image stops updating tags for old Debian and Alpine releases), or says the branch gets no fix. It recognizes Bitnami's `php-fpm` images the same way. The tag is reconstructed from the environment and the distro, so `cli` and `zts` images show no variant.
@@ -135,7 +147,8 @@ Result: ACTION NEEDED: rebuild or replace this image (exit 1)
 | `--vex-author "Acme Security"` | Who issues the OpenVEX document, and the author of the CycloneDX BOM; VEX consumers trust statements by their author |
 | `--sbom syft.json` / `--grype-json grype.json` | Reuse output you already have instead of scanning again |
 | `--no-grype` | Skip the vulnerability database; distro packages then get `UNKNOWN` |
-| `--fail-on-mitigation` | Also exit 1 when `session.upload_progress` is on |
+| `--fail-on-mitigation` | Also exit 1 when `session.upload_progress.enabled` is on |
+| `--fail-on-behind` | Also exit 1 when an upstream PHP build is older than the newest security release of its branch that this whichphp knows |
 | `--max-db-age 7` | Days after which Grype's database counts as stale |
 
 </details>
@@ -170,7 +183,9 @@ It also works on an image built earlier in the same job, since Syft reads the lo
 | `image` | required | The image to check |
 | `platform` | | One architecture of a multi-arch image, e.g. `linux/arm64` |
 | `fail-on` | `action-needed` | `action-needed`, `unknown` (also fail when the evidence is inconclusive), or `never`. A scan error always fails |
-| `fail-on-mitigation` | `false` | Also fail when `session.upload_progress` is on |
+| `fail-on-mitigation` | `false` | Also fail when `session.upload_progress.enabled` is on |
+| `fail-on-behind` | `false` | Also fail when an upstream PHP build is older than the newest security release of its branch |
+| `require-php` | `false` | Also fail when no PHP is found, for an image that should have one |
 | `sarif-file` | `whichphp.sarif` | Where to write the SARIF report |
 | `upload-sarif` | `false` | Upload the report to code scanning; needs `security-events: write`. Skipped on pull requests from forks |
 | `category` | one per image | Code scanning category. The default, `whichphp/<repository>[/<platform>]`, leaves out the tag so per-commit tags keep their alerts together; set it when one workflow uploads several tags of the same image |
@@ -257,38 +272,38 @@ Settings come from the images and from the ConfigMaps mounted at PHP configurati
 Did the rebuild fix it? `whichphp diff` compares the PHP in two images, or in saved reports of them: the builds added, removed and changed, each CVE verdict, the effective `session.upload_progress.enabled`, the digests and creation dates, and the overall result.
 
 ```sh
-whichphp diff php:8.4.26-apache php:8.4.27-apache
+whichphp diff php:8.4.26-apache php:8.4.29-apache
 whichphp image -o json=before.json ghcr.io/acme/app:1.2   # keep a report of what runs now
 whichphp diff before.json ghcr.io/acme/app:1.3 -o table -o json=diff.json
 ```
 
 ```text
-$ whichphp diff php:8.4.26-apache php:8.4.27-apache
+$ whichphp diff --platform linux/amd64 php:8.4.26-apache php:8.4.29-apache
                                  BEFORE                AFTER
-Image                            php:8.4.26-apache     php:8.4.27-apache
-Digest                           sha256:6985ff1ba36e…  sha256:9e41c7d2a0b8…
+Image                            php:8.4.26-apache     php:8.4.29-apache
+Digest                           sha256:6985ff1ba36e…  sha256:4f803fcc49fb…
 Architecture                     amd64                 amd64
-Created                          2026-10-14T20:51:09Z  2026-10-22T03:10:00Z
-Distro                           debian 13.7           debian 13.7
+Created                          2026-10-21T00:32:27Z  2026-12-19T02:26:10Z
+Distro                           debian 13.7           debian 13.8
 CVE-2026-109618                  VULNERABLE            FIXED
 CVE-2026-109619                  VULNERABLE            FIXED
-session.upload_progress.enabled  on                    on
+CVE-2026-115560                  VULNERABLE            FIXED
+CVE-2026-126714                  VULNERABLE            FIXED
+CVE-2026-129481                  VULNERABLE            FIXED
+session.upload_progress.enabled  on                    off
 Action                           ACTION NEEDED         OK
 
 PHP builds:
-  changed    libphp 8.4.26 → 8.4.27 (apache-module)
-    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED
-  changed    php-cli 8.4.26 → 8.4.27 (cli)
-    CVE-2026-109618, CVE-2026-109619: VULNERABLE → FIXED
-
-Notes on the after image:
-  - session.upload_progress.enabled is on by default in this image. Until PHP fixes CVE-2026-115560, turn it off server-wide.
+  changed    libphp 8.4.26 → 8.4.29 (apache-module)
+    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED
+  changed    php-cli 8.4.26 → 8.4.29 (cli)
+    CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481: VULNERABLE → FIXED
 
 Result: Fixed by this change: ACTION NEEDED → OK (exit 0)
 A verdict covers the PHP in these images only. It says nothing about earlier compromise.
 ```
 
-- **Images or reports.** An argument that names an existing file holding a whichphp JSON report, as `whichphp image -o json=<file>` writes it, is read and not scanned again. Anything else is scanned exactly as `whichphp image` scans it. A file that starts like JSON but isn't an image report, and any name ending in `.json` that isn't one, is an error, so a mistyped report is never scanned as an image. So is a report whose action contradicts what it found: `OK` unless PHP was found and every verdict, of the image and of each build, for each CVE, is a fix or not affected; `UNKNOWN` with a vulnerable verdict; `UNKNOWN` or `ACTION_NEEDED` without PHP; `NO_PHP` with PHP builds or a vulnerable verdict.
+- **Images or reports.** An argument that names an existing file holding a whichphp JSON report, as `whichphp image -o json=<file>` writes it, is read and not scanned again. Anything else is scanned exactly as `whichphp image` scans it. A file that starts like JSON but isn't an image report, and any name ending in `.json` that isn't one, is an error, so a mistyped report is never scanned as an image. So is a report whose action contradicts what it found: `OK` unless PHP was found and every verdict, of the image and of each build, for each CVE it covers, is a fix or not affected; `UNKNOWN` with a vulnerable verdict; `UNKNOWN` or `ACTION_NEEDED` without PHP; `NO_PHP` with PHP builds or a vulnerable verdict.
 - **How builds are matched.** By name and SAPI; then by name without the PHP version in it, so `php8.3-fpm` → `php8.4-fpm` is an upgrade of the FPM build; then by SAPI alone, when each image has one build of that SAPI left (`libapache2-mod-php8.2` → `libphp`). Where several builds could match, the closest PHP versions pair first, and of those, builds of the same source and provider (an upstream build with an upstream build, Sury's with Sury's). The rest were added or removed.
 - **The result.** `Fixed by this change`: the after image is OK, with every fix proven, and the before image wasn't. `Better, but not proven fixed`: from action needed to unknown, or to OK when a fix in the after image is a distro backport whose feed coverage wasn't confirmed (`FIXED_BY_DISTRO_BACKPORT (unconfirmed)` in the table). `No PHP found in the after image, which isn't proof of a fix`: the before image had PHP and the after image has none whichphp recognizes; the exit code is still 0, as for `whichphp image`. `Still vulnerable`, `Still unknown` or `Still OK`: PHP changed, the action didn't. `Got worse`: the after image needs more than the before image did; or the same, but a CVE verdict got worse or `session.upload_progress.enabled` was turned back on, and nothing got better. `No PHP change`: the same builds, verdicts, setting and action.
 - **Exit codes** come from the after image, as for `whichphp image`: 0 OK or no PHP, 1 action needed, 2 unknown, 3 an error, such as a report that can't be read or a scan that failed.
@@ -304,26 +319,26 @@ A verdict covers the PHP in these images only. It says nothing about earlier com
 | `--no-grype`, `--skip-feed-check`, `--max-db-age 7`, `--verbose` | As for `whichphp image`, for the arguments that are scanned |
 | `--fail-on-mitigation` | Also count `session.upload_progress` on as action needed, in both images, reports included |
 
-`-o json` writes the comparison in this shape (one build shown):
+`-o json` writes the comparison in this shape (one build and two of the CVEs shown):
 
 ```json
 {
   "tool": "whichphp",
-  "version": "v0.4.0",
+  "version": "v0.5.0",
   "outcome": "FIXED",
   "summary": "Fixed by this change",
   "before": {"name": "php:8.4.26-apache", "digest": "sha256:6985ff1b...", "architecture": "amd64",
-             "created": "2026-10-14T20:51:09Z", "distro": "debian 13.7", "whichphpVersion": "v0.4.0"},
-  "after": {"name": "php:8.4.27-apache", "digest": "sha256:9e41c7d2...", "architecture": "amd64",
-            "created": "2026-10-22T03:10:00Z", "distro": "debian 13.7", "whichphpVersion": "v0.4.0"},
+             "created": "2026-10-21T00:32:27Z", "distro": "debian 13.7", "whichphpVersion": "v0.5.0"},
+  "after": {"name": "php:8.4.29-apache", "digest": "sha256:4f803fcc...", "architecture": "amd64",
+            "created": "2026-12-19T02:26:10Z", "distro": "debian 13.8", "whichphpVersion": "v0.5.0"},
   "action": {"before": "ACTION_NEEDED", "after": "OK"},
   "verdicts": {"CVE-2026-109618": {"before": "VULNERABLE", "after": "FIXED"},
                "CVE-2026-109619": {"before": "VULNERABLE", "after": "FIXED"}},
-  "uploadProgress": {"before": "on", "after": "on"},
+  "uploadProgress": {"before": "on", "after": "off"},
   "php": [
     {"change": "changed", "match": "name",
      "before": {"name": "libphp", "version": "8.4.26", "source": "upstream-build", "sapi": "apache-module"},
-     "after": {"name": "libphp", "version": "8.4.27", "source": "upstream-build", "sapi": "apache-module"},
+     "after": {"name": "libphp", "version": "8.4.29", "source": "upstream-build", "sapi": "apache-module"},
      "cves": {"CVE-2026-109618": {"before": "VULNERABLE", "after": "FIXED"},
               "CVE-2026-109619": {"before": "VULNERABLE", "after": "FIXED"}}}
   ]
@@ -356,7 +371,9 @@ A verdict covers the PHP in these images only. It says nothing about earlier com
 
 ## Verdicts
 
-whichphp gives one verdict per CVE.
+whichphp gives one verdict per CVE. The table shows them in two groups, with the worst verdict of each: **PHP2Shell** (CVE-2026-109618 and CVE-2026-109619) and **PHP sessions** (CVE-2026-115560, CVE-2026-126714 and CVE-2026-129481). JSON and the other formats have every CVE.
+
+It doesn't cover every PHP vulnerability; Grype lists the others. When an upstream build is older than the newest security release of its branch, the report says so, and `--fail-on-behind` makes that count.
 
 | Verdict | Meaning |
 |---|---|
@@ -409,6 +426,8 @@ flowchart LR
 
 The [live index](https://yusufyildiz34.github.io/whichphp/) covers the tags listed in [`index/images.csv`](index/images.csv) on amd64 and arm64. For each one it shows the PHP inside, the verdict, when the tag was last built and, once the index has seen it change, when it first carried the fix. A tag whose amd64 and arm64 builds get different results is flagged. Search any tag, filter by status, and share the link to a filtered view.
 
+**How fast do images pick up a fix?** [Rebuild lag](docs/rebuild-lag.md) has the numbers for the November and December releases, measured by the index.
+
 **Get told when a tag is fixed.** Every tag has an Atom feed, linked as "Follow changes" in its details, with an entry each time the index sees its status, image digest or verdicts change. Add it to a feed reader, or to Slack with Slack's RSS app (`/feed subscribe <url>`). [`feeds/all.xml`](https://yusufyildiz34.github.io/whichphp/feeds/all.xml) has the latest changes across the index.
 
 `whichphp index` builds it. Each daily run checks every tag's digest with a HEAD request, which doesn't count toward Docker Hub's pull limits. It rescans only tags that are new, changed, failed last time, or haven't been scanned for seven days, because distro security data can change without a new image.
@@ -432,7 +451,7 @@ Missing an image? [Suggest it](https://github.com/yusufyildiz34/whichphp/issues/
 | 8.2 (end of life on Dec 31, 2026) | 8.2.35 | 8.2.36 | 8.2.37 |
 | 8.1 and older | No upstream release (see [Packagers that backport](#packagers-that-backport)) | No upstream release | No upstream release |
 
-- **Affected versions.** NVD lists CVE-2026-109618 as affecting PHP from 7.3.0 and CVE-2026-109619 from 5.4.0.
+- **Affected versions.** NVD lists CVE-2026-109618 as affecting PHP from 7.3.0 and CVE-2026-109619 from 5.4.0. PHP's advisories say CVE-2026-115560 starts with 5.4.0, CVE-2026-126714 with 4.1.0 and CVE-2026-129481 with 8.3.
 - **The session fixes** cover [CVE-2026-115560](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx), [CVE-2026-126714](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) and [CVE-2026-129481](https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7), which affects 8.3 and later only. PHP rates each of them critical (CVSS v4.0 9.2).
 - **Upload progress is now off by default.** The November 19 releases changed the compiled default of `session.upload_progress.enabled` to off. If your configuration turns it on, PHP's advisory says that everything sharing those sessions must use the same `session.serialize_handler`, even after the update. On older PHP, set it to 0 server-wide until you update.
 
@@ -487,6 +506,7 @@ Know a packager's fixed builds? [Send them](https://github.com/yusufyildiz34/whi
 
 - **Some PHP builds aren't found.** In a source build, Syft finds the `php` and `php-fpm` binaries and an Apache `libphp` module, but not `php-cgi` or PHP embedded in another program, such as the `libphp.so` FrankenPHP loads. In FrankenPHP's Debian image, the verdict comes from the PHP CLI that ships next to it. An image whose only PHP is a build whichphp misses gets `NO_PHP` and exit code 0, which doesn't prove it has no PHP.
 - **Runtime overrides are only partly visible.** Environment variables, Secrets and mounted files can change settings after the image is built. Of these, `whichphp cluster` reads only the ConfigMaps mounted at PHP configuration paths.
+- **Backports of the session fixes are mostly unknown.** The table of packagers' fixed builds covers PHP2Shell. For the November CVEs, a backporting packager's build gets `NEEDS_VENDOR_CONFIRMATION`, or `VULNERABLE_EOL` in an image created before the fix, until the table has a row.
 - **Distro data can lag.** A backport may exist before the vulnerability feed knows about it.
 - **Private backports can't be recognized.** A source build patched by hand looks like the unpatched version.
 - **Packager data is only as current as [`packagers.csv`](internal/advisory/packagers.csv).** A packager that ships a fix for a branch listed as "no fix" shows up as vulnerable until the table is updated, and a packager whichphp doesn't know is judged as the distro's own package (except `ea-php`, which no distro ships).
