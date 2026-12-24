@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>whichphp: freshrss/freshrss:latest</title>
-  <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of freshrss/freshrss:latest, per platform.</subtitle>
+  <subtitle>Changes to the status of freshrss/freshrss:latest, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:b23e54939ee3dd25368edda2d465e95b</id>
-  <updated>2026-11-24T05:23:54Z</updated>
+  <updated>2026-12-24T14:56:49Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/freshrss-freshrss-latest-75d93621.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=freshrss%2Ffreshrss%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>freshrss/freshrss:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:26dd7de6706792d1148ad8b44c734f18</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=freshrss%2Ffreshrss%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:35dd4bff603b3a356b950537f4d168edc7347ba39b096d1375ebd091f7e0135d (was sha256:0e96aa405358d6c85c4e99879693abdf21177f2898922fd4630b9a236715a241)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=freshrss%2Ffreshrss%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>freshrss/freshrss:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:40fb5cf4b67765ca1b7b8aee71ba7d78</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=freshrss%2Ffreshrss%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2224abd623979c773b2f231c16bddbd5d43658e548a26ebcebfd5851ae08f75a (was sha256:97d4bd1ac3a00eaa7ff9b759d98490e149e6d4fa9619c982c345268f1921a660)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=freshrss%2Ffreshrss%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>freshrss/freshrss:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:de37deddccf6883fea8b696295194770</id>

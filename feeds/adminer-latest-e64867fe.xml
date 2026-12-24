@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>whichphp: adminer:latest</title>
-  <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of adminer:latest, per platform.</subtitle>
+  <subtitle>Changes to the status of adminer:latest, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:07fc5d6a6c5b79a23b06c3b57a8a671c</id>
   <updated>2026-12-18T05:22:31Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/adminer-latest-e64867fe.xml"></link>

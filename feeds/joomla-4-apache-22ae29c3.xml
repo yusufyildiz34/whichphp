@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>whichphp: joomla:4-apache</title>
-  <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of joomla:4-apache, per platform.</subtitle>
+  <subtitle>Changes to the status of joomla:4-apache, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:f6a8b5bcba1f3b4193eab30fa610dbf4</id>
-  <updated>2026-11-06T05:22:01Z</updated>
+  <updated>2026-12-24T14:56:49Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/joomla-4-apache-22ae29c3.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=joomla%3A4-apache"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>joomla:4-apache (linux/amd64): action needed, was no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e4321cdfc532ca19c517e8f4515e7b2d</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=joomla%3A4-apache"></link>
+    <content type="text">Status: action needed (was no action needed).&#xA;Image digest: sha256:f0b8a1b1f0a593a02fe799a91c84ea53917269b9e5901d1561a0c86f31dacde1&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: VULNERABLE&#xA;CVE-2026-126714: VULNERABLE&#xA;CVE-2026-129481: NOT_AFFECTED&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=joomla%3A4-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>joomla:4-apache (linux/arm64): action needed, was no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e4c5d53e4fd610d4e064f4d7622212b2</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=joomla%3A4-apache"></link>
+    <content type="text">Status: action needed (was no action needed).&#xA;Image digest: sha256:872d8401429f5237e8aad86167d70e07751db9cd4d397c3dd1bdc2a93931c7a2&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: VULNERABLE&#xA;CVE-2026-126714: VULNERABLE&#xA;CVE-2026-129481: NOT_AFFECTED&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=joomla%3A4-apache&#xA;</content>
+  </entry>
   <entry>
     <title>joomla:4-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6c086e1d35e7f71e22574886b71eb282</id>

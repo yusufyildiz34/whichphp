@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>whichphp: php:8.4.27-apache</title>
-  <subtitle>Changes to the PHP2Shell status (CVE-2026-109618, CVE-2026-109619) of php:8.4.27-apache, per platform.</subtitle>
+  <subtitle>Changes to the status of php:8.4.27-apache, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:0034156091a2d144d513cc986cdb8a5a</id>
-  <updated>2026-11-06T05:22:01Z</updated>
+  <updated>2026-12-24T14:56:49Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/php-8.4.27-apache-d0685d89.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4.27-apache"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>php:8.4.27-apache (linux/amd64): action needed, was no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:cc66123b1c6029d0cd4197f97e87a20f</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4.27-apache"></link>
+    <content type="text">Status: action needed (was no action needed).&#xA;Image digest: sha256:7c3d8b9e579e29cdf2fbce05649f8427840798800d4d7c1528e0bf17dec7354c&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: VULNERABLE&#xA;CVE-2026-126714: VULNERABLE&#xA;CVE-2026-129481: VULNERABLE&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4.27-apache&#xA;</content>
+  </entry>
+  <entry>
+    <title>php:8.4.27-apache (linux/arm64): action needed, was no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:297c8a10e59181a43e5f3a469af24374</id>
+    <updated>2026-12-24T14:56:49Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4.27-apache"></link>
+    <content type="text">Status: action needed (was no action needed).&#xA;Image digest: sha256:4237dc762831936ffa343f5e5b785b86c4d4b84961e126564374c6e64b0e40e7&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: VULNERABLE&#xA;CVE-2026-126714: VULNERABLE&#xA;CVE-2026-129481: VULNERABLE&#xA;Checked by the whichphp index at 2026-12-24T14:56:49Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=php%3A8.4.27-apache&#xA;</content>
+  </entry>
   <entry>
     <title>php:8.4.27-apache (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:af1c86267c15d40438713d1473e50dd9</id>

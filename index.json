@@ -1,8 +1,35 @@
 {
  "schema": 1,
- "generated": "2026-12-24T05:22:30Z",
- "tool": "whichphp 53e2b7d",
- "grypeDBBuilt": "2026-12-23T06:20:21Z",
+ "generated": "2026-12-24T14:56:49Z",
+ "tool": "whichphp fc9a826",
+ "grypeDBBuilt": "2026-12-24T06:22:58Z",
+ "cves": [
+  {
+   "id": "CVE-2026-109618",
+   "group": "PHP2Shell",
+   "fixReleased": "2026-10-21"
+  },
+  {
+   "id": "CVE-2026-109619",
+   "group": "PHP2Shell",
+   "fixReleased": "2026-10-21"
+  },
+  {
+   "id": "CVE-2026-115560",
+   "group": "PHP sessions",
+   "fixReleased": "2026-11-19"
+  },
+  {
+   "id": "CVE-2026-126714",
+   "group": "PHP sessions",
+   "fixReleased": "2026-11-19"
+  },
+  {
+   "id": "CVE-2026-129481",
+   "group": "PHP sessions",
+   "fixReleased": "2026-11-19"
+  }
+ ],
  "entries": [
   {
    "ref": "adminer:latest",
@@ -11,8 +38,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4a422b3bb2b5b2fc425d955ec45538895581c24aebe2b784b21a89ebdb237c58",
    "imageDigest": "sha256:ef2a70227480e583703dd78f3b2bdc47d2a74053599c3110e36e11c889028248",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:19:38Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -26,10 +53,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/adminer-latest-e64867fe.xml"
   },
   {
@@ -39,8 +70,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4a422b3bb2b5b2fc425d955ec45538895581c24aebe2b784b21a89ebdb237c58",
    "imageDigest": "sha256:0fa4adc6c07f6b63b499a63a5524db0ae078ca22d11126e176688a34a15bacd1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:16:43Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -54,10 +85,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/adminer-latest-e64867fe.xml"
   },
   {
@@ -68,8 +103,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:8350b86b970263348e2e5e73f4330db3ade5c6fd6a19cc5615cda01d0083a47a",
    "imageDigest": "sha256:fd6b645656b1fe637e0e9cb46e82666d44290c6ee7e9333f1c55b10a207bceff",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-11-24T20:12:56Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -83,10 +118,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-drupal-10-7aafcaa1.xml"
   },
   {
@@ -97,8 +136,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:8350b86b970263348e2e5e73f4330db3ade5c6fd6a19cc5615cda01d0083a47a",
    "imageDigest": "sha256:d8fe9758f7be2ac8d1438f4aa9699c6f70bd115a37c9876b387e57d9b564ddaf",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-11-24T20:16:28Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -112,10 +151,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-drupal-10-7aafcaa1.xml"
   },
   {
@@ -126,8 +169,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a7bd6bf34b736dad22ee22168d4bfd830b7bedf9e34b89732d92d437317cb1d0",
    "imageDigest": "sha256:ecf3c5f414458e123c72ded6f563b9f3077dda48cb345337adc680b705027397",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T02:33:20Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -141,10 +184,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-moodle-latest-2030e1c5.xml"
   },
   {
@@ -155,8 +202,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a7bd6bf34b736dad22ee22168d4bfd830b7bedf9e34b89732d92d437317cb1d0",
    "imageDigest": "sha256:62b37360d51f375829b2ce136bea40b54cf6ed7896d6004373d9071856458110",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T02:36:33Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -170,10 +217,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-moodle-latest-2030e1c5.xml"
   },
   {
@@ -184,8 +235,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:26a060ba52320fa2ab32e762dfb88db75e9a1b8cf192ee0a65dbd1eda834bdf3",
    "imageDigest": "sha256:3dd4c574f7dd7cbc236242ec39e98f67c929cad8e7c316c4b6323a5336a06ca5",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-11-28T16:07:19Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -199,10 +250,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-php-fpm-8.2-ca3bad3a.xml"
   },
   {
@@ -213,8 +268,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:26a060ba52320fa2ab32e762dfb88db75e9a1b8cf192ee0a65dbd1eda834bdf3",
    "imageDigest": "sha256:242de751b407c337a22d467626bc6b7dd02a05a2f5a72957fab4b0fe595dff65",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-11-28T16:08:55Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -228,10 +283,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-php-fpm-8.2-ca3bad3a.xml"
   },
   {
@@ -242,8 +301,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:d4e1d1fb4dada0d1d3c19c8836b35fd797654a12efd89978064576cfc2119fe0",
    "imageDigest": "sha256:2bc5bd332a0fc825d153023dd13fc89aaf3b3a439c08840ff33ec6a4905fe670",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T02:55:21Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -257,10 +316,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-php-fpm-latest-bb869f33.xml"
   },
   {
@@ -271,8 +334,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:d4e1d1fb4dada0d1d3c19c8836b35fd797654a12efd89978064576cfc2119fe0",
    "imageDigest": "sha256:68584b972c52146ea35ec6fb0a1c52fb2be372c810b34943216eb9f52d321a09",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T02:56:48Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -286,10 +349,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-php-fpm-latest-bb869f33.xml"
   },
   {
@@ -300,8 +367,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:1844c2e8ac40d2bce9f64398d6d9d514c6c3840d20a022fe019f27e5109e1557",
    "imageDigest": "sha256:b286bf68a9431fa2551e4718f972612f1052ece7ae5961ed5ff12c46ea796a05",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T13:19:44Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -315,10 +382,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-phpmyadmin-latest-7e56cc21.xml"
   },
   {
@@ -329,8 +400,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:1844c2e8ac40d2bce9f64398d6d9d514c6c3840d20a022fe019f27e5109e1557",
    "imageDigest": "sha256:c1452d0e42d0b6942d643a7436002bce8f017a935cf54d7383d6a81e271dbc2d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-17T13:21:33Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -344,10 +415,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-phpmyadmin-latest-7e56cc21.xml"
   },
   {
@@ -358,8 +433,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a8cf0d987f218c32458449cf91b43591f4dc77d26d98a3f028fd637bdf6f5ae5",
    "imageDigest": "sha256:eb919e94a449e184894ed206f2258033adb814058cbed4ae23ddd2a803060b0b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-23T12:55:08Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -373,10 +448,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-wordpress-6-d2f01b1e.xml"
   },
   {
@@ -387,8 +466,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a8cf0d987f218c32458449cf91b43591f4dc77d26d98a3f028fd637bdf6f5ae5",
    "imageDigest": "sha256:089e9b06702fe0cea4220af10f191b6ace7deaf0e655ccbce06381323a2eaaa3",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-23T12:57:04Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -402,10 +481,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-wordpress-6-d2f01b1e.xml"
   },
   {
@@ -416,8 +499,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a8cf0d987f218c32458449cf91b43591f4dc77d26d98a3f028fd637bdf6f5ae5",
    "imageDigest": "sha256:eb919e94a449e184894ed206f2258033adb814058cbed4ae23ddd2a803060b0b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-23T12:55:08Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -431,10 +514,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-wordpress-latest-dfff711a.xml"
   },
   {
@@ -445,8 +532,8 @@
    "note": "Bitnami legacy catalog; frozen and no longer updated",
    "tagDigest": "sha256:a8cf0d987f218c32458449cf91b43591f4dc77d26d98a3f028fd637bdf6f5ae5",
    "imageDigest": "sha256:089e9b06702fe0cea4220af10f191b6ace7deaf0e655ccbce06381323a2eaaa3",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-07-23T12:57:04Z",
    "builtBeforeFix": true,
    "distro": "debian 12.11",
@@ -460,10 +547,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/bitnamilegacy-wordpress-latest-dfff711a.xml"
   },
   {
@@ -474,8 +565,8 @@
    "note": "Command-line PHP only; no web server",
    "tagDigest": "sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e",
    "imageDigest": "sha256:87eb088fe4f5fdd68c9774105352631ec6f822400ef2569dbc47fd8c52441416",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:19:53Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -489,10 +580,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/composer-latest-3d8ee7dd.xml"
   },
   {
@@ -503,8 +598,8 @@
    "note": "Command-line PHP only; no web server",
    "tagDigest": "sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e",
    "imageDigest": "sha256:a9edef729fa342e834b8463ccb95642e80685e38569dc7e04a060cc276d5b735",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:16:51Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -518,10 +613,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/composer-latest-3d8ee7dd.xml"
   },
   {
@@ -531,8 +630,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:74f2ab1afb28efe269734e176897f194b1817122331084f445ba6a17aff2d028",
    "imageDigest": "sha256:b7b98dfecfe186c2b1b76ab0acb589936db1880251b4943016bf556d3cd24b3c",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:30:09Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -552,10 +651,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-10-apache-bc060b2f.xml"
   },
   {
@@ -565,8 +668,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:74f2ab1afb28efe269734e176897f194b1817122331084f445ba6a17aff2d028",
    "imageDigest": "sha256:c2031ba6d011fac4ed590e5802a356cefdf2cfd9ccd0b1ad2d7cdd755276357d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:41:13Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -586,10 +689,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-10-apache-bc060b2f.xml"
   },
   {
@@ -599,8 +706,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:38d74ce30d02789e0121c9ba424c2c6e6fba8435e4bbffecaa53b798a531f2b3",
    "imageDigest": "sha256:8f666df2851eba5e379577ce9abae545cc69e833d154afa8dbf97ac0d7de3caf",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T23:05:16Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -620,10 +727,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-10-fpm-alpine-ee6c722d.xml"
   },
   {
@@ -633,8 +744,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:38d74ce30d02789e0121c9ba424c2c6e6fba8435e4bbffecaa53b798a531f2b3",
    "imageDigest": "sha256:d85bb3f7db1875db122a7b730885957e567189dce8e3877c5b43673aff686619",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T23:04:33Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -654,10 +765,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-10-fpm-alpine-ee6c722d.xml"
   },
   {
@@ -667,8 +782,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:99934fcea67bb0d5d77448db6db1a84bb6bfa7bc7589449fa9c60b2d5ca18fe2",
    "imageDigest": "sha256:ed434f03e3428298756dc10a59c191c05423d5baeb2c2a7782f3e025451d973f",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:27:15Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -688,10 +803,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-11-apache-02743db1.xml"
   },
   {
@@ -701,8 +820,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:99934fcea67bb0d5d77448db6db1a84bb6bfa7bc7589449fa9c60b2d5ca18fe2",
    "imageDigest": "sha256:19cb9a313acc55ea9242713a624bc7607a78587f31e447e73b28884e4744bdd1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:37:25Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -722,10 +841,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-11-apache-02743db1.xml"
   },
   {
@@ -736,8 +859,8 @@
    "note": "Drupal 7 is end-of-life (Jan 2025)",
    "tagDigest": "sha256:b2985acdd1770c9bbab262f7b294a322b84aceb0419ab4a9d0f574132ee9554d",
    "imageDigest": "sha256:30caab130589d6f0688400c0f7db280c96e28fcb9df7c28633ebb0e2f1877bfb",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-12-04T16:27:27Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -757,10 +880,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-7-apache-5899b95e.xml"
   },
   {
@@ -771,8 +898,8 @@
    "note": "Drupal 7 is end-of-life (Jan 2025)",
    "tagDigest": "sha256:b2985acdd1770c9bbab262f7b294a322b84aceb0419ab4a9d0f574132ee9554d",
    "imageDigest": "sha256:6149bc87180955ff27235859127ca390377c33b3cc3aa24bbdc86d19f1866053",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2024-12-04T16:27:27Z",
    "builtBeforeFix": true,
    "distro": "debian 12.8",
@@ -792,10 +919,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-7-apache-5899b95e.xml"
   },
   {
@@ -805,8 +936,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690",
    "imageDigest": "sha256:bd660b8070cf11eafe20f0d87ee4a2f6be1e5f16837c33d55823ba3ce9ad8892",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:26:47Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -826,10 +957,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-latest-f1399720.xml"
   },
   {
@@ -839,8 +974,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:f8b88570a2c968a65199fd7a195a1f2ce459818d3011725c0932f8c300dd3690",
    "imageDigest": "sha256:0ea300e93b70d3d07fca8c18f2ec2ebefafee9582053d6fdc7cdf451a7a7683e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:37:06Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -860,10 +995,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/drupal-latest-f1399720.xml"
   },
   {
@@ -874,8 +1013,8 @@
    "note": "PHP is built into the server binary",
    "tagDigest": "sha256:34a37bfc4191e800c03000e038e0ecd13e24f54a89596ad0289e504fb2fd5d6c",
    "imageDigest": "sha256:82a4b8fd3d0d34fbfcf97c8ff54693b488af5d1ab7250c09b3e1b32cad4cbe18",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T17:02:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -889,10 +1028,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/dunglas-frankenphp-latest-2d9db8b8.xml"
   },
   {
@@ -903,8 +1046,8 @@
    "note": "PHP is built into the server binary",
    "tagDigest": "sha256:34a37bfc4191e800c03000e038e0ecd13e24f54a89596ad0289e504fb2fd5d6c",
    "imageDigest": "sha256:565c58c43d7e49e7f2cb270c72e806b675803caaa48a2bcb77b589abfa708ad0",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T17:02:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -918,10 +1061,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/dunglas-frankenphp-latest-2d9db8b8.xml"
   },
   {
@@ -931,8 +1078,8 @@
    "owner": "community",
    "tagDigest": "sha256:5f8d5ae528ef306f7627412821677e1f2c018027bdfa9db997b3a1075f815d55",
    "imageDigest": "sha256:0ba6d09d05563ea392f0221933232ab7f7b6b95e1e226660b4c2826e6d580da2",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T17:02:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -946,10 +1093,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/dunglas-frankenphp-php8.3-cef22abb.xml"
   },
   {
@@ -959,8 +1110,8 @@
    "owner": "community",
    "tagDigest": "sha256:5f8d5ae528ef306f7627412821677e1f2c018027bdfa9db997b3a1075f815d55",
    "imageDigest": "sha256:d1b7f97433920b6d135018e8efa9fec53b5c923300e8b638ecbbccfd6df69418",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T17:02:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -974,10 +1125,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/dunglas-frankenphp-php8.3-cef22abb.xml"
   },
   {
@@ -985,33 +1140,37 @@
    "platform": "linux/amd64",
    "kind": "latest",
    "owner": "community",
-   "tagDigest": "sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066",
-   "imageDigest": "sha256:0e96aa405358d6c85c4e99879693abdf21177f2898922fd4630b9a236715a241",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-11-23T08:27:54Z",
+   "tagDigest": "sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43",
+   "imageDigest": "sha256:35dd4bff603b3a356b950537f4d168edc7347ba39b096d1375ebd091f7e0135d",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T13:59:33Z",
    "builtBeforeFix": false,
-   "distro": "debian 13.7",
+   "distro": "debian 13.8",
    "php": [
     {
      "name": "libapache2-mod-php8.4",
-     "version": "8.4.28-1~deb13u1",
+     "version": "8.4.29-1~deb13u1",
      "source": "distro",
      "sapi": "apache-module"
     },
     {
      "name": "php8.4-cli",
-     "version": "8.4.28-1~deb13u1",
+     "version": "8.4.29-1~deb13u1",
      "source": "distro",
      "sapi": "cli"
     }
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/freshrss-freshrss-latest-75d93621.xml"
   },
   {
@@ -1019,33 +1178,37 @@
    "platform": "linux/arm64",
    "kind": "latest",
    "owner": "community",
-   "tagDigest": "sha256:31b0acfcb8e11600aa6ce697ff8d9d7ea620c85d766e5e764f487b433d20d066",
-   "imageDigest": "sha256:97d4bd1ac3a00eaa7ff9b759d98490e149e6d4fa9619c982c345268f1921a660",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-11-23T08:32:26Z",
+   "tagDigest": "sha256:53369190b19f3df7a1eff4fbc950b32fb4adf38562869161ce4d6311c9d00c43",
+   "imageDigest": "sha256:2224abd623979c773b2f231c16bddbd5d43658e548a26ebcebfd5851ae08f75a",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T14:07:22Z",
    "builtBeforeFix": false,
-   "distro": "debian 13.7",
+   "distro": "debian 13.8",
    "php": [
     {
      "name": "libapache2-mod-php8.4",
-     "version": "8.4.28-1~deb13u1",
+     "version": "8.4.29-1~deb13u1",
      "source": "distro",
      "sapi": "apache-module"
     },
     {
      "name": "php8.4-cli",
-     "version": "8.4.28-1~deb13u1",
+     "version": "8.4.29-1~deb13u1",
      "source": "distro",
      "sapi": "cli"
     }
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/freshrss-freshrss-latest-75d93621.xml"
   },
   {
@@ -1055,8 +1218,8 @@
    "owner": "community",
    "tagDigest": "sha256:c1413780c9f428468ab7ea9b8d09ee8f76569d4a883a6a7a575b07382555471b",
    "imageDigest": "sha256:da464a12c1f486afe70ed2fdb68e6aebc0a13073c11c882a0ec64d1cb5f3e70e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-27T20:34:04Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1076,10 +1239,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/invoiceninja-invoiceninja-latest-cef47ea2.xml"
   },
   {
@@ -1089,8 +1256,8 @@
    "owner": "community",
    "tagDigest": "sha256:c1413780c9f428468ab7ea9b8d09ee8f76569d4a883a6a7a575b07382555471b",
    "imageDigest": "sha256:74529740e453aec2872b8c1f3a9c33f69e7ae4988223faa0ceced84192cea337",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-27T20:50:13Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1110,10 +1277,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/invoiceninja-invoiceninja-latest-cef47ea2.xml"
   },
   {
@@ -1124,10 +1295,10 @@
    "note": "Joomla 4 is end-of-life (Oct 2025); use joomla:5 or later",
    "tagDigest": "sha256:c6fb65313d8583e3ed19912a1b79f9f2de2c19ecce8cd599963c62a600e315df",
    "imageDigest": "sha256:f0b8a1b1f0a593a02fe799a91c84ea53917269b9e5901d1561a0c86f31dacde1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-05T08:41:22Z",
-   "builtBeforeFix": false,
+   "builtBeforeFix": true,
    "distro": "debian 12.15",
    "php": [
     {
@@ -1145,12 +1316,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
-   "action": "OK",
-   "firstFixedDigest": "sha256:2a2019c8a88ca9408e508fbfa8d1b1bddc77626143524075c6d46296f4148d43",
-   "firstFixedSeen": "2026-11-05T05:23:48Z",
+   "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-4-apache-22ae29c3.xml"
   },
   {
@@ -1161,10 +1334,10 @@
    "note": "Joomla 4 is end-of-life (Oct 2025); use joomla:5 or later",
    "tagDigest": "sha256:c6fb65313d8583e3ed19912a1b79f9f2de2c19ecce8cd599963c62a600e315df",
    "imageDigest": "sha256:872d8401429f5237e8aad86167d70e07751db9cd4d397c3dd1bdc2a93931c7a2",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-05T08:40:30Z",
-   "builtBeforeFix": false,
+   "builtBeforeFix": true,
    "distro": "debian 12.15",
    "php": [
     {
@@ -1182,12 +1355,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
-   "action": "OK",
-   "firstFixedDigest": "sha256:8f69b1972e541763db3bfc86e729e023027a1c07608b167f8413692b7aba218a",
-   "firstFixedSeen": "2026-11-05T05:23:48Z",
+   "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-4-apache-22ae29c3.xml"
   },
   {
@@ -1197,8 +1372,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ef2a732e5a617c17c3520a997e5790e7274e8a619d7bc043153b1396a89c6751",
    "imageDigest": "sha256:c378a53b3d63d69451e5791307512970dbbae480f2ce2dda3427acb655a956e6",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:37:33Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1218,10 +1393,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-5-apache-42f9c781.xml"
   },
   {
@@ -1231,8 +1410,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ef2a732e5a617c17c3520a997e5790e7274e8a619d7bc043153b1396a89c6751",
    "imageDigest": "sha256:84c59aa4ed2ecda5137a3dcc410885533b67320419ddad77b494faff558d2f67",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:49:59Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1252,10 +1431,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-5-apache-42f9c781.xml"
   },
   {
@@ -1265,8 +1448,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b",
    "imageDigest": "sha256:b1d7812a8b573a094ab21668c9dd135dbadee2b465ebf509b10bb3d03396dde7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:35:49Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1286,10 +1469,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-latest-37744804.xml"
   },
   {
@@ -1299,8 +1486,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:3cf32db257d49ed3927a11964468022c1a2a6107c1a22cd404bd409895a82e7b",
    "imageDigest": "sha256:c3a15e66f8b4934e81826f5cf05c1dce881f6a208760c76ac419c4b79d34b750",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:47:28Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1320,10 +1507,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/joomla-latest-37744804.xml"
   },
   {
@@ -1333,8 +1524,8 @@
    "owner": "community",
    "tagDigest": "sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849",
    "imageDigest": "sha256:f0c8e414481e5dc627e7cdfc262846b511c940ee17aa80174a972953200ef659",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-20T23:00:55Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1354,10 +1545,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/kimai-kimai2-apache-52c37aaa.xml"
   },
   {
@@ -1367,8 +1562,8 @@
    "owner": "community",
    "tagDigest": "sha256:757118290f3b1a8434d58ceb8b7b1a00d36f94bb36288c902061f370f9c7d849",
    "imageDigest": "sha256:ceb052ba3258aaf9e47e3b278b889975e36f0d1446b23995500ad3d5f242356b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-20T23:19:51Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -1388,10 +1583,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/kimai-kimai2-apache-52c37aaa.xml"
   },
   {
@@ -1401,8 +1600,8 @@
    "owner": "community",
    "tagDigest": "sha256:8be9c44610046c425789dd180e062d7962b7686ff106ac67c0e48949129e5760",
    "imageDigest": "sha256:82ba4a7b7ce8ab90c72f30b93442a0a7e808d828fb564737d9933cebde73c360",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T13:59:18Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -1422,10 +1621,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/librenms-librenms-latest-8270898b.xml"
   },
   {
@@ -1435,8 +1638,8 @@
    "owner": "community",
    "tagDigest": "sha256:8be9c44610046c425789dd180e062d7962b7686ff106ac67c0e48949129e5760",
    "imageDigest": "sha256:c68b667012180239b89025faa764e550b3327f956c46dd11a32532910a00f9d2",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T13:58:51Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -1456,10 +1659,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/librenms-librenms-latest-8270898b.xml"
   },
   {
@@ -1469,8 +1676,8 @@
    "owner": "community",
    "tagDigest": "sha256:cf3c407ddca8e1bdfac13d0ef46e9c8cc1ae9972ac4b417a153fc5c7e90b3b78",
    "imageDigest": "sha256:01146669b0bcbb48a804e75e2ab9fbf385173c741ec289bc2e814cde84608d61",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T00:15:48Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1490,10 +1697,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-bookstack-latest-79c8f947.xml"
   },
   {
@@ -1503,8 +1714,8 @@
    "owner": "community",
    "tagDigest": "sha256:cf3c407ddca8e1bdfac13d0ef46e9c8cc1ae9972ac4b417a153fc5c7e90b3b78",
    "imageDigest": "sha256:1d51edde61ac210721b9e583c44ba59a090f8ff4db86bdc31f202f26dbb0d315",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T00:16:29Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1524,10 +1735,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-bookstack-latest-79c8f947.xml"
   },
   {
@@ -1537,8 +1752,8 @@
    "owner": "community",
    "tagDigest": "sha256:4cdf9da80b6e4fc0ec2ea2d5a5376fab6a8f96c2ff1c68e2ecba73a5b3e5eb7d",
    "imageDigest": "sha256:dfe9e6be05da39026cb7000075c30084c6d538db0a749b5523aecbc23418a8b7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T20:05:37Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1558,10 +1773,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-dokuwiki-latest-8e3fbc2b.xml"
   },
   {
@@ -1571,8 +1790,8 @@
    "owner": "community",
    "tagDigest": "sha256:4cdf9da80b6e4fc0ec2ea2d5a5376fab6a8f96c2ff1c68e2ecba73a5b3e5eb7d",
    "imageDigest": "sha256:5365433d599c50113e018dea80c979126e888e08b5dbfc18bb57bcb6700b5bd1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T20:05:46Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1592,10 +1811,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-dokuwiki-latest-8e3fbc2b.xml"
   },
   {
@@ -1605,8 +1828,8 @@
    "owner": "community",
    "tagDigest": "sha256:d087cc5d1742572c17fefd144da10d95319b66474f546ceb819bd642c5ec7b75",
    "imageDigest": "sha256:713b4dfd4412eade338f089f0f2b304fda8056727add1dab6db8420345a23904",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-20T17:36:42Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1626,10 +1849,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-freshrss-latest-115efcc1.xml"
   },
   {
@@ -1639,8 +1866,8 @@
    "owner": "community",
    "tagDigest": "sha256:d087cc5d1742572c17fefd144da10d95319b66474f546ceb819bd642c5ec7b75",
    "imageDigest": "sha256:810c33bb9bef4b996bc8a365c0f12f09ebcb3386fc86fe088ffef71da4b83f2e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-20T17:37:06Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1660,10 +1887,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-freshrss-latest-115efcc1.xml"
   },
   {
@@ -1673,8 +1904,8 @@
    "owner": "community",
    "tagDigest": "sha256:93975fb6e86b4580ed0306160e604ef32e05779ad4462175bbc28d6da88bef81",
    "imageDigest": "sha256:553f58ca462b211f00395a7cd5511810363bae547b6a5afa4f00561c37dc0306",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-06T16:37:29Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1694,10 +1925,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-grocy-latest-c8c56b67.xml"
   },
   {
@@ -1707,8 +1942,8 @@
    "owner": "community",
    "tagDigest": "sha256:93975fb6e86b4580ed0306160e604ef32e05779ad4462175bbc28d6da88bef81",
    "imageDigest": "sha256:d8ca0e8c99bd63889e0353580fb230d8b6675e8725fe1f9f304a72cfaa50c15e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-06T16:37:37Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1728,10 +1963,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-grocy-latest-c8c56b67.xml"
   },
   {
@@ -1741,8 +1980,8 @@
    "owner": "community",
    "tagDigest": "sha256:12a63c9f3dd4258711e264d7b1b549800ae29bea6f27303f030954837ceb887d",
    "imageDigest": "sha256:fba46354e488488e942312e66bb86b3df686f997ed645b771af8a366962ecadc",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T21:59:11Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1762,10 +2001,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-heimdall-latest-838cb47b.xml"
   },
   {
@@ -1775,8 +2018,8 @@
    "owner": "community",
    "tagDigest": "sha256:12a63c9f3dd4258711e264d7b1b549800ae29bea6f27303f030954837ceb887d",
    "imageDigest": "sha256:0b85bee1aef1a5c6676ab1d546f0c652106709813de8a4ae231079ca396332bf",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T21:59:23Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1796,10 +2039,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-heimdall-latest-838cb47b.xml"
   },
   {
@@ -1809,8 +2056,8 @@
    "owner": "community",
    "tagDigest": "sha256:9af5c1e9fac6f1c2d10389a53605c09cdf09f47f108418de673b563bafbbb0f5",
    "imageDigest": "sha256:e274678f730178c1e731c89f22166f4ea322409c39ef8658cd7ed2b2808c44f3",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T18:24:16Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1830,10 +2077,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-nextcloud-latest-aee6a892.xml"
   },
   {
@@ -1843,8 +2094,8 @@
    "owner": "community",
    "tagDigest": "sha256:9af5c1e9fac6f1c2d10389a53605c09cdf09f47f108418de673b563bafbbb0f5",
    "imageDigest": "sha256:686a8a92a906f5125e562e831663c6a3b6c3fb908df8904a6c4d23574add36f7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T18:25:42Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1864,10 +2115,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-nextcloud-latest-aee6a892.xml"
   },
   {
@@ -1877,8 +2132,8 @@
    "owner": "community",
    "tagDigest": "sha256:896a6ef22d03c0c3193e47c3491a6a5fa342a6c5050aae6f9b2cb273e69088da",
    "imageDigest": "sha256:5db105d1dbfeaa16a0eabefebcb311547f49223f519c6b209573841e5fe499c8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T00:49:14Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1898,10 +2153,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-phpmyadmin-latest-952a43b9.xml"
   },
   {
@@ -1911,8 +2170,8 @@
    "owner": "community",
    "tagDigest": "sha256:896a6ef22d03c0c3193e47c3491a6a5fa342a6c5050aae6f9b2cb273e69088da",
    "imageDigest": "sha256:0fa71e87f58b55754660a77e71969c7158cfa128673b276a089c12633d709193",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T00:49:42Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1932,10 +2191,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-phpmyadmin-latest-952a43b9.xml"
   },
   {
@@ -1945,8 +2208,8 @@
    "owner": "community",
    "tagDigest": "sha256:56f83ae35f071e4c0c56ec47d4699c75ae2c7fdec9987515c1b58f7c7ad91900",
    "imageDigest": "sha256:a6351e0b962f002a24795c9959b1fca31226a805a2b65ea0ac9f05b72360a14a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T19:10:26Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -1972,10 +2235,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-piwigo-latest-e570cf55.xml"
   },
   {
@@ -1985,8 +2252,8 @@
    "owner": "community",
    "tagDigest": "sha256:56f83ae35f071e4c0c56ec47d4699c75ae2c7fdec9987515c1b58f7c7ad91900",
    "imageDigest": "sha256:623f6545fc9deb82b0eb5b084ae01cfedd17c835905cd808be1b9afb21b3902b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T19:10:41Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -2012,10 +2279,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/linuxserver-piwigo-latest-e570cf55.xml"
   },
   {
@@ -2025,8 +2296,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ba13c4fc70f67c5b68a441cba06ae12904e58318ba86fcbf6603bd4bf5ee35c6",
    "imageDigest": "sha256:35e891b002401387ca49f9ae06193611ed160659b0f642efc952e8c9f61d4d94",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-19T15:06:00Z",
    "builtBeforeFix": false,
    "distro": "debian 13.7",
@@ -2046,10 +2317,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-5-apache-270e1d0e.xml"
   },
   {
@@ -2059,8 +2334,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ba13c4fc70f67c5b68a441cba06ae12904e58318ba86fcbf6603bd4bf5ee35c6",
    "imageDigest": "sha256:e0f6eb6a0ab0db14acf2cc91acd6c72ad12aba3e89a1a0bea43a218d8e6a4d9f",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-19T15:06:02Z",
    "builtBeforeFix": false,
    "distro": "debian 13.7",
@@ -2080,10 +2355,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-5-apache-270e1d0e.xml"
   },
   {
@@ -2093,8 +2372,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:017328b1f93810aefdfefe0b65eac51a9fe5af4edf9cfdca84df31017b7d8137",
    "imageDigest": "sha256:f317cef55c9540f3477e1c418332a8a2b8d819fedf85fb1cc85b2391158cdae5",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:27:17Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -2114,10 +2393,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-fpm-alpine-93b1a5d4.xml"
   },
   {
@@ -2127,8 +2410,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:017328b1f93810aefdfefe0b65eac51a9fe5af4edf9cfdca84df31017b7d8137",
    "imageDigest": "sha256:9e6cd6fdc9bc0687104d0f6fe6f8808cd3010bc59039928342c9e0d4eddae86d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:25:41Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -2148,10 +2431,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-fpm-alpine-93b1a5d4.xml"
   },
   {
@@ -2161,8 +2448,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:168694526cfe52a5d3b240869229815accf91318c9863c2d2111bf5ca48d835b",
    "imageDigest": "sha256:b9bedb52d7a01e48691b5c4a733445aa71068a2a1e79a8732c69ad82f38c2e72",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:37:09Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2182,10 +2469,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-latest-6d886637.xml"
   },
   {
@@ -2195,8 +2486,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:168694526cfe52a5d3b240869229815accf91318c9863c2d2111bf5ca48d835b",
    "imageDigest": "sha256:5f0c476270ec8ec1a6981239e747db642b60123c99939cd1b5adf77614512d0a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:49:02Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2216,10 +2507,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/matomo-latest-6d886637.xml"
   },
   {
@@ -2229,8 +2524,8 @@
    "owner": "community",
    "tagDigest": "sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
    "imageDigest": "sha256:a107d9893aaf600a22ce277aa6475c85c0ef7be3978bc2c38ca6d075e3cee1ac",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-18T05:22:31Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T18:15:05Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
@@ -2250,10 +2545,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mautic-mautic-latest-0e055898.xml"
   },
   {
@@ -2263,8 +2562,8 @@
    "owner": "community",
    "tagDigest": "sha256:b163d05f9e87abff2696a948d23197699acaac0593a1a5cd9ca02ca872a2cb99",
    "imageDigest": "sha256:1f95609437e4b5b417225f7da3789d7843d4d8c7e55fb1a94d7ddda4bb0f9691",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-18T05:22:31Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T19:23:12Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
@@ -2284,10 +2583,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mautic-mautic-latest-0e055898.xml"
   },
   {
@@ -2298,8 +2601,8 @@
    "note": "MediaWiki 1.39 is end-of-life (Dec 31 2025); use 1.43 LTS",
    "tagDigest": "sha256:1e821253cc8845d78e19bc0d57c7a4082fc81c89bb62a2a17e93e6f7e99b49b5",
    "imageDigest": "sha256:51bd691906e6b74860058940ceb14ee69bbc457be20c0a95d93bd9c43935d989",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-30T01:39:06Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -2319,10 +2622,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-1.39-a9539a49.xml"
   },
   {
@@ -2333,8 +2640,8 @@
    "note": "MediaWiki 1.39 is end-of-life (Dec 31 2025); use 1.43 LTS",
    "tagDigest": "sha256:1e821253cc8845d78e19bc0d57c7a4082fc81c89bb62a2a17e93e6f7e99b49b5",
    "imageDigest": "sha256:ad7b1e177c6062a0ec8610c5cf126ed2a40fd61a436ee552018bc2830a8c202a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-30T01:43:50Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -2354,10 +2661,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-1.39-a9539a49.xml"
   },
   {
@@ -2368,8 +2679,8 @@
    "note": "Long-term support release",
    "tagDigest": "sha256:bb0248cec3537bc91c8f93cd3b495f2faa56cf6780d6f9f98ffdccad5e1bc7e4",
    "imageDigest": "sha256:6a6f109467078a870e4fae23b0fea3d47fc3fb47ea37d41ff52d09d11c0f5479",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:39:32Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2389,10 +2700,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-1.43-f1acf3ff.xml"
   },
   {
@@ -2403,8 +2718,8 @@
    "note": "Long-term support release",
    "tagDigest": "sha256:bb0248cec3537bc91c8f93cd3b495f2faa56cf6780d6f9f98ffdccad5e1bc7e4",
    "imageDigest": "sha256:3c4b3ebf76005ffa39cdb260546a93f66c27f85067e5ba287e65c33be2c45b72",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:52:48Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2424,10 +2739,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-1.43-f1acf3ff.xml"
   },
   {
@@ -2437,8 +2756,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:e2e3e9db737b3a24720bd381ebcca2952b211a1637f32a546e426ff4af40efae",
    "imageDigest": "sha256:4c689079919c566c6356d526cacf3495605b22889b1ec230f7bcecf06c7ef27d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:38:03Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2458,10 +2777,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-latest-a37eb890.xml"
   },
   {
@@ -2471,8 +2794,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:e2e3e9db737b3a24720bd381ebcca2952b211a1637f32a546e426ff4af40efae",
    "imageDigest": "sha256:7c15ba88b6f4c3c30113dd28f71bffd72296dbd38a45b1f6171265595db5c278",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:50:18Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2492,10 +2815,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/mediawiki-latest-a37eb890.xml"
   },
   {
@@ -2505,8 +2832,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6",
    "imageDigest": "sha256:e8727399e0d461a826152ac5b58a844ff848abe46b5fa53544c412b768b6160f",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:39:54Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2526,10 +2853,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/monica-latest-50d0b98a.xml"
   },
   {
@@ -2539,8 +2870,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4cf9b4d1bcc187adea94351310d04a0b714b1063be1b4300ce918472bff54dc6",
    "imageDigest": "sha256:303bd32f29f9756a9acef0b339463454e601ba1d0382fda04c9c27ac284a2181",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:52:23Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2560,10 +2891,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/monica-latest-50d0b98a.xml"
   },
   {
@@ -2574,8 +2909,8 @@
    "note": "Nextcloud 30 is end-of-life (2025)",
    "tagDigest": "sha256:fb966733647ea03f0446b0c22eac9733c8eb616d37b960caca9d4c3010e14a08",
    "imageDigest": "sha256:4ba4dff13ce3d461180b3b7984207a88ccdd04e9021933ad27336d7427959432",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-11-20T20:55:48Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -2595,10 +2930,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-30-apache-5b476609.xml"
   },
   {
@@ -2609,8 +2948,8 @@
    "note": "Nextcloud 30 is end-of-life (2025)",
    "tagDigest": "sha256:fb966733647ea03f0446b0c22eac9733c8eb616d37b960caca9d4c3010e14a08",
    "imageDigest": "sha256:656d012b0a924ed2f3a8ba77a9273e82ff40623f9498589441c5037415220c7e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-11-20T20:55:50Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -2630,10 +2969,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-30-apache-5b476609.xml"
   },
   {
@@ -2644,8 +2987,8 @@
    "note": "Nextcloud 31 is end-of-life (Feb 2026)",
    "tagDigest": "sha256:07ec73cc816e58d6f45a162cd53ef886462c29271a23fc68d0124cec276e3767",
    "imageDigest": "sha256:cbe9aaba3bca1093510ff51b48c84abb412b70fb037c1b77b77e703b1ee63bb7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-03-16T23:38:16Z",
    "builtBeforeFix": true,
    "distro": "debian 13.4",
@@ -2665,10 +3008,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-31-apache-15091b8f.xml"
   },
   {
@@ -2679,8 +3026,8 @@
    "note": "Nextcloud 31 is end-of-life (Feb 2026)",
    "tagDigest": "sha256:07ec73cc816e58d6f45a162cd53ef886462c29271a23fc68d0124cec276e3767",
    "imageDigest": "sha256:cfd9217bf40573a3cef513e32be7ac2517b3f57dc597eddbe4d2e81b0271c526",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-03-16T23:45:08Z",
    "builtBeforeFix": true,
    "distro": "debian 13.4",
@@ -2700,10 +3047,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-31-apache-15091b8f.xml"
   },
   {
@@ -2713,8 +3064,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ceade7140fd249432f2bd4f28cb4a89cdd44ee3f42ef69516a4cac72f869db43",
    "imageDigest": "sha256:20ae01494f634cde41ed7ff64ec4bd76795b54414bcbc19e0951d22d4e99d157",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:41:59Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2734,10 +3085,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-32-apache-8d1bb2ba.xml"
   },
   {
@@ -2747,8 +3102,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:ceade7140fd249432f2bd4f28cb4a89cdd44ee3f42ef69516a4cac72f869db43",
    "imageDigest": "sha256:ff371990ac5a881fe43ed8ff2798c5c44e5fd82fdded37527db164ada9cb7bd7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:55:54Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2768,10 +3123,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-32-apache-8d1bb2ba.xml"
   },
   {
@@ -2781,8 +3140,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
    "imageDigest": "sha256:83198f8963964ecc32e373af91b18f3b19600c51afd9d3ec908d52099c22def8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:43:20Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2802,10 +3161,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-35-apache-65851cae.xml"
   },
   {
@@ -2815,8 +3178,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
    "imageDigest": "sha256:d118bb3d0cdb10b7a370701f50122303609069c4fc99dde204282d6355fede65",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:57:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -2836,10 +3199,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-35-apache-65851cae.xml"
   },
   {
@@ -2850,8 +3217,8 @@
    "note": "Exact patch tag; newer 35.0.x tags get the rebuilt PHP",
    "tagDigest": "sha256:8f2f0e93aca5e9457019933936dea1f313052e72c696b4aecb31580a208b859f",
    "imageDigest": "sha256:8cfe6765cdfe3fcecbbf25b4140cbf6f77c38a53e8988349a3900be9311ea11b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-06T02:48:01Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -2871,10 +3238,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-35.0.1-apache-1192f3bf.xml"
   },
   {
@@ -2885,8 +3256,8 @@
    "note": "Exact patch tag; newer 35.0.x tags get the rebuilt PHP",
    "tagDigest": "sha256:8f2f0e93aca5e9457019933936dea1f313052e72c696b4aecb31580a208b859f",
    "imageDigest": "sha256:3c2ab51814fbd0b24c9646a8b6782e25d41e8f54939b89a254bdc8d9fdd67682",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-06T02:42:22Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -2906,10 +3277,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-35.0.1-apache-1192f3bf.xml"
   },
   {
@@ -2919,8 +3294,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:7482c7fdea7301b0b48b52a954a9bde5c88870118a6d7ac83993c23af8671cec",
    "imageDigest": "sha256:6a9e483b11f4c52dd6575e314f796a21ef4ffca5425219b0eaadabfdcafa45e9",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:36:06Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -2940,10 +3315,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-fpm-alpine-4ccba43f.xml"
   },
   {
@@ -2953,8 +3332,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:7482c7fdea7301b0b48b52a954a9bde5c88870118a6d7ac83993c23af8671cec",
    "imageDigest": "sha256:632b3cdb5ddcb5eab0b162f545accc1ad83b3b8425f9d53d5cf47fc383a56d96",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:35:46Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -2974,10 +3353,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-fpm-alpine-4ccba43f.xml"
   },
   {
@@ -2987,8 +3370,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
    "imageDigest": "sha256:83198f8963964ecc32e373af91b18f3b19600c51afd9d3ec908d52099c22def8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:43:20Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3008,10 +3391,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-latest-acac5d31.xml"
   },
   {
@@ -3021,8 +3408,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc",
    "imageDigest": "sha256:d118bb3d0cdb10b7a370701f50122303609069c4fc99dde204282d6355fede65",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:57:17Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3042,10 +3429,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/nextcloud-latest-acac5d31.xml"
   },
   {
@@ -3056,8 +3447,8 @@
    "note": "Repository archived on Oct 28 2026 and not updated since 2021; Debian 10 and PHP 7.3 are end-of-life",
    "tagDigest": "sha256:9831569a2f3d1d764aabcb5abe6e463771b9595f1565fe3007fe77c4c3979043",
    "imageDigest": "sha256:79ab716881d78192442873d7c64034d849496111d465d1fb1e8c15cc4a3d569a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2021-02-19T13:51:05Z",
    "builtBeforeFix": true,
    "distro": "debian 10.1",
@@ -3077,10 +3468,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/osixia-phpldapadmin-latest-7ed4560b.xml"
   },
   {
@@ -3091,8 +3486,8 @@
    "note": "Repository archived on Oct 28 2026 and not updated since 2021; Debian 10 and PHP 7.3 are end-of-life",
    "tagDigest": "sha256:9831569a2f3d1d764aabcb5abe6e463771b9595f1565fe3007fe77c4c3979043",
    "imageDigest": "sha256:4ff7fa572e055c0fd91cbf067b6534a510e0ab51c06ddd0e83c773cf7a007d3d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2021-02-19T13:58:30Z",
    "builtBeforeFix": true,
    "distro": "debian 10.1",
@@ -3112,10 +3507,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/osixia-phpldapadmin-latest-7ed4560b.xml"
   },
   {
@@ -3126,8 +3525,8 @@
    "note": "PHP 5.6 is end-of-life; CVE-2026-109618 does not reach back this far",
    "tagDigest": "sha256:0a40fd273961b99d8afe69a61a68c73c04bc0caa9de384d3b2dd9e7986eec86d",
    "imageDigest": "sha256:95f5e2cf93f20c1cd5199f9be5e28097c0317086c4f3492bf33a7d0dc4176b94",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2019-01-23T00:10:47Z",
    "builtBeforeFix": true,
    "distro": "debian 9.6",
@@ -3147,10 +3546,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "NOT_AFFECTED",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-5.6-apache-dae96c29.xml"
   },
   {
@@ -3161,8 +3564,8 @@
    "note": "PHP 5.6 is end-of-life; CVE-2026-109618 does not reach back this far",
    "tagDigest": "sha256:0a40fd273961b99d8afe69a61a68c73c04bc0caa9de384d3b2dd9e7986eec86d",
    "imageDigest": "sha256:c75536b8c2e1f7fe33bf6c841d7152c47eadb842567247a2ce809426e19dac82",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2019-01-25T09:52:07Z",
    "builtBeforeFix": true,
    "distro": "debian 9.6",
@@ -3182,10 +3585,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "NOT_AFFECTED",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-5.6-apache-dae96c29.xml"
   },
   {
@@ -3196,8 +3603,8 @@
    "note": "PHP 7.4 is end-of-life",
    "tagDigest": "sha256:c9d7e608f73832673479770d66aacc8100011ec751d1905ff63fae3fe2e0ca6d",
    "imageDigest": "sha256:18b3497ee7f2099a90b66c23a0bc3d5261b12bab367263e1b40e9b004c39e882",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2022-11-15T06:04:04Z",
    "builtBeforeFix": true,
    "distro": "debian 11.5",
@@ -3217,10 +3624,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-7.4-apache-d87ecaaa.xml"
   },
   {
@@ -3231,8 +3642,8 @@
    "note": "PHP 7.4 is end-of-life",
    "tagDigest": "sha256:c9d7e608f73832673479770d66aacc8100011ec751d1905ff63fae3fe2e0ca6d",
    "imageDigest": "sha256:cef99caa15fe8fdcd9b6edce648170b984bb470cb4fd7c3470a8677cbf70ccf6",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2022-11-15T03:41:48Z",
    "builtBeforeFix": true,
    "distro": "debian 11.5",
@@ -3252,10 +3663,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-7.4-apache-d87ecaaa.xml"
   },
   {
@@ -3266,8 +3681,8 @@
    "note": "PHP 7.4 is end-of-life",
    "tagDigest": "sha256:3ac7c8c74b2b047c7cb273469d74fc0d59b857aa44043e6ea6a0084372811d5b",
    "imageDigest": "sha256:7c6a2cba718f37c4b3ca3486476c7d3dc68dc3ea9b12bde9c57bd4b8d9479fc0",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2022-11-15T06:06:50Z",
    "builtBeforeFix": true,
    "distro": "debian 11.5",
@@ -3287,10 +3702,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-7.4-fpm-5b338cbb.xml"
   },
   {
@@ -3301,8 +3720,8 @@
    "note": "PHP 7.4 is end-of-life",
    "tagDigest": "sha256:3ac7c8c74b2b047c7cb273469d74fc0d59b857aa44043e6ea6a0084372811d5b",
    "imageDigest": "sha256:9c00954ba8f0286c50a6419334786a86e4c0621ee0e4ee08068bc44c46ffdb78",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2022-11-15T03:43:49Z",
    "builtBeforeFix": true,
    "distro": "debian 11.5",
@@ -3322,10 +3741,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-7.4-fpm-5b338cbb.xml"
   },
   {
@@ -3336,8 +3759,8 @@
    "note": "PHP 8.0 is end-of-life",
    "tagDigest": "sha256:c87b4c94d53b35520467b6d026f38656ab9a6d446fa3a0fbba1bc633125f9ad2",
    "imageDigest": "sha256:862325aee87fc1d9b818bfc96a4412b9cd008a951101913077421d3d86c4cc9d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2023-11-21T16:14:26Z",
    "builtBeforeFix": true,
    "distro": "debian 11.8",
@@ -3357,10 +3780,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.0-apache-ba711dc7.xml"
   },
   {
@@ -3371,8 +3798,8 @@
    "note": "PHP 8.0 is end-of-life",
    "tagDigest": "sha256:c87b4c94d53b35520467b6d026f38656ab9a6d446fa3a0fbba1bc633125f9ad2",
    "imageDigest": "sha256:bcc4586d30d5e72460e26517f994515042a88367a7c780a42eb2a78f10510e99",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2023-11-21T16:18:34Z",
    "builtBeforeFix": true,
    "distro": "debian 11.8",
@@ -3392,10 +3819,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.0-apache-ba711dc7.xml"
   },
   {
@@ -3406,8 +3837,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:72f0c0134922985022d55a39b0390d35dc7a10e961aa6c44fa35b4c3102f4268",
    "imageDigest": "sha256:8277f9063e65c061456beef9d8fd5376bc4f59e75c2039d2ab4149006871f8a8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-29T23:36:23Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -3427,10 +3858,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.1-apache-e97a8077.xml"
   },
   {
@@ -3441,8 +3876,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:72f0c0134922985022d55a39b0390d35dc7a10e961aa6c44fa35b4c3102f4268",
    "imageDigest": "sha256:7805d08e3de3fead78019894c3e096959d8c0587d08703d6d2b88b1a3feafdaa",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-29T23:39:40Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -3462,10 +3897,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.1-apache-e97a8077.xml"
   },
   {
@@ -3476,8 +3915,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:a3118db1911fdd3b3ac66605122ddc859286688ced86fc860fec6d19cc2d6c55",
    "imageDigest": "sha256:99290dd99e3de7786de51dbcefbf7b3bfd460ce0723808cea7099d37f281b967",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-29T23:36:07Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -3497,10 +3936,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.1-fpm-ce2f6579.xml"
   },
   {
@@ -3511,8 +3954,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:a3118db1911fdd3b3ac66605122ddc859286688ced86fc860fec6d19cc2d6c55",
    "imageDigest": "sha256:6fba1aa9f16ee25ec7c38f05a34404fc69a162338b6b76e1197433b48781d06a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-29T23:39:42Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -3532,10 +3975,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.1-fpm-ce2f6579.xml"
   },
   {
@@ -3546,8 +3993,8 @@
    "note": "PHP 8.2 reaches end-of-life on Dec 31 2026",
    "tagDigest": "sha256:39b6852f8389719dabcfc4651ee09e952e8050ff219d7c4ee27b945235a98494",
    "imageDigest": "sha256:60469f0cf5701841355a774b4f21c4663def0ddd7c46e71e2eef8ed6424bbc34",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:30:38Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3567,10 +4014,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-apache-360816b4.xml"
   },
   {
@@ -3581,8 +4032,8 @@
    "note": "PHP 8.2 reaches end-of-life on Dec 31 2026",
    "tagDigest": "sha256:39b6852f8389719dabcfc4651ee09e952e8050ff219d7c4ee27b945235a98494",
    "imageDigest": "sha256:ca8f79260401faf06030d3f1b7dc74ce2faf0b64a4d199327c98680f6d8aea8f",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:34:14Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3602,10 +4053,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-apache-360816b4.xml"
   },
   {
@@ -3615,8 +4070,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:ad50595502d8a3310cc319011614e99555edd4c4b31116a90d8606cd0bed2d4c",
    "imageDigest": "sha256:89b4b5c93c40360af983d258178d8b8de1cce7baca7147a7f54b1152d38be02b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:30:55Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3636,10 +4091,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-fpm-e368959d.xml"
   },
   {
@@ -3649,8 +4108,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:ad50595502d8a3310cc319011614e99555edd4c4b31116a90d8606cd0bed2d4c",
    "imageDigest": "sha256:2f6e1b7f334809eb3f259822dac04a2966dbc1f5def53715f4e4ceed2654b77d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:35:02Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3670,10 +4129,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-fpm-e368959d.xml"
   },
   {
@@ -3683,8 +4146,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:f5eed055ea05d8b1d035a8452b2482b1b56421cc10d51bdc00b0d3b40f1ccdcc",
    "imageDigest": "sha256:51ce01115e86d1f54f6dd6e81ac3d4fe67919b312fa2b3d00aaef13d0057ec0b",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:03:50Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -3704,10 +4167,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-fpm-alpine-98f43dc6.xml"
   },
   {
@@ -3717,8 +4184,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:f5eed055ea05d8b1d035a8452b2482b1b56421cc10d51bdc00b0d3b40f1ccdcc",
    "imageDigest": "sha256:8dd6187743f346611abf40455c015dfcc634ef5873730b206cfd284dcfb772fa",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:08:30Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -3738,10 +4205,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2-fpm-alpine-98f43dc6.xml"
   },
   {
@@ -3752,8 +4223,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:1650dcb528360aad05d6ed2f83cb403a2a39c31bd14552efd9a747b2207dea86",
    "imageDigest": "sha256:40cb2b25df442bf62b0bd3e77ed7845ca1289249216b617eca7e9694e71ef199",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:36:08Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -3773,10 +4244,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2.34-apache-4f49af40.xml"
   },
   {
@@ -3787,8 +4262,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:1650dcb528360aad05d6ed2f83cb403a2a39c31bd14552efd9a747b2207dea86",
    "imageDigest": "sha256:eff84eded00aede6aa8c695f03800baf0d3233e5bc28ae6fea3bd87214f78a07",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:39:00Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -3808,10 +4283,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.2.34-apache-4f49af40.xml"
   },
   {
@@ -3821,8 +4300,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc",
    "imageDigest": "sha256:f09435151844f537f1a1effbd2168fa455c16e1033fa7699871d917915cb28c8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:41:39Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3842,10 +4321,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-apache-82c546aa.xml"
   },
   {
@@ -3855,8 +4338,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:358bdcd2649e07dd0a5f77e0e2790d55665685c313c138e9d3e9cd8183e3ebdc",
    "imageDigest": "sha256:9ca1086c1027f717946276b1ee2a922393b43d46fe8bc36d53ba05b5091fe228",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:31:25Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3876,10 +4359,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-apache-82c546aa.xml"
   },
   {
@@ -3889,8 +4376,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:87e2c4f16c3e4d4a3a12221098a129aae5fee2f4ce703728818ead0e8926a3dc",
    "imageDigest": "sha256:e3bfbde2c74c0c75cf80ef90c1a6d4b7c7f782fd93e8a727435a20e9de2c1883",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:28:16Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3910,10 +4397,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-fpm-8d10705b.xml"
   },
   {
@@ -3923,8 +4414,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:87e2c4f16c3e4d4a3a12221098a129aae5fee2f4ce703728818ead0e8926a3dc",
    "imageDigest": "sha256:d919360add543562d0d256f5d9305275be1d9c2d2eec10e1613f57a9cd86f3ed",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:31:46Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -3944,10 +4435,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-fpm-8d10705b.xml"
   },
   {
@@ -3957,8 +4452,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:2034c02a428d1d63db405617ee61a5c2d8562fbecd4b05782c6324c87f2d2939",
    "imageDigest": "sha256:1061d28805c2fb1c748a8dba4a7395c61efc1d3d9a59c95511ddecf2f4799350",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:59:32Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -3978,10 +4473,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-fpm-alpine-480d0907.xml"
   },
   {
@@ -3991,8 +4490,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:2034c02a428d1d63db405617ee61a5c2d8562fbecd4b05782c6324c87f2d2939",
    "imageDigest": "sha256:461a030e1ee72a870bef8d1f605f8fb6dbf36c37b2c3c7912bf2c94f00a4215e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:03:13Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4012,10 +4511,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3-fpm-alpine-480d0907.xml"
   },
   {
@@ -4026,8 +4529,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:d39c9597ccbf6dd86be11e933831e37c6f5fd7719a4571c569d7d208e45e73f8",
    "imageDigest": "sha256:76ff8673ad93804ff9e8c2647214e36af7a4439518a267a5769aecf4e93c962e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:34:11Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -4047,10 +4550,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3.35-fpm-79a63e72.xml"
   },
   {
@@ -4061,8 +4568,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:d39c9597ccbf6dd86be11e933831e37c6f5fd7719a4571c569d7d208e45e73f8",
    "imageDigest": "sha256:2205ae45c751f126d879169d8697564f69b20b2e9a021b7a63f2ab1a9aaf8e77",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:38:05Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -4082,10 +4589,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.3.35-fpm-79a63e72.xml"
   },
   {
@@ -4095,8 +4606,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:1811802e779f3f1926156ff8d1b299437cc161cd8272c2db0144bb79273fcff9",
    "imageDigest": "sha256:bacabc3a29488e6f80a255cdc53429286c9ff7317015d814fa6620991e97afa2",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:26:10Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4116,10 +4627,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-apache-6d0caba3.xml"
   },
   {
@@ -4129,8 +4644,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:1811802e779f3f1926156ff8d1b299437cc161cd8272c2db0144bb79273fcff9",
    "imageDigest": "sha256:eef9e11bcec300c316b64b67ff1a2a8a1bceaeb347d821737db97d355b27b5f8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:27:42Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4150,10 +4665,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-apache-6d0caba3.xml"
   },
   {
@@ -4163,8 +4682,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7",
    "imageDigest": "sha256:29577ffa2b0c81e711336be88410d459beffc40ebc2eee6da938b7f4ffd309b7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:25:46Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4184,10 +4703,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-fpm-f5c3dbab.xml"
   },
   {
@@ -4197,8 +4720,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:5361cdab417e1b2b01e23634a5e093b12ad3a8c1fbcac4ee9e0e954fad2ba5d7",
    "imageDigest": "sha256:4a3cf27c9ea8206d82b04738e866e164368fb5c45dff93c555c2df0533c80ddb",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:28:52Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4218,10 +4741,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-fpm-f5c3dbab.xml"
   },
   {
@@ -4231,8 +4758,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f",
    "imageDigest": "sha256:6b8d1369e975f4f36659e52a6295792c9db4793e735ec6464212862dc56e8826",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:55:05Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4252,10 +4779,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-fpm-alpine-5bcc8cb4.xml"
   },
   {
@@ -4265,8 +4796,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:d17ceb771c11fd5d5afa8c5a520224a0dc21fa9ed86800e5d7d0b5dd53305a8f",
    "imageDigest": "sha256:6e2df40bd623d3ebc57e406085645da82350137eefc93670e691aaf95bbc5bdc",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:55:37Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4286,10 +4817,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4-fpm-alpine-5bcc8cb4.xml"
   },
   {
@@ -4300,8 +4835,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:60111400ff77bdc44fa79b4f072afe49a42abba71e0846ad496be4761dc9c11a",
    "imageDigest": "sha256:b0ae0e0d4a3b7f0e800017482752b94f58ab049f2d7fcd108e5452afce3f50d1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:32:27Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -4321,10 +4856,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4.26-apache-4a6c35d3.xml"
   },
   {
@@ -4335,8 +4874,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:60111400ff77bdc44fa79b4f072afe49a42abba71e0846ad496be4761dc9c11a",
    "imageDigest": "sha256:ea85eb8ef702cfe8656d4cf38230228ff7a7fa36a153d298be330bd364721929",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-10-21T00:34:11Z",
    "builtBeforeFix": true,
    "distro": "debian 13.7",
@@ -4356,10 +4895,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4.26-apache-4a6c35d3.xml"
   },
   {
@@ -4367,13 +4910,13 @@
    "platform": "linux/amd64",
    "kind": "demo",
    "owner": "php-official",
-   "note": "Exact post-fix release; kept for comparison",
+   "note": "First release fixed for PHP2Shell; lacks the November session fixes",
    "tagDigest": "sha256:884f64b47174de2c0e813270fe7b24a18605729fcebe201302d98c38805530d0",
    "imageDigest": "sha256:7c3d8b9e579e29cdf2fbce05649f8427840798800d4d7c1528e0bf17dec7354c",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-05T07:24:36Z",
-   "builtBeforeFix": false,
+   "builtBeforeFix": true,
    "distro": "debian 13.7",
    "php": [
     {
@@ -4391,10 +4934,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
-   "action": "OK",
+   "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4.27-apache-d0685d89.xml"
   },
   {
@@ -4402,13 +4949,13 @@
    "platform": "linux/arm64",
    "kind": "demo",
    "owner": "php-official",
-   "note": "Exact post-fix release; kept for comparison",
+   "note": "First release fixed for PHP2Shell; lacks the November session fixes",
    "tagDigest": "sha256:884f64b47174de2c0e813270fe7b24a18605729fcebe201302d98c38805530d0",
    "imageDigest": "sha256:4237dc762831936ffa343f5e5b785b86c4d4b84961e126564374c6e64b0e40e7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-05T07:25:27Z",
-   "builtBeforeFix": false,
+   "builtBeforeFix": true,
    "distro": "debian 13.7",
    "php": [
     {
@@ -4426,10 +4973,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
-   "action": "OK",
+   "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.4.27-apache-d0685d89.xml"
   },
   {
@@ -4439,8 +4990,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e",
    "imageDigest": "sha256:4abd95befaa7e801c3740e6ff6a4e87e31018abee5e4dfb39e9a37ad5164ead7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:23:11Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4460,10 +5011,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5-apache-110db84f.xml"
   },
   {
@@ -4473,8 +5028,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:482f5e761acf3dae9115046094165205ec33f6492de9d0f1fc714a634f2b2d5e",
    "imageDigest": "sha256:da5602bb3b884b8b92fcd97e40dc9d75287991aab637cfb050be1095c79b9487",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:25:35Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4494,10 +5049,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5-apache-110db84f.xml"
   },
   {
@@ -4507,8 +5066,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c",
    "imageDigest": "sha256:7c34d49a8345e3fe3431fde84ca14df9d75aefabcb779820e276164114313304",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:50:49Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4528,10 +5087,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5-fpm-alpine-f8284e58.xml"
   },
   {
@@ -4541,8 +5104,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:5773ad51c021843cfb14c27c52b65ac090eb246ff49e46431379dee1b4cefe9c",
    "imageDigest": "sha256:b49df13c627b204d5df6aab25097c8e64e20d172e741233d97f66c0cce5fcacb",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:51:25Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4562,10 +5125,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5-fpm-alpine-f8284e58.xml"
   },
   {
@@ -4576,8 +5143,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:fa01fb1645cd0fc566a5f146b099adace33b906571f972f71f2182a7c12d1cd7",
    "imageDigest": "sha256:aba7168955e4b1e1f5e61e2e5a0257eff5b1563d3fc4ca272373183b57f53005",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-09-24T19:11:52Z",
    "builtBeforeFix": true,
    "distro": "alpine 3.24.2",
@@ -4597,10 +5164,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5.11-fpm-alpine-c8b096b4.xml"
   },
   {
@@ -4611,8 +5182,8 @@
    "note": "Exact pre-fix release; kept for comparison",
    "tagDigest": "sha256:fa01fb1645cd0fc566a5f146b099adace33b906571f972f71f2182a7c12d1cd7",
    "imageDigest": "sha256:bc7398fb5ae7567d887eedb90c0473ddfe02ff1abd7650f5c7142d4b537d4cef",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-09-24T19:12:40Z",
    "builtBeforeFix": true,
    "distro": "alpine 3.24.2",
@@ -4632,10 +5203,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE",
-    "CVE-2026-109619": "VULNERABLE"
+    "CVE-2026-109619": "VULNERABLE",
+    "CVE-2026-115560": "VULNERABLE",
+    "CVE-2026-126714": "VULNERABLE",
+    "CVE-2026-129481": "VULNERABLE"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-8.5.11-fpm-alpine-c8b096b4.xml"
   },
   {
@@ -4645,8 +5220,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac",
    "imageDigest": "sha256:788d5ec04e9c45411de0d491bc892834d1d31114d0af162ca70e459cb1234263",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:21:34Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4666,10 +5241,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-apache-c115aec0.xml"
   },
   {
@@ -4679,8 +5258,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:2d32fba858407e43fb6693f2c90054dede2f4277c74380910c4482f4091491ac",
    "imageDigest": "sha256:e1359c58453bbbd58f4ac1c5fc4ad92cc72e86a1783ba8e5b30cba20969232d4",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:22:35Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4700,10 +5279,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-apache-c115aec0.xml"
   },
   {
@@ -4713,8 +5296,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7",
    "imageDigest": "sha256:e038e3541e862e9d10e2e22bba707701a7fcabf3300bd22663de4f21dc9dcc6e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:21:27Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4734,10 +5317,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-fpm-00c1599c.xml"
   },
   {
@@ -4747,8 +5334,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:cc26e15a96c62e9851b836c8f4ebf275092f6c0ae7205b0b768dbb281396b7e7",
    "imageDigest": "sha256:34e7aa4efc665b8365dff249205655c9a633e666e7adff7945ae8cd7af921d9a",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T02:22:28Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4768,10 +5355,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-fpm-00c1599c.xml"
   },
   {
@@ -4781,8 +5372,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:015a5f84ded8b81a1132f5a256968b109004cf69f66fc951847b2a1c08b9b618",
    "imageDigest": "sha256:69e290bfc37205306a762e9f99512ac70d777009b1d522105d57f1e034b0a3b0",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:47:21Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4802,10 +5393,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-fpm-alpine-3a4e3123.xml"
   },
   {
@@ -4815,8 +5410,8 @@
    "owner": "php-official",
    "tagDigest": "sha256:015a5f84ded8b81a1132f5a256968b109004cf69f66fc951847b2a1c08b9b618",
    "imageDigest": "sha256:ac9c06800607ba3feb5dff3274544ebb62aacf739cf9312c39c2c68f7780f404",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T14:47:43Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4836,10 +5431,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/php-fpm-alpine-3a4e3123.xml"
   },
   {
@@ -4850,8 +5449,8 @@
    "note": "phpLDAPadmin v2; published by the phpLDAPadmin project",
    "tagDigest": "sha256:c29df275d4d4c364a63cb0ae8dacd4ab753dfbd444b2d05eecd05725dbdb9c16",
    "imageDigest": "sha256:59dc93cc279823117a17d4d471d8c59e1f4a6730914850f3bb4cd324522a5d89",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-19T21:53:25Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -4865,10 +5464,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpldapadmin-phpldapadmin-latest-4980c49c.xml"
   },
   {
@@ -4879,8 +5482,8 @@
    "note": "phpLDAPadmin v2; published by the phpLDAPadmin project",
    "tagDigest": "sha256:c29df275d4d4c364a63cb0ae8dacd4ab753dfbd444b2d05eecd05725dbdb9c16",
    "imageDigest": "sha256:20d63e70696a6fa7b794a983f12a82a27fdf92dd606e52a2309890c55e5ed7fa",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-11-19T21:56:38Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -4894,10 +5497,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpldapadmin-phpldapadmin-latest-4980c49c.xml"
   },
   {
@@ -4905,10 +5512,10 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65",
+   "tagDigest": "sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1",
    "imageDigest": "sha256:d1861db59fafd4cb6380f669079f92ec0396a3507c0b5839134e9ffc70440801",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:24:05Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4928,10 +5535,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-5.2-apache-bf657b12.xml"
   },
   {
@@ -4939,10 +5550,10 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65",
+   "tagDigest": "sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1",
    "imageDigest": "sha256:5d2be45ea79867ea92d99d2a4d62132bfba6bcbbc3b1f260317dccbeaa6575ad",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:25Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -4962,10 +5573,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-5.2-apache-bf657b12.xml"
   },
   {
@@ -4975,8 +5590,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:69ec866f56e16cd4977347904f93dc97e57668949311887efdbaf56f9f8a8bcd",
    "imageDigest": "sha256:3daa093dae9441b2034c64cdc9d313e093c20ea32ebc2b223bb43e00ca4756f1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:11:03Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -4996,10 +5611,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-fpm-alpine-bc908c9b.xml"
   },
   {
@@ -5009,8 +5628,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:69ec866f56e16cd4977347904f93dc97e57668949311887efdbaf56f9f8a8bcd",
    "imageDigest": "sha256:fd7b513cde916e47c328d84e2965566e4d5d736424956f5a3b5f4ad739484554",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:13:52Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -5030,10 +5649,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-fpm-alpine-bc908c9b.xml"
   },
   {
@@ -5041,10 +5664,10 @@
    "platform": "linux/amd64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65",
+   "tagDigest": "sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1",
    "imageDigest": "sha256:d1861db59fafd4cb6380f669079f92ec0396a3507c0b5839134e9ffc70440801",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:24:05Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5064,10 +5687,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-latest-1686798e.xml"
   },
   {
@@ -5075,10 +5702,10 @@
    "platform": "linux/arm64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:71ef851deb993e6afa458affe78990e7326cd5fdd5fae2d283121a0d5d26fc65",
+   "tagDigest": "sha256:f56eda31dc741a8e2e785ca74afc825e368f1f6dc4ee2f85e70e69c47de5f0c1",
    "imageDigest": "sha256:5d2be45ea79867ea92d99d2a4d62132bfba6bcbbc3b1f260317dccbeaa6575ad",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:25Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5098,10 +5725,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/phpmyadmin-latest-1686798e.xml"
   },
   {
@@ -5111,8 +5742,8 @@
    "owner": "community",
    "tagDigest": "sha256:23fc0b5271eda52606b07d4de7f67b49dfc277696acbbb7c8585ce7934bbd185",
    "imageDigest": "sha256:8b988bfe397b8af2892123c7813d8a7765ace746621e43899fda93ca8ef00431",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T21:13:52Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
@@ -5132,10 +5763,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/prestashop-prestashop-latest-99df5935.xml"
   },
   {
@@ -5145,8 +5780,8 @@
    "owner": "community",
    "tagDigest": "sha256:23fc0b5271eda52606b07d4de7f67b49dfc277696acbbb7c8585ce7934bbd185",
    "imageDigest": "sha256:498ea4204867c707643b1675642a8cf1063e713cb21efad97594eea723c8fd7e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-19T05:23:18Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-18T21:13:57Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
@@ -5166,10 +5801,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/prestashop-prestashop-latest-99df5935.xml"
   },
   {
@@ -5179,8 +5818,8 @@
    "owner": "community",
    "tagDigest": "sha256:3419ba24025fb25005f9721d43d055e4d8eaa4b5fd56fa8afb9c0c4869e9f1b4",
    "imageDigest": "sha256:c228191f719022cc6a6532d3e87ee5b4b80dbdece9d056b6723d077e03815c43",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-21T09:17:42Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5200,10 +5839,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/roundcube-roundcubemail-latest-9283838e.xml"
   },
   {
@@ -5213,8 +5856,8 @@
    "owner": "community",
    "tagDigest": "sha256:3419ba24025fb25005f9721d43d055e4d8eaa4b5fd56fa8afb9c0c4869e9f1b4",
    "imageDigest": "sha256:3c901ed17cc8d591266be2007b1a04c1a855a39baff042f26e3dc8fa13503bb8",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-21T10:31:38Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5234,10 +5877,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/roundcube-roundcubemail-latest-9283838e.xml"
   },
   {
@@ -5247,8 +5894,8 @@
    "owner": "community",
    "tagDigest": "sha256:d9d41a104040dcba4f005a6a32461c53ecd9ca78aaef641d8bb325e3c932f0a9",
    "imageDigest": "sha256:4862b2d6883ea181a63fc74bdbdf20a76ca9e71e1988b7a5fbac58b74875bb93",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:21:56Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5268,10 +5915,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.2-fpm-apache-7676f562.xml"
   },
   {
@@ -5281,8 +5932,8 @@
    "owner": "community",
    "tagDigest": "sha256:d9d41a104040dcba4f005a6a32461c53ecd9ca78aaef641d8bb325e3c932f0a9",
    "imageDigest": "sha256:5590852506d26eee624e0e82422c6a516c8034bfa9b4e538fa68679e06ae0ce0",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:22:10Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5302,10 +5953,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.2-fpm-apache-7676f562.xml"
   },
   {
@@ -5315,8 +5970,8 @@
    "owner": "community",
    "tagDigest": "sha256:77d2ed0ee6c5ab3b1a94d87d82accc08d5fccb9272e098bd9c89e9a2b1067f34",
    "imageDigest": "sha256:7ad35dcac494ee76cd579d81d6c436dfe5e135a30078c4e8156c02bd62f1120d",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:22:48Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5336,10 +5991,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.3-fpm-nginx-7b2249d0.xml"
   },
   {
@@ -5349,8 +6008,8 @@
    "owner": "community",
    "tagDigest": "sha256:77d2ed0ee6c5ab3b1a94d87d82accc08d5fccb9272e098bd9c89e9a2b1067f34",
    "imageDigest": "sha256:d4318bab3281496975751c818eebb315e8d5d7917db46f04f83ff8c05b5672bd",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:23:10Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5370,10 +6029,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.3-fpm-nginx-7b2249d0.xml"
   },
   {
@@ -5383,8 +6046,8 @@
    "owner": "community",
    "tagDigest": "sha256:e0f6a99c3a7b889f1544b1c76073bad748015890119e54b109999ce1793e181d",
    "imageDigest": "sha256:f50f22cfed12f64f874f677a4ebfb495237e6ee16b38543f058611e30dcf64f7",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:22:00Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5404,10 +6067,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.4-fpm-nginx-64a9d466.xml"
   },
   {
@@ -5417,8 +6084,8 @@
    "owner": "community",
    "tagDigest": "sha256:e0f6a99c3a7b889f1544b1c76073bad748015890119e54b109999ce1793e181d",
    "imageDigest": "sha256:f26f5b2efe1aabef643f9ee59524fbed89c214c40118e1018ac6b69525a5b2df",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T08:22:23Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5438,10 +6105,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
    "uploadProgress": "on",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/serversideup-php-8.4-fpm-nginx-64a9d466.xml"
   },
   {
@@ -5452,8 +6123,8 @@
    "note": "Serves PHP through RoadRunner",
    "tagDigest": "sha256:541d6ac3d3465e82588b716a48b3aa0d43ae5fec7c8b01ec78e8b185bef651f1",
    "imageDigest": "sha256:3149bd85b0f1fe4bf7af930ad7e2cab3645b0445b5ce5f3aef99edf41e9e1ecc",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T13:58:06Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -5467,10 +6138,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/shlinkio-shlink-stable-d738dad2.xml"
   },
   {
@@ -5481,8 +6156,8 @@
    "note": "Serves PHP through RoadRunner",
    "tagDigest": "sha256:541d6ac3d3465e82588b716a48b3aa0d43ae5fec7c8b01ec78e8b185bef651f1",
    "imageDigest": "sha256:8844089b6b62d2218f7632d5e6a002502311e6db345982a3aaba26170e557465",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T14:07:19Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.24.4",
@@ -5496,10 +6171,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/shlinkio-shlink-stable-d738dad2.xml"
   },
   {
@@ -5509,8 +6188,8 @@
    "owner": "community",
    "tagDigest": "sha256:06d4ac1a380f665d8d74ab58b727a3275f62093c4d39ba28ed441a8ea6c1c255",
    "imageDigest": "sha256:61bc38d5f161ce99a80e49cb676ebcca328568f662223fdfcaeb3ea7b188ad0e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-21T21:15:54Z",
    "builtBeforeFix": false,
    "distro": "ubuntu 26.04",
@@ -5530,10 +6209,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/snipe-snipe-it-latest-deda9c73.xml"
   },
   {
@@ -5543,8 +6226,8 @@
    "owner": "community",
    "tagDigest": "sha256:06d4ac1a380f665d8d74ab58b727a3275f62093c4d39ba28ed441a8ea6c1c255",
    "imageDigest": "sha256:53cf703155e9e3af2cceb2d3b12bb46514b706d2b3863e337ce871df1d4cfea3",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-21T21:24:38Z",
    "builtBeforeFix": false,
    "distro": "ubuntu 26.04",
@@ -5564,10 +6247,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/snipe-snipe-it-latest-deda9c73.xml"
   },
   {
@@ -5575,11 +6262,11 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:62c194c65539de3f2ab2287f836924b0f876cae0b6658a7d81b22413e945ebd6",
-   "imageDigest": "sha256:ce38a293f3857f1a13a7c2eeb62de9b21fffc6a5938654b9f546272245292b4e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T06:07:58Z",
+   "tagDigest": "sha256:8eb709b1dc64e202de3a9cb5dbc6a217e2dd1b2f3af0f45ad7cb2bec22452ea9",
+   "imageDigest": "sha256:091fde70edc314c4818dde9f11e8ba777ad707553bd2034645e358602e101e88",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T06:08:42Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5598,10 +6285,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-apache-8.2-808cb146.xml"
   },
   {
@@ -5609,11 +6300,11 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:62c194c65539de3f2ab2287f836924b0f876cae0b6658a7d81b22413e945ebd6",
-   "imageDigest": "sha256:dbd09972676420175cb28447c3235b647cfcd574a9d9f0fc3a5b84e2c2e6e1da",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T06:06:35Z",
+   "tagDigest": "sha256:8eb709b1dc64e202de3a9cb5dbc6a217e2dd1b2f3af0f45ad7cb2bec22452ea9",
+   "imageDigest": "sha256:187d547a45276d16062c0c76bca75627e336730079a1a328a613472b489754b8",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T06:08:48Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5632,10 +6323,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-apache-8.2-808cb146.xml"
   },
   {
@@ -5643,11 +6338,11 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:a260029cd768516441571ec7265370c1faa5ade2c1a9457c9ef557b8e565a930",
-   "imageDigest": "sha256:0c3a531d0d7eb878f5e1fb0b58b8f00ab31ff340695f5a89db3aca93a69777e9",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T06:02:45Z",
+   "tagDigest": "sha256:5aea518c21ecf097fa98c876d2eb22b124710af3e95712ca4561b86f5be237b6",
+   "imageDigest": "sha256:d26080fcdf522286d65d6e70e4a200ffc94f7c4b20af406b6da8dca2acf1fe5c",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T06:01:42Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5666,10 +6361,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-nginx-8.3-e36c4106.xml"
   },
   {
@@ -5677,11 +6376,11 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:a260029cd768516441571ec7265370c1faa5ade2c1a9457c9ef557b8e565a930",
-   "imageDigest": "sha256:4dbe524645e0c6f4d13dbd71f8449ebef4d16eb41b03a74148d9d96a616c3422",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T06:02:57Z",
+   "tagDigest": "sha256:5aea518c21ecf097fa98c876d2eb22b124710af3e95712ca4561b86f5be237b6",
+   "imageDigest": "sha256:d049e0d91dfa93c9c1d998930ad2291cd57987810057ae8b08036168bc8dea2b",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T06:02:04Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5700,10 +6399,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-nginx-8.3-e36c4106.xml"
   },
   {
@@ -5711,11 +6414,11 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:247e750603059f6302c32f55406e1105991b26a041a36e2697771d02cb821ab0",
-   "imageDigest": "sha256:3c791bb0ae32b5ec66e1aee28d4b16b80460825bc3d5d1593f5bf73ddaad27f1",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T05:56:18Z",
+   "tagDigest": "sha256:b2d074703f76b6dd1cd6d761cfe45d1a6b550cef4c4844593519dbd7104d2847",
+   "imageDigest": "sha256:c3d959e853fef5f5cbdc117f9fd637eb3d29f90b6b822522730f8c1648bc95f2",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T05:57:24Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5734,10 +6437,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-nginx-8.4-8dce7f5f.xml"
   },
   {
@@ -5745,11 +6452,11 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "community",
-   "tagDigest": "sha256:247e750603059f6302c32f55406e1105991b26a041a36e2697771d02cb821ab0",
-   "imageDigest": "sha256:4c814c7e02c3f4e19522436324704e1d3f2da6752da99f0cfee5b20955b9b25c",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-24T05:22:30Z",
-   "imageCreated": "2026-12-23T05:56:37Z",
+   "tagDigest": "sha256:b2d074703f76b6dd1cd6d761cfe45d1a6b550cef4c4844593519dbd7104d2847",
+   "imageDigest": "sha256:809321cf7eeae35fcf8a73731acc5ed4b3d7229dd4d9d3281a71688dec0fbfea",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
+   "imageCreated": "2026-12-24T06:00:31Z",
    "builtBeforeFix": false,
    "distro": "debian 12.15",
    "php": [
@@ -5768,10 +6475,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/webdevops-php-nginx-8.4-8dce7f5f.xml"
   },
   {
@@ -5781,8 +6492,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4346c4597e9b531f8681d1263daf6b42e135755fba2dd44155a7963f09cc570a",
    "imageDigest": "sha256:6b6b4cee0394bd9709b424be958786ad19351b09c4fc075f4aaecd03a75b571e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:14:23Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -5802,10 +6513,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-fpm-alpine-d2f803e6.xml"
   },
   {
@@ -5815,8 +6530,8 @@
    "owner": "app-official",
    "tagDigest": "sha256:4346c4597e9b531f8681d1263daf6b42e135755fba2dd44155a7963f09cc570a",
    "imageDigest": "sha256:cce2dcd36ca9351895aa73e35963363b9cb103af99b8e1f1bab579887764de68",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-21T05:28:03Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-17T15:13:17Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -5836,10 +6551,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-fpm-alpine-d2f803e6.xml"
   },
   {
@@ -5847,10 +6566,10 @@
    "platform": "linux/amd64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:8d801e7fb2d029f6c8c98c64e342bd20aff3e35eb0f7a6bb9b7cb303d126bfa4",
+   "tagDigest": "sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8",
    "imageDigest": "sha256:71ccb7bfefe5f619dfc6180cb5b4ac4815bc76c039207ae12554ae6e06b94493",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:24:51Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5870,10 +6589,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-latest-6bac38d6.xml"
   },
   {
@@ -5881,10 +6604,10 @@
    "platform": "linux/arm64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:8d801e7fb2d029f6c8c98c64e342bd20aff3e35eb0f7a6bb9b7cb303d126bfa4",
+   "tagDigest": "sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8",
    "imageDigest": "sha256:7b98eabc10a6f61b9e03ba1cdf591333acbd14240da8a392bde9360a943ed7bd",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:47Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -5904,10 +6627,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-latest-6bac38d6.xml"
   },
   {
@@ -5918,8 +6645,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:f73396626d2f1b89d4c556917c15f55cfcc6b5f80595205516e490f0f04015e4",
    "imageDigest": "sha256:65fbb9965e7bab9fa7cefd0459d15beb64ead5013190ca2aad98878ff0e4854f",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-30T01:17:46Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -5939,10 +6666,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.1-apache-1e5f7d6c.xml"
   },
   {
@@ -5953,8 +6684,8 @@
    "note": "PHP 8.1 is end-of-life",
    "tagDigest": "sha256:f73396626d2f1b89d4c556917c15f55cfcc6b5f80595205516e490f0f04015e4",
    "imageDigest": "sha256:16329c82bd5a3210c4146417b8b56d5345c9100d916db2a982108bc060f7c30e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-22T05:24:26Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2025-12-30T01:19:18Z",
    "builtBeforeFix": true,
    "distro": "debian 13.2",
@@ -5974,10 +6705,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "VULNERABLE_EOL",
-    "CVE-2026-109619": "VULNERABLE_EOL"
+    "CVE-2026-109619": "VULNERABLE_EOL",
+    "CVE-2026-115560": "VULNERABLE_EOL",
+    "CVE-2026-126714": "VULNERABLE_EOL",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
    "uploadProgress": "on",
    "action": "ACTION_NEEDED",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.1-apache-1e5f7d6c.xml"
   },
   {
@@ -5985,10 +6720,10 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:3069b8003d8390604df8d077c47483a9426458f62bd7d4b99563d89276a06549",
+   "tagDigest": "sha256:ba9655c8b17ef2ea9e17ba2bd54a7545739e6c5f2b33fb7d79ce4776daaec931",
    "imageDigest": "sha256:f094b54fa395f37516532c0d3e52d212a2522fbc7f1f7055d6936d388cfc4ecf",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:25:49Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6008,10 +6743,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.2-apache-b9d16d56.xml"
   },
   {
@@ -6019,10 +6758,10 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:3069b8003d8390604df8d077c47483a9426458f62bd7d4b99563d89276a06549",
+   "tagDigest": "sha256:ba9655c8b17ef2ea9e17ba2bd54a7545739e6c5f2b33fb7d79ce4776daaec931",
    "imageDigest": "sha256:894a48d567cef69b965b73dd3ad228745bc6a7170b0301246ceaeac4f7f43880",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:32Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6042,10 +6781,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "NOT_AFFECTED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.2-apache-b9d16d56.xml"
   },
   {
@@ -6053,10 +6796,10 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:8d801e7fb2d029f6c8c98c64e342bd20aff3e35eb0f7a6bb9b7cb303d126bfa4",
+   "tagDigest": "sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8",
    "imageDigest": "sha256:71ccb7bfefe5f619dfc6180cb5b4ac4815bc76c039207ae12554ae6e06b94493",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:24:51Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6076,10 +6819,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.3-apache-59285e26.xml"
   },
   {
@@ -6087,10 +6834,10 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:8d801e7fb2d029f6c8c98c64e342bd20aff3e35eb0f7a6bb9b7cb303d126bfa4",
+   "tagDigest": "sha256:02ef7e6591ddaf2d34d17412c4b2119a49097a125739e59ff4cac4c7866e47e8",
    "imageDigest": "sha256:7b98eabc10a6f61b9e03ba1cdf591333acbd14240da8a392bde9360a943ed7bd",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:47Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6110,10 +6857,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.3-apache-59285e26.xml"
   },
   {
@@ -6121,10 +6872,10 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:e721d0730263452683eb18f55805b1b5ebea1f7c63580c1f9e6975b7774baa62",
+   "tagDigest": "sha256:ac9f7f5b84758ce643e229e1ba76e736c36d8d91bfc52b3aa5600133494102f7",
    "imageDigest": "sha256:227714d16542caf9fcd576cbbc17b5551f29416f2e8246b9c6732765c749b5c2",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:24:51Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6144,10 +6895,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.3-fpm-3b34e9b7.xml"
   },
   {
@@ -6155,10 +6910,10 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:e721d0730263452683eb18f55805b1b5ebea1f7c63580c1f9e6975b7774baa62",
+   "tagDigest": "sha256:ac9f7f5b84758ce643e229e1ba76e736c36d8d91bfc52b3aa5600133494102f7",
    "imageDigest": "sha256:b16e7829d068667492d36905a620634cfa902e776ad6b4f77a8feafea71d4352",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:34:45Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6178,10 +6933,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.3-fpm-3b34e9b7.xml"
   },
   {
@@ -6189,10 +6948,10 @@
    "platform": "linux/amd64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:c81b13da3c29dd72bc8d54f989239b1d6c39b8bcf9901c3de08b0f159bdc973e",
+   "tagDigest": "sha256:0e2cddfaa14243973d6954a01d82f73e6c493cb350b4458a1a9230694118b311",
    "imageDigest": "sha256:ff1c280e0d9a0c0d82017889ca6ab3f3f6598fb90f342459d524acbafb046198",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:25:15Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6212,10 +6971,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.4-apache-6cf9d84a.xml"
   },
   {
@@ -6223,10 +6986,10 @@
    "platform": "linux/arm64",
    "kind": "pinned",
    "owner": "app-official",
-   "tagDigest": "sha256:c81b13da3c29dd72bc8d54f989239b1d6c39b8bcf9901c3de08b0f159bdc973e",
+   "tagDigest": "sha256:0e2cddfaa14243973d6954a01d82f73e6c493cb350b4458a1a9230694118b311",
    "imageDigest": "sha256:53090f91a4ebd78a79b7df2167e6f9297c4681b0d6fc63793fddc5a330a37aca",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:35:15Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6246,10 +7009,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/wordpress-php8.4-apache-6cf9d84a.xml"
   },
   {
@@ -6257,10 +7024,10 @@
    "platform": "linux/amd64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:8db2aef6fb3545364768df0201984efaf4c7cf8e52276876727396e274671271",
+   "tagDigest": "sha256:3d82a209390147e8493cfc7ac36e4d28fd0d8a822aadd92ab9598a4d18156cf9",
    "imageDigest": "sha256:519a41ea99527860b430b78042f4778489cb9d2dcf60a7282900926c621a9a0e",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:25:44Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6280,10 +7047,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/yourls-latest-260ac5bd.xml"
   },
   {
@@ -6291,10 +7062,10 @@
    "platform": "linux/arm64",
    "kind": "latest",
    "owner": "app-official",
-   "tagDigest": "sha256:8db2aef6fb3545364768df0201984efaf4c7cf8e52276876727396e274671271",
+   "tagDigest": "sha256:3d82a209390147e8493cfc7ac36e4d28fd0d8a822aadd92ab9598a4d18156cf9",
    "imageDigest": "sha256:8fd75eea8003688f042f9f488581e887729ea6aa5e98582e3a7993fbd08f83ce",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-20T05:22:55Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-19T03:35:28Z",
    "builtBeforeFix": false,
    "distro": "debian 13.8",
@@ -6314,10 +7085,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/yourls-latest-260ac5bd.xml"
   },
   {
@@ -6327,8 +7102,8 @@
    "owner": "community",
    "tagDigest": "sha256:5d74010abdaa870437d4bd2670537c5de2f24c8692adf24f7f4562111ad48cbe",
    "imageDigest": "sha256:c6f752d8f289f89e2183dcd93fc310e4f81dbf29cb1eafc8b337c1cb18f1ff12",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T16:52:51Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -6342,10 +7117,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/zabbix-zabbix-web-nginx-mysql-latest-5ea028fd.xml"
   },
   {
@@ -6355,8 +7134,8 @@
    "owner": "community",
    "tagDigest": "sha256:5d74010abdaa870437d4bd2670537c5de2f24c8692adf24f7f4562111ad48cbe",
    "imageDigest": "sha256:346397741f0f3c5e4070cfaf21c91016c344c6c2a7bc759786f0db31d417c0ca",
-   "checkedAt": "2026-12-24T05:22:30Z",
-   "scannedAt": "2026-12-23T05:22:16Z",
+   "checkedAt": "2026-12-24T14:56:49Z",
+   "scannedAt": "2026-12-24T14:56:49Z",
    "imageCreated": "2026-12-22T17:05:17Z",
    "builtBeforeFix": false,
    "distro": "alpine 3.25.1",
@@ -6370,10 +7149,14 @@
    ],
    "verdicts": {
     "CVE-2026-109618": "FIXED",
-    "CVE-2026-109619": "FIXED"
+    "CVE-2026-109619": "FIXED",
+    "CVE-2026-115560": "FIXED",
+    "CVE-2026-126714": "FIXED",
+    "CVE-2026-129481": "FIXED"
    },
-   "uploadProgress": "on",
+   "uploadProgress": "off",
    "action": "OK",
+   "rules": "CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714 CVE-2026-129481",
    "feed": "feeds/zabbix-zabbix-web-nginx-mysql-latest-5ea028fd.xml"
   }
  ]
