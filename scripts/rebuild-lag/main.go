@@ -27,6 +27,31 @@ type wave struct {
 	fixed map[[2]int][3]int
 }
 
+// Tags whose publisher no longer updates them, and tags of PHP branches that get no
+// fix, as they stood on November 3, 2026, before the first wave measured here.
+var (
+	frozen = map[string]bool{
+		"joomla:4-apache": true, "mediawiki:1.39": true, "nextcloud:30-apache": true,
+		"nextcloud:31-apache": true, "nextcloud:35.0.1-apache": true,
+	}
+	endOfLife = map[string]bool{
+		"drupal:7-apache": true, "osixia/phpldapadmin:latest": true, "php:5.6-apache": true,
+		"php:7.4-apache": true, "php:7.4-fpm": true, "php:8.0-apache": true, "php:8.1-apache": true,
+		"php:8.1-fpm": true, "wordpress:php8.1-apache": true,
+	}
+)
+
+// groupOf names the group a tag is counted in: its publisher while it is maintained.
+func groupOf(ref, owner string) string {
+	switch {
+	case frozen[ref], strings.HasPrefix(ref, "bitnamilegacy/"):
+		return "frozen"
+	case endOfLife[ref]:
+		return "eol"
+	}
+	return owner
+}
+
 // snapshot is the index as one run published it.
 type snapshot struct {
 	at      time.Time
@@ -36,14 +61,17 @@ type snapshot struct {
 // group counts the tags of one kind of publisher.
 type group struct {
 	tags int
-	// days holds, per tag that picked the releases up, the days until the index saw it.
-	days []int
+	// days holds, per tag that picked the releases up, the days until its first fixed
+	// image was built.
+	days []float64
 }
 
 var owners = []struct{ id, label string }{
 	{"php-official", "Official `php` images"},
 	{"app-official", "Applications' own images"},
 	{"community", "Community images"},
+	{"frozen", "Frozen tags"},
+	{"eol", "Tags of end-of-life PHP"},
 }
 
 func main() {
@@ -66,11 +94,11 @@ func run(w io.Writer) error {
 	last := snaps[len(snaps)-1].at
 	fmt.Fprintf(w, `# How fast images pick up PHP's security releases
 
-Measured by the [whichphp index](https://yusufyildiz34.github.io/whichphp/), which checks its tags once a day. This covers the tags tracked as "latest" whose PHP is compiled from source, on amd64 and arm64, up to %s.
+How long do popular PHP images take to carry a fix after PHP ships it? The [whichphp index](https://yusufyildiz34.github.io/whichphp/) reads the PHP inside its tags once a day, which answers that per release. Measured up to %s.
 `, last.Format("January 2, 2006"))
 	for _, wv := range waves {
 		groups := measure(snaps, wv)
-		fmt.Fprintf(w, "\n## Releases of %s\n\n| Publisher | Tags | Picked up | Median days | Slowest, days | Not yet |\n|---|---|---|---|---|---|\n", wv.day.Format("January 2, 2006"))
+		fmt.Fprintf(w, "\n## Releases of %s\n\n| Tags | Tracked | Got the fix | Median days | Slowest, days |\n|---|---|---|---|---|\n", wv.day.Format("January 2, 2006"))
 		for _, o := range owners {
 			g := groups[o.id]
 			if g == nil {
@@ -78,18 +106,26 @@ Measured by the [whichphp index](https://yusufyildiz34.github.io/whichphp/), whi
 			}
 			median, slowest := "", ""
 			if n := len(g.days); n > 0 {
-				median, slowest = fmt.Sprint(medianOf(g.days)), fmt.Sprint(g.days[n-1])
+				median, slowest = fmt.Sprintf("%.1f", medianOf(g.days)), fmt.Sprintf("%.1f", g.days[n-1])
 			}
-			fmt.Fprintf(w, "| %s | %d | %d | %s | %s | %d |\n", o.label, g.tags, len(g.days), median, slowest, g.tags-len(g.days))
+			fmt.Fprintf(w, "| %s | %d | %d | %s | %s |\n", o.label, g.tags, len(g.days), median, slowest)
 		}
 	}
 	fmt.Fprint(w, `
-**How to read it**
+## How it is measured
 
-- A tag counts from the first daily run that found every PHP in it, on every platform it has, at or above the branch's new release. A run is early in the morning (UTC), so one day is the fastest this can show.
-- An application's tag moves only after its base image does.
-- "Not yet" includes tags whose publisher stopped updating them and PHP branches that got no release.
-- The sample is small and picked by hand, so it describes these tags, not container images in general.
+- **Tags.** The tracked tags whose PHP is compiled from source, control tags left out. Tags with a distro's PHP aren't measured: their fix takes another way.
+- **Fixed** means that every PHP in the image is at or above its branch's new release, on every platform of the tag.
+- **Days** run from midnight UTC of the release day to the creation date of the first fixed image the index saw, the later one when platforms differ. An image whose creation date is before the release counts from the run that saw it.
+- **Groups** were set on November 3, 2026, before these releases. "Frozen" tags are those whose publisher stopped updating them: the bitnamilegacy images, end-of-life versions of applications and one superseded patch tag. PHP 8.1 and older are end-of-life and get no fix.
+
+## Limits
+
+- The index runs once a day. When a tag is rebuilt twice between two runs, the first fixed image goes unseen, so the days are upper bounds.
+- These are tags of one language, picked by hand. They don't stand for Docker Hub.
+- The groups were written down before the releases but published only with these results.
+
+A larger study of Docker's official images from 2018 to 2024 is Tekin et al., [Death Is Not the End](https://yonghwi-kwon.github.io/data/docker_patching_sp26.pdf) (IEEE S&P 2026).
 
 Generated by `+"`go run ./scripts/rebuild-lag`"+` from the history of the [data branch](https://github.com/yusufyildiz34/whichphp/tree/data).
 `)
@@ -121,63 +157,63 @@ func load(ref string) ([]snapshot, error) {
 	return snaps, nil
 }
 
-// measure follows each tag through the snapshots. A tag that goes back to an older PHP
-// starts over.
+// measure finds, per tag, when the first fixed image of its last platform was built.
 func measure(snaps []snapshot, wv wave) map[string]*group {
 	type tag struct {
 		owner string
-		since int // days until picked up, or -1
+		// days holds each platform's days until fixed, or -1.
+		days map[string]float64
 	}
 	tags := map[string]*tag{}
 	for _, s := range snaps {
 		if s.at.Before(wv.day) {
 			continue
 		}
-		// has says, per tag in this run, whether every platform has the release.
-		has := map[string]bool{}
-		owner := map[string]string{}
 		for _, e := range s.entries {
-			if e.Kind != "latest" || e.Error != "" {
+			if e.Kind == "demo" || e.Error != "" {
 				continue
 			}
 			ok, source := picked(e.PHP, wv.fixed)
 			if !source {
 				continue
 			}
-			if before, seen := has[e.Ref]; seen {
-				ok = ok && before
-			}
-			has[e.Ref], owner[e.Ref] = ok, e.Owner
-		}
-		for ref, ok := range has {
-			t := tags[ref]
+			t := tags[e.Ref]
 			if t == nil {
-				t = &tag{since: -1}
-				tags[ref] = t
+				t = &tag{owner: e.Owner, days: map[string]float64{}}
+				tags[e.Ref] = t
 			}
-			t.owner = owner[ref]
-			switch {
-			case !ok:
-				t.since = -1
-			case t.since < 0:
-				t.since = int(s.at.Truncate(24*time.Hour).Sub(wv.day) / (24 * time.Hour))
+			if d, seen := t.days[e.Platform]; seen && d >= 0 {
+				continue
+			}
+			t.days[e.Platform] = -1
+			if ok {
+				built, err := time.Parse(time.RFC3339, e.ImageCreated)
+				if err != nil || built.Before(wv.day) {
+					built = s.at
+				}
+				t.days[e.Platform] = built.Sub(wv.day).Hours() / 24
 			}
 		}
 	}
 	out := map[string]*group{}
-	for _, t := range tags {
-		g := out[t.owner]
+	for ref, t := range tags {
+		id := groupOf(ref, t.owner)
+		g := out[id]
 		if g == nil {
 			g = &group{}
-			out[t.owner] = g
+			out[id] = g
 		}
 		g.tags++
-		if t.since >= 0 {
-			g.days = append(g.days, t.since)
+		last, fixed := 0.0, true
+		for _, d := range t.days {
+			last, fixed = max(last, d), fixed && d >= 0
+		}
+		if fixed {
+			g.days = append(g.days, last)
 		}
 	}
 	for _, g := range out {
-		sort.Ints(g.days)
+		sort.Float64s(g.days)
 	}
 	return out
 }
@@ -200,10 +236,7 @@ func picked(php []index.PHP, fixed map[[2]int][3]int) (ok, source bool) {
 	return ok && source, source
 }
 
-func medianOf(sorted []int) float64 {
+func medianOf(sorted []float64) float64 {
 	n := len(sorted)
-	if n%2 == 1 {
-		return float64(sorted[n/2])
-	}
-	return float64(sorted[n/2-1]+sorted[n/2]) / 2
+	return (sorted[(n-1)/2] + sorted[n/2]) / 2
 }
