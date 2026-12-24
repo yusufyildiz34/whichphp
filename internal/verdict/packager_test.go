@@ -806,6 +806,9 @@ func TestNovemberBackports(t *testing.T) {
 		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.34-1+custom1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2+custom-1ubuntu1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.27-1ubuntu1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu3", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.foo.el9_9.2", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.6", art{"php-fpm", "8.0.30-9.el9_6.1", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-9.el8_10", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el10_0", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.module+el8.10.0+1+deadbeef", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
@@ -847,7 +850,9 @@ func TestDistroRowNeedsCurrentData(t *testing.T) {
 	const upload, late = "CVE-2026-115560", "CVE-2026-129481"
 	a := art{"php8.1-fpm", "8.1.2-1ubuntu2.28", "deb", "", "", ""}
 	d := doc(t, "ubuntu", "22.04", "2026-12-01T00:00:00Z", nil, a)
-	newer := listing()
+	unchecked, noFix, newer := listing(), listing(), listing()
+	delete(unchecked, upload)
+	noFix[upload]["php8.1"] = nil
 	newer[upload]["php8.1"] = []string{"8.1.2-1ubuntu2.29"}
 	newer[late]["php8.1"] = []string{"8.1.2-1ubuntu2.29"}
 	for name, c := range map[string]struct {
@@ -860,10 +865,15 @@ func TestDistroRowNeedsCurrentData(t *testing.T) {
 		"stale":                     {Inputs{GrypeRan: true, Feed: listing("php8.1"), DBBuilt: now.Add(-30 * 24 * time.Hour), MaxDBAge: 7 * 24 * time.Hour}, upload, DataStale},
 		"newer fix":                 {Inputs{GrypeRan: true, Feed: newer}, upload, Unknown},
 		"newer fix, backported bug": {Inputs{GrypeRan: true, Feed: newer}, late, Unknown},
+		"not checked":               {Inputs{GrypeRan: true, Feed: unchecked}, upload, FixedByDistroBackport}, // unconfirmed
+		"listed without a fix":      {Inputs{GrypeRan: true, Feed: noFix}, upload, NeedsVendorConfirmation},
 	} {
 		c.in.Doc, c.in.Now = d, now
 		if res := Evaluate(c.in).PHP[0].CVEs[c.cve]; res.Verdict != c.want {
 			t.Errorf("%s: %s (%s), want %s", name, res.Verdict, res.Why, c.want)
 		}
+	}
+	if res := Evaluate(Inputs{Doc: d, Now: now, GrypeRan: true, Feed: unchecked}).PHP[0].CVEs[upload]; !res.Unconfirmed {
+		t.Errorf("a failed lookup confirms nothing: %+v", res)
 	}
 }

@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -539,14 +540,15 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 	base, baseWhy := ByVersion(p.Version, cve)
 	// The distro's data can list a fix that the build doesn't reach although Grype
 	// reported no match: see below.
-	fixes, _ := feedLists(in.Feed[cve], p)
+	st, checked := in.Feed[cve]
+	fixes, listed := feedLists(st, p)
 	missed := len(fixes) > 0 && !reaches(p, fixes)
 	distro := strings.TrimSpace(in.Doc.Distro.ID + " " + in.Doc.Distro.VersionID)
 	ext, extended := extendedBackport(p, cve, distroKey(in.Doc.Distro))
 	switch {
 	case base == Fixed || base == NotAffected && !(inBackports(cve) && (hit != nil || missed)):
 		res.Verdict, res.Why = base, baseWhy
-	case extended && distroItself[ext.Packager] && hit == nil && !missed && in.GrypeRan && !dbStale && reaches(p, []string{ext.Fixed}):
+	case extended && distroItself[ext.Packager] && hit == nil && checked && !listed && in.GrypeRan && !dbStale && reaches(p, []string{ext.Fixed}):
 		res.Verdict = FixedByDistroBackport
 		res.Why = fmt.Sprintf("version %s looks old, but %s says that its updates from %s on aren't affected (%s)",
 			p.Version, ext.Packager, ext.Fixed, ext.Source)
@@ -579,8 +581,6 @@ func judge(p PHP, cve string, in Inputs, support advisory.DistroSupport, builtBe
 		res.Verdict = Unknown
 		res.Why = fmt.Sprintf("no known security data for distro %q", nonEmpty(in.Doc.Distro.ID, "unknown"))
 	default:
-		st, checked := in.Feed[cve]
-		_, listed := feedLists(st, p)
 		switch {
 		case checked && !listed:
 			res.Verdict = NeedsVendorConfirmation
@@ -670,7 +670,7 @@ var moduleRE = regexp.MustCompile(`\.module[+_].*$`)
 // seriesRE splits a distro's package version into its PHP version and the parts of its
 // release that name the distro release the build belongs to: "el9" and "9" in
 // "8.0.30-8.el9_9.2", "module" for a module's build.
-var seriesRE = regexp.MustCompile(`^(?:\d+:)?([^-]+)-(?:.*?\.(module)?[+_.]?(el\d+)(?:_(\d+))?.*|.*)$`)
+var seriesRE = regexp.MustCompile(`^(?:\d+:)?([^-]+)-(?:\d+\.(module)?[+_.]?(el\d+)(?:[_.](\d+))?.*|.*)$`)
 
 // sameSeries reports whether a build can be of the same series as a distro's fixed one:
 // the same epoch and, for the same PHP version, the same spelling of it, the same EL
@@ -683,7 +683,12 @@ func sameSeries(p PHP, fix string) bool {
 	if a == nil || b == nil || !ok1 || !ok2 || pkgver.CompareEpoch(p.Version, fix) != 0 || a[2] != b[2] || a[3] != b[3] {
 		return false
 	}
-	if i := strings.LastIndex(fix, "ubuntu"); i >= 0 && !ubuntuRE.MatchString(p.Version) {
+	if line := ubuntuLineRE.FindString(fix); line != "" && (!ubuntuRE.MatchString(p.Version) || !strings.HasPrefix(p.Version, line)) {
+		return false
+	}
+	// An older minor release's build says nothing about a later one's fix.
+	minor, _ := strconv.Atoi(a[4])
+	if fixed, err := strconv.Atoi(b[4]); err == nil && a[4] != "" && minor < fixed {
 		return false
 	}
 	if p.Type == "rpm" && b[3] != "" && b[2] == "" && b[4] != "" && a[4] == "" {
@@ -691,6 +696,10 @@ func sameSeries(p PHP, fix string) bool {
 	}
 	return x.Triple() != y.Triple() || a[1] == b[1]
 }
+
+// ubuntuLineRE finds what every Ubuntu update of a package keeps, "8.1.2-1ubuntu2." in
+// "8.1.2-1ubuntu2.29".
+var ubuntuLineRE = regexp.MustCompile(`^.*ubuntu(\d+\.)+`)
 
 var ubuntuRE = regexp.MustCompile(`^[^-]+-\d+ubuntu\d+(\.\d+)*(\+esm\d+)?$`)
 
@@ -704,15 +713,12 @@ func reaches(p PHP, fixes []string) bool {
 	if cmp == nil || !ok {
 		return false
 	}
-	need := ""
+	need, own := "", false
 	for _, fix := range fixes {
 		a, b := seriesRE.FindStringSubmatch(p.Version), seriesRE.FindStringSubmatch(fix)
-		if a != nil && b != nil && a[4] != "" && a[3] == b[3] && a[4] == b[4] {
-			need = fix
-			break
-		}
-		if need == "" || cmp(fix, need) > 0 {
-			need = fix
+		same := a != nil && b != nil && a[4] != "" && a[3] == b[3] && a[4] == b[4]
+		if need == "" || same && !own || same == own && cmp(fix, need) > 0 {
+			need, own = fix, same
 		}
 	}
 	f, ok := phpver.Parse(need)

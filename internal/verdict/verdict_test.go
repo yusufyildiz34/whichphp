@@ -396,6 +396,9 @@ func TestFeedCoversOnlyItsBranch(t *testing.T) {
 		{"rhel", "8.10", art{"php-fpm", "7.4.33-9.el8", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0+2+b"), Unknown},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el10_0", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1"), Unknown},
 		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6+custom-0ubuntu0.24.04.1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
+		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6-0ubuntu1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-9.el9_8.1", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_9.2"), Unknown},
+		{"rhel", "9.8", art{"php-fpm", "8.0.30-8.el9_8.1", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1", "0:8.0.30-8.el9_8.2"), Unknown},
 		// Extended support of an older minor release says nothing about a later one.
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el9_8.1", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-3.el9_6.3", "0:8.0.30-8.el9_9.2"), Unknown},
 		{"rhel", "9.6", art{"php-fpm", "8.0.30-3.el9_6.3", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-3.el9_6.3", "0:8.0.30-8.el9_9.2"), FixedByDistroBackport},
