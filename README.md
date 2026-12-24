@@ -25,7 +25,6 @@ whether CVE-2026-109618 and CVE-2026-109619 are fixed, and why.</p>
 <p>
 <a href="https://yusufyildiz34.github.io/whichphp/"><img alt="Images tracked" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fyusufyildiz34.github.io%2Fwhichphp%2Fbadges%2Ftracked.json"></a>
 <a href="https://yusufyildiz34.github.io/whichphp/?status=vuln"><img alt="Images still vulnerable" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fyusufyildiz34.github.io%2Fwhichphp%2Fbadges%2Fvulnerable.json"></a>
-<a href="#the-fixes"><img alt="Builds with upload progress on" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fyusufyildiz34.github.io%2Fwhichphp%2Fbadges%2Fupload-progress.json"></a>
 <a href="https://github.com/yusufyildiz34/whichphp/tree/data"><img alt="Index updated" src="https://img.shields.io/endpoint?url=https%3A%2F%2Fyusufyildiz34.github.io%2Fwhichphp%2Fbadges%2Fupdated.json"></a>
 </p>
 
@@ -51,9 +50,9 @@ whether CVE-2026-109618 and CVE-2026-109619 are fixed, and why.</p>
 <br>
 
 > [!IMPORTANT]
-> **The fixed releases are 8.5.12, 8.4.27, 8.3.36 and 8.2.35** (October 21, 2026). PHP 8.1 and older get no upstream release with the fix.
+> **Update to PHP 8.6.1, 8.5.14, 8.4.29, 8.3.38 or 8.2.37** (December 17, 2026) or later. PHP2Shell was fixed on October 21, but PHP fixed three more critical session vulnerabilities on November 19 (CVE-2026-115560, CVE-2026-126714 and CVE-2026-129481) and two in its Apache module on December 17. PHP 8.1 and older get no upstream release with any of these fixes.
 >
-> **CVE-2026-115560 is still unfixed.** Until PHP's next regular release, set `session.upload_progress.enabled = 0` server-wide.
+> **whichphp v0.4.0 and older** still say CVE-2026-115560 has no fix, and report `session.upload_progress.enabled` as on in images where PHP now turns it off by default.
 
 > [!NOTE]
 > whichphp is new: v0.1.0 was its first release. [Report a wrong verdict](https://github.com/yusufyildiz34/whichphp/issues/new?template=wrong-verdict.yml) with evidence and it gets fixed in the next release and the next [index](https://yusufyildiz34.github.io/whichphp/) run.
@@ -348,7 +347,7 @@ A verdict covers the PHP in these images only. It says nothing about earlier com
 | "I rebuilt the image. Did that fix it?" | Compare the old image, or a saved report of it, with the new one. | [`whichphp diff`](#compare-two-images) |
 | "Which PHP actually serves my site?" | Often not the one `php -v` shows. Images and hosts can carry several builds. | `whichphp image` lists each PHP build it finds, with its SAPI |
 | "I'm on PHP 8.1 or older." | There is no upstream release with the fix. Treat it as vulnerable unless your vendor proves a backport. | [Packagers that backport](#packagers-that-backport), [Verdicts](#verdicts) |
-| "Is the CVE-2026-115560 mitigation on?" | In most images it isn't. Official images ship no `php.ini`, so the compiled default (on) applies. | `whichphp image` reports the effective value |
+| "Is session upload progress off?" | By default, since the November 19, 2026 releases. Older PHP turns it on unless its configuration says otherwise, and official images ship no `php.ini`. | [The fixes](#the-fixes) |
 | "My scanner says the image is clean." | Package-based scanners can't see PHP compiled from source. | [Why your scanner says clean](#why-your-scanner-says-clean) |
 | "Do I need to restart or redeploy?" | Yes. A running container keeps the old image until it is recreated. Save logs first. | [`whichphp cluster`](#check-a-kubernetes-cluster) |
 | "My site is on shared hosting." | You can't scan it yourself. Ask your host the right questions. | [What to ask your host](docs/ask-your-host.md) |
@@ -424,16 +423,18 @@ Missing an image? [Suggest it](https://github.com/yusufyildiz34/whichphp/issues/
 
 ## The fixes
 
-| Branch | First fixed release (Oct 21, 2026) |
-|---|---|
-| 8.5 | 8.5.12 |
-| 8.4 | 8.4.27 |
-| 8.3 | 8.3.36 |
-| 8.2 | 8.2.35 (the branch reaches end of life on Dec 31, 2026) |
-| 8.1 and older | No upstream release (see [Packagers that backport](#packagers-that-backport)) |
+| Branch | PHP2Shell (Oct 21, 2026) | Session fixes (Nov 19, 2026) | Latest security release (Dec 17, 2026) |
+|---|---|---|---|
+| 8.6 | 8.6.0RC4 | 8.6.0 | 8.6.1 |
+| 8.5 | 8.5.12 | 8.5.13 | 8.5.14 |
+| 8.4 | 8.4.27 | 8.4.28 | 8.4.29 |
+| 8.3 | 8.3.36 | 8.3.37 | 8.3.38 |
+| 8.2 (end of life on Dec 31, 2026) | 8.2.35 | 8.2.36 | 8.2.37 |
+| 8.1 and older | No upstream release (see [Packagers that backport](#packagers-that-backport)) | No upstream release | No upstream release |
 
 - **Affected versions.** NVD lists CVE-2026-109618 as affecting PHP from 7.3.0 and CVE-2026-109619 from 5.4.0.
-- **CVE-2026-115560 has no fix yet.** Until PHP's next regular release, the mitigation is `session.upload_progress.enabled = 0`, set server-wide.
+- **The session fixes** cover [CVE-2026-115560](https://github.com/php/php-src/security/advisories/GHSA-658j-r8rw-q6mx), [CVE-2026-126714](https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) and [CVE-2026-129481](https://github.com/php/php-src/security/advisories/GHSA-g3vh-838c-65v7), which affects 8.3 and later only. PHP rates each of them critical (CVSS v4.0 9.2).
+- **Upload progress is now off by default.** The November 19 releases changed the compiled default of `session.upload_progress.enabled` to off. If your configuration turns it on, PHP's advisory says that everything sharing those sessions must use the same `session.serialize_handler`, even after the update. On older PHP, set it to 0 server-wide until you update.
 
 ### Why `php -v` lies
 
@@ -491,7 +492,6 @@ Know a packager's fixed builds? [Send them](https://github.com/yusufyildiz34/whi
 - **Packager data is only as current as [`packagers.csv`](internal/advisory/packagers.csv).** A packager that ships a fix for a branch listed as "no fix" shows up as vulnerable until the table is updated, and a packager whichphp doesn't know is judged as the distro's own package (except `ea-php`, which no distro ships).
 - **A new distro build needs a new row.** For TuxCare and CloudLinux's system PHP, a rebuild on another distro build, such as a later module build or Red Hat's next release, gets `NEEDS_VENDOR_CONFIRMATION` until the table lists it, even when it carries the fix. The same goes for an older distro build without the fix, such as CloudLinux 8's `1:7.4.33-6`.
 - **"Fixed" says nothing about earlier compromise.**
-- **CVE-2026-115560 stays open everywhere** until PHP's next regular release.
 
 **What whichphp never does**
 
@@ -523,13 +523,13 @@ Save the logs and anything you may want to examine. Recreating a container delet
 <details>
 <summary><b>Is a WAF enough?</b></summary>
 <br>
-No. It can block known patterns while you patch, but rules miss variants. Patch, and turn upload progress off.
+No. It can block known patterns while you patch, but rules miss variants. Update PHP.
 </details>
 
 <details>
 <summary><b>The update broke my app. Should I go back to the old version?</b></summary>
 <br>
-No. The old version is vulnerable. Known regressions in 8.4.27 and 8.5.12 are being fixed upstream. Check the php-src issue tracker for your symptom.
+No. The old version is vulnerable. Try the latest release of your branch first, then check the php-src issue tracker for your symptom.
 </details>
 
 ## Related tools

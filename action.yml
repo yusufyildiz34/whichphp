@@ -16,7 +16,7 @@ inputs:
     description: "When the step fails: action-needed (default), unknown (also when the evidence is inconclusive), or never. A scan error always fails."
     default: action-needed
   fail-on-mitigation:
-    description: "true to also fail when session.upload_progress is on, which leaves CVE-2026-115560 unmitigated"
+    description: "true to also fail when session.upload_progress.enabled is on (PHP turns it off by default since the November 19, 2026 releases)"
     default: "false"
   sarif-file:
     description: "Where to write the SARIF report"

@@ -312,7 +312,8 @@
       <h2>What a verdict doesn't prove</h2>
       <ul>
         <li>It covers the image as published. A container you started earlier keeps its old image until you recreate it, and recreating it erases its logs, so save those first.</li>
-        <li>Runtime settings can change <span class="mono">session.upload_progress.enabled</span>. Until PHP fixes <span class="id">CVE-2026-115560</span>, turning it off server-wide is the only mitigation.</li>
+        <li>Runtime settings can change <span class="mono">session.upload_progress.enabled</span>. PHP turned it off by default in the November 19, 2026 releases, which fixed <span class="id">CVE-2026-115560</span>; a configuration file can turn it back on.</li>
+        <li>These verdicts cover PHP2Shell only. PHP fixed three more critical session vulnerabilities on November 19 and two in its Apache module on December 17, 2026, so use 8.6.1, 8.5.14, 8.4.29, 8.3.38, 8.2.37 or later.</li>
         <li>"Fixed" says nothing about whether a system was compromised before it was fixed.</li>
       </ul>
     </div>
@@ -331,7 +332,6 @@
 (function () {
   "use strict";
   var CVES = ["CVE-2026-109618", "CVE-2026-109619"];
-  var FIX_DATE = Date.UTC(2026, 9, 21);
   var SEV = { VULNERABLE_EOL: 7, VULNERABLE: 6, DATA_STALE: 5, UNKNOWN: 5, NEEDS_VENDOR_CONFIRMATION: 4, FIXED_BY_DISTRO_BACKPORT: 1, FIXED_BY_VENDOR_BACKPORT: 1, FIXED: 0, NOT_AFFECTED: 0 };
   var LABEL = {
     VULNERABLE_EOL: "End-of-life PHP", VULNERABLE: "Vulnerable", DATA_STALE: "Data out of date", UNKNOWN: "Unknown",
@@ -492,7 +492,6 @@
         return '<span class="mono">' + esc(p.name) + " " + esc(p.version) + "</span> " + esc(SAPI[p.sapi] || p.sapi || "");
       }).join("<br>") + "</dd>");
     }
-    if (e.uploadProgress) rows.push("<dt>Upload progress</dt><dd>" + (e.uploadProgress === "on" ? "On (the CVE-2026-115560 mitigation is not applied)" : esc(e.uploadProgress)) + "</dd>");
     if (e.distro) rows.push("<dt>Base OS</dt><dd>" + esc(e.distro) + "</dd>");
     if (e.imageDigest) rows.push('<dt>Digest</dt><dd><span class="mono" title="' + esc(e.imageDigest) + '">' + esc(shortDigest(e.imageDigest)) + "</span></dd>");
     if (e.firstFixedSeen) rows.push("<dt>First seen fixed</dt><dd>" + esc(fmtDate(e.firstFixedSeen)) + "</dd>");
@@ -597,13 +596,6 @@
     var stale = vuln.filter(function (g) { return g.allStale; });
     var fixed = tracked.filter(function (g) { return g.status.key === "fixed"; });
     var unk = tracked.filter(function (g) { return g.status.key === "unknown"; });
-    var withPHP = 0, upOn = 0;
-    index.entries.forEach(function (e) {
-      if (e.kind === "demo" || !e.php || !e.php.length) return;
-      withPHP++;
-      if (e.uploadProgress === "on") upOn++;
-    });
-    var pct = withPHP ? Math.round(100 * upOn / withPHP) : 0;
     var n = tracked.length || 1;
     var controls = images.length - tracked.length;
     var text = "We track <b>" + tracked.length + (tracked.length === 1 ? " image tag" : " image tags") + "</b> on amd64 and arm64" + (controls ? ", plus " + controls + (controls === 1 ? " control tag" : " control tags") : "") + ". ";
@@ -616,7 +608,6 @@
     }
     var split = tracked.filter(function (g) { return g.split; });
     if (split.length) text += "<b>" + split.length + "</b> " + (split.length === 1 ? "tag gives" : "tags give") + " a different result on amd64 than on arm64. ";
-    if (withPHP) text += "In <b>" + pct + "%</b> of the builds that ship PHP, session upload progress is on, which leaves <span class=\"id\">CVE-2026-115560</span> unmitigated.";
     $("summary").innerHTML = "<p>" + text + "</p>" +
       '<div class="bar" role="img" aria-label="' + fixed.length + " fixed, " + vuln.length + " vulnerable, " + unk.length + ' unknown">' +
       '<i class="f" style="width:' + (100 * fixed.length / n) + '%"></i><i class="v" style="width:' + (100 * vuln.length / n) + '%"></i><i class="u" style="width:' + (100 * unk.length / n) + '%"></i></div>' +
