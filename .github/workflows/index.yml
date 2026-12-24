@@ -155,7 +155,8 @@ jobs:
           jq -e '.schema == 1 and (.entries | type == "array")' "$NEW_DATA/index.json" > /dev/null
           # The control tags are exact pre-fix releases. If one isn't vulnerable, the
           # rules or the tools broke, and the rest can't be trusted either.
-          if ! jq -e '[.entries[] | select(.kind == "demo" and (.error // "") == "" and .action != "NO_BUILD")]
+          if ! jq -e '([.cves[].id] | join(" ")) as $rules
+              | [.entries[] | select(.kind == "demo" and .rules == $rules and (.error // "") == "" and .action != "NO_BUILD")]
               | length > 0 and all(.action == "ACTION_NEEDED")' "$NEW_DATA/index.json" > /dev/null; then
             echo "::error::a control tag with a known vulnerable PHP isn't reported as vulnerable"
             exit 1

@@ -231,7 +231,7 @@ func TestNewRulesRescan(t *testing.T) {
 		idx, changes := Update(context.Background(), []Image{{Ref: "php:8.4"}}, prev, f.resolve, f.scan,
 			Options{Platforms: amd, RescanAfter: 7 * 24 * time.Hour, Now: clock("2026-10-30T00:00:00Z")})
 		e := idx.Entries[0]
-		if len(f.scans) != 1 || (len(changes) > 0) != changed || e.Rules != currentRules || (e.FirstFixedSeen == "") != changed {
+		if len(f.scans) != 1 || (len(changes) > 0) != changed || e.Rules != currentRules || e.FirstFixedSeen != "" {
 			t.Errorf("%s: scans %v, changes %v, entry %+v", action, f.scans, changes, e)
 		}
 	}

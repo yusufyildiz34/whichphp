@@ -76,7 +76,8 @@ type Entry struct {
 	Rules string `json:"rules,omitempty"`
 
 	// FirstFixedDigest and FirstFixedSeen record when the index first saw this tag move
-	// from ACTION_NEEDED to OK. They are dropped when it needs action again.
+	// from ACTION_NEEDED to OK. They are dropped when it
+	// is no longer OK, and when the rules change.
 	FirstFixedDigest string `json:"firstFixedDigest,omitempty"`
 	FirstFixedSeen   string `json:"firstFixedSeen,omitempty"`
 
@@ -322,6 +323,10 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 				j.priority = 2
 			case p.Rules != rules && p.Action != noBuildAction:
 				j.priority = 2
+				// The published index is checked against the control tags.
+				if img.Kind == demoKind {
+					j.priority = 0
+				}
 			default:
 				scanned, _ := time.Parse(time.RFC3339, p.ScannedAt)
 				j.since = scanned
@@ -382,7 +387,8 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 			if e.Error == "" && (j.prev.Action == string(verdict.ActionNeeded) || j.prev.LastAction == string(verdict.ActionNeeded)) && e.Action == string(verdict.ActionOK) {
 				e.FirstFixedDigest, e.FirstFixedSeen = e.ImageDigest, stamp
 			}
-			if e.Error == "" && e.Action == string(verdict.ActionNeeded) {
+			// An OK under other rules may have missed a CVE that these cover.
+			if e.Error == "" && (e.Action != string(verdict.ActionOK) || e.FirstFixedSeen != stamp && j.prev.Rules != rules) {
 				e.FirstFixedDigest, e.FirstFixedSeen = "", ""
 			}
 			if e.Error != "" {

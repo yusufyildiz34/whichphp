@@ -371,13 +371,16 @@
     if (e.action === "NO_PHP") return { key: "none", label: "No PHP" };
     // A verdict this page doesn't know counts as unknown, never as fixed.
     var sev = function (v) { return own(SEV, v) ? SEV[v] : SEV.UNKNOWN; };
-    var worst = null;
+    var worst = null, missing = false;
     CVES.forEach(function (c) {
       var v = (e.verdicts || {})[c];
-      if (v && (worst === null || sev(v) > sev(worst))) worst = v;
+      // An entry scanned before the index covered a CVE has no verdict for it.
+      if (!v) missing = true;
+      else if (worst === null || sev(v) > sev(worst)) worst = v;
     });
     if (!worst) return { key: "unknown", label: "Unknown" };
     var key = sev(worst) >= 6 ? "vuln" : sev(worst) >= 4 ? "unknown" : "fixed";
+    if (key === "fixed" && (missing || e.action === "UNKNOWN")) return { key: "unknown", label: "Not proven yet" };
     return { key: key, label: own(LABEL, worst) ? LABEL[worst] : "Unknown", verdict: worst };
   }
 
@@ -486,7 +489,7 @@
     var rows = [];
     CVES.forEach(function (c) {
       var v = (e.verdicts || {})[c];
-      rows.push("<dt>" + esc(c.replace("CVE-", "CVE-")) + "</dt><dd>" + (v ? esc(own(LABEL, v) ? LABEL[v] : "Unknown (" + v + ")") : esc(s.label)) + "</dd>");
+      rows.push("<dt>" + esc(c.replace("CVE-", "CVE-")) + "</dt><dd>" + (v ? esc(own(LABEL, v) ? LABEL[v] : "Unknown (" + v + ")") : s.verdict ? "Not checked yet" : esc(s.label)) + "</dd>");
     });
     if (e.php && e.php.length) {
       rows.push("<dt>PHP found</dt><dd>" + e.php.map(function (p) {

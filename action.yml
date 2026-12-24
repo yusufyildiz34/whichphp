@@ -22,7 +22,7 @@ inputs:
     description: "true to also fail when an upstream PHP build is older than the newest security release of its branch"
     default: "false"
   require-php:
-    description: "true to also fail when no PHP is found, for an image that should have one"
+    description: "true to also fail when no PHP is found, for an image that should have one, whatever fail-on says"
     default: "false"
   sarif-file:
     description: "Where to write the SARIF report"
@@ -354,7 +354,7 @@ runs:
         exit 0
 
     - name: Upload the SARIF report
-      if: ${{ inputs.upload-sarif == 'true' && steps.scan.outputs.action != 'ERROR' && github.event.pull_request.head.repo.fork != true }}
+      if: ${{ inputs.upload-sarif == 'true' && steps.scan.outputs.action != 'ERROR' && !(inputs.require-php == 'true' && steps.scan.outputs.action == 'NO_PHP') && github.event.pull_request.head.repo.fork != true }}
       uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 # v4.39.3
       with:
         sarif_file: ${{ inputs.sarif-file }}
