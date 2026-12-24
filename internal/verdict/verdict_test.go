@@ -3,6 +3,7 @@ package verdict
 import (
 	"encoding/base64"
 	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
@@ -62,7 +63,10 @@ func listing(packages ...string) map[string]grypejson.FeedStatus {
 	for _, cve := range advisory.CVEs {
 		out[cve] = grypejson.FeedStatus{}
 		for _, p := range packages {
-			out[cve][p] = []string{"7.4.33-1", "8.0.30-1", "8.1.2-1", "8.2.16-r0", "8.3.6-0ubuntu0.24.04.13", "8.3.24-r1", "8.4.20-1", "8.5.0-r0"}
+			out[cve][p] = []string{"8.1.2-1ubuntu2.28", "8.2.30-1", "8.3.6-0ubuntu0.24.04.13", "8.4.20-1"}
+			if !strings.Contains(p, ".") { // Alpine's names have no dot
+				out[cve][p] = []string{"8.2.16-r0", "8.3.24-r1", "8.4.20-r0", "8.5.0-r0"}
+			}
 		}
 	}
 	return out
@@ -387,7 +391,14 @@ func TestFeedCoversOnlyItsBranch(t *testing.T) {
 		{"ubuntu", "24.04", art{"php8.3-fpm", "2:8.3.6-1~custom1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
 		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6-1~custom1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
 		{"rhel", "9.9", art{"php-fpm", "8.2.34-1.module+el9.8.0+1+a", "rpm", "", "", "/db"}, feed("php", "0:8.2.35-1.module+el9.8.0+2+b"), Unknown},
-		{"rhel", "9.9", art{"php-fpm", "8.0.30-7.el9_8", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1", "0:8.0.30-8.el9_9.2"), Unknown},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-7.el9_8", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1"), Unknown},
+		{"rhel", "8.10", art{"php-fpm", "7.4.33+custom-1.el8_10", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0+2+b"), Unknown},
+		{"rhel", "8.10", art{"php-fpm", "7.4.33-9.el8", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-8.module+el8.10.0+2+b"), Unknown},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el10_0", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-8.el9_8.1"), Unknown},
+		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6+custom-0ubuntu0.24.04.1", "deb", "", "", "/db"}, feed("php8.3", "8.3.6-0ubuntu0.24.04.13"), Unknown},
+		// Extended support of an older minor release says nothing about a later one.
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el9_8.1", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-3.el9_6.3", "0:8.0.30-8.el9_9.2"), Unknown},
+		{"rhel", "9.6", art{"php-fpm", "8.0.30-3.el9_6.3", "rpm", "", "", "/db"}, feed("php", "0:8.0.30-3.el9_6.3", "0:8.0.30-8.el9_9.2"), FixedByDistroBackport},
 		// AlmaLinux's build number is lower than Red Hat's for the same release.
 		{"almalinux", "8.10", art{"php-fpm", "7.4.33-9.module_el8.10.0+4385+9e3d9df0", "rpm", "", "", "/db"}, feed("php", "0:7.4.33-9.module+el8.10.0+25371+681fa571"), FixedByDistroBackport},
 		{"ubuntu", "24.04", art{"php8.3-fpm", "8.3.6-0ubuntu0.24.04.1", "deb", "", "", "/db"}, feed("php8.3"), NeedsVendorConfirmation},

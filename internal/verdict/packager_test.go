@@ -3,6 +3,7 @@ package verdict
 import (
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/yusufyildiz34/whichphp/internal/advisory"
 	"github.com/yusufyildiz34/whichphp/internal/grypejson"
@@ -803,7 +804,15 @@ func TestNovemberBackports(t *testing.T) {
 		{"amzn", "2", art{"php-fpm", "5.4.16-46.amzn2.0.8.tuxcare.els2", "rpm", "", "", ""}, cve19, NeedsVendorConfirmation},
 		// Other builds of the same PHP aren't the distro's.
 		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.34-1+custom1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
-		{"rhel", "9.9", art{"php-fpm", "8.0.30-99.el9_0.example", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2+custom-1ubuntu1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"ubuntu", "22.04", art{"php8.1-fpm", "8.1.2-1ubuntu2.27-1ubuntu1", "deb", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-9.el8_10", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.el10_0", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "9.9", art{"php-fpm", "8.0.30-8.module+el8.10.0+1+deadbeef", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"rhel", "8.10", art{"php-fpm", "7.4.33+custom-1.el8_10", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		// Oracle lists the CVE as fixed in a later build.
+		{"ol", "8.10", art{"php-fpm", "7.4.33-8.module+el8.10.0+91080+9785160d", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
+		{"cloudlinux", "8", art{"php-fpm", "1:8.0.30-1.module_el8.10.0+7352+42d2b711.cloudlinux.3", "rpm", "", "", ""}, cve18, FixedByVendorBackport},
 		{"rhel", "9.9", art{"php-fpm", "8.0.30-42.el9", "rpm", "", "", ""}, upload, NeedsVendorConfirmation},
 	} {
 		d := doc(t, c.distro, c.release, "2026-12-01T00:00:00Z", nil, c.a)
@@ -829,5 +838,32 @@ func TestNovemberBackports(t *testing.T) {
 	r := Evaluate(Inputs{Doc: doc(t, "ubuntu", "22.04", "2026-12-01T00:00:00Z", nil, a), GrypeRan: true, Feed: feed, Hits: hits, Now: now})
 	if res := r.PHP[0].CVEs[late]; res.Verdict != Vulnerable {
 		t.Errorf("a match for a backported bug: %s (%s)", res.Verdict, res.Why)
+	}
+}
+
+// A distro's row stands in for data that doesn't list the CVE. It needs that data to be
+// there, and gives way when it does list it.
+func TestDistroRowNeedsCurrentData(t *testing.T) {
+	const upload, late = "CVE-2026-115560", "CVE-2026-129481"
+	a := art{"php8.1-fpm", "8.1.2-1ubuntu2.28", "deb", "", "", ""}
+	d := doc(t, "ubuntu", "22.04", "2026-12-01T00:00:00Z", nil, a)
+	newer := listing()
+	newer[upload]["php8.1"] = []string{"8.1.2-1ubuntu2.29"}
+	newer[late]["php8.1"] = []string{"8.1.2-1ubuntu2.29"}
+	for name, c := range map[string]struct {
+		in   Inputs
+		cve  string
+		want Verdict
+	}{
+		"current":                   {Inputs{GrypeRan: true, Feed: listing()}, upload, FixedByDistroBackport},
+		"without Grype":             {Inputs{}, upload, Unknown},
+		"stale":                     {Inputs{GrypeRan: true, Feed: listing("php8.1"), DBBuilt: now.Add(-30 * 24 * time.Hour), MaxDBAge: 7 * 24 * time.Hour}, upload, DataStale},
+		"newer fix":                 {Inputs{GrypeRan: true, Feed: newer}, upload, Unknown},
+		"newer fix, backported bug": {Inputs{GrypeRan: true, Feed: newer}, late, Unknown},
+	} {
+		c.in.Doc, c.in.Now = d, now
+		if res := Evaluate(c.in).PHP[0].CVEs[c.cve]; res.Verdict != c.want {
+			t.Errorf("%s: %s (%s), want %s", name, res.Verdict, res.Why, c.want)
+		}
 	}
 }

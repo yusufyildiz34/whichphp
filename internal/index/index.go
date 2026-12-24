@@ -319,9 +319,7 @@ func Update(ctx context.Context, images []Image, prev *Index, resolve Resolver, 
 				j.priority = 1
 			case p.TagDigest != digest:
 				j.priority = 0
-			case p.Error != "":
-				j.priority = 2
-			case p.Rules != rules && p.Action != noBuildAction:
+			case p.Error != "", p.Rules != rules && p.Action != noBuildAction:
 				j.priority = 2
 				// The published index is checked against the control tags.
 				if img.Kind == demoKind {

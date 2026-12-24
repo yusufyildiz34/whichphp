@@ -165,7 +165,10 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 	}
 	// An OK that leaves out a CVE isn't one for that CVE, be it one the other report
 	// covers or one this version does.
-	unchecked := lacks(after, before)
+	uncheckedBefore, unchecked := lacks(before, after), lacks(after, before)
+	if len(uncheckedBefore) > 0 && before.Action == verdict.ActionOK {
+		before.Action = verdict.ActionUnknown
+	}
 	if len(unchecked) > 0 && after.Action == verdict.ActionOK {
 		after.Action = verdict.ActionUnknown
 	}
@@ -206,7 +209,7 @@ func Compare(before, after verdict.Report, opt Options) Diff {
 	for _, r := range []struct {
 		side string
 		cves []string
-	}{{"before", lacks(before, after)}, {"after", unchecked}} {
+	}{{"before", uncheckedBefore}, {"after", unchecked}} {
 		if len(r.cves) > 0 {
 			d.Notes = append(d.Notes, fmt.Sprintf("The %s report has no verdict for %s, so the change doesn't show whether that is fixed there. Scan the image again.", r.side, strings.Join(r.cves, ", ")))
 		}

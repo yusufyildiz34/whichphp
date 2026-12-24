@@ -664,4 +664,7 @@ func TestAfterReportLacksCVE(t *testing.T) {
 	if d := Compare(before, after, Options{}); d.Outcome != Improved || d.ExitCode() != 2 {
 		t.Errorf("two old reports: outcome %s, exit %d", d.Outcome, d.ExitCode())
 	}
+	if d := Compare(after, after, Options{}); d.Outcome != NoPHPChange || d.ExitCode() != 2 {
+		t.Errorf("the same old report twice: outcome %s, exit %d", d.Outcome, d.ExitCode())
+	}
 }

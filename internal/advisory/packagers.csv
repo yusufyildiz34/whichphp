@@ -333,11 +333,11 @@ CloudLinux ea-php,7.3,,1:7.3.33-15.{el}.cloudlinux.18,CVE-2026-115560,https://cl
 CloudLinux ea-php,7.4,,1:7.4.33-18.{el}.cloudlinux.13,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
 CloudLinux ea-php,8.0,,1:8.0.30-11.{el}.cloudlinux.1,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
 CloudLinux ea-php,8.1,,1:8.1.34-4.{el}.cloudlinux.1,CVE-2026-115560,https://cloudlinux.zendesk.com/hc/en-us/articles/31292320709404
-CloudLinux,7.2,cloudlinux 8,1:7.2.24-1.module_el8.10.0+7349+7c76a223.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
-CloudLinux,7.3,cloudlinux 8,1:7.3.20-1.module_el8.10.0+7350+b272fdef.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
-CloudLinux,7.4,cloudlinux 8,1:7.4.33-8.module_el8.10.0+7351+30337cca.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.2,cloudlinux 8,1:7.2.24-1.module_el8.10.0+7349+7c76a223.cloudlinux.3,CVE-2026-109618 CVE-2026-109619 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.3,cloudlinux 8,1:7.3.20-1.module_el8.10.0+7350+b272fdef.cloudlinux.3,CVE-2026-109618 CVE-2026-109619 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,7.4,cloudlinux 8,1:7.4.33-8.module_el8.10.0+7351+30337cca.cloudlinux.2,CVE-2026-109618 CVE-2026-109619 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,7.4,cloudlinux 8,1:7.4.33-9.module_el8.10.0+7360+681fa571.cloudlinux.1,CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
-CloudLinux,8.0,cloudlinux 8,1:8.0.30-1.module_el8.10.0+7352+42d2b711.cloudlinux.3,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
+CloudLinux,8.0,cloudlinux 8,1:8.0.30-1.module_el8.10.0+7352+42d2b711.cloudlinux.3,CVE-2026-109618 CVE-2026-109619 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,8.2,cloudlinux 8,1:8.2.35-1.module_el8.10.0+7353+f67151d2.cloudlinux.2,CVE-2026-115560 CVE-2026-126714 CVE-2026-129481,https://repo.cloudlinux.com/cloudlinux/8/cloudlinux-x86_64-server-8/Source/repodata/
 CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_8.1.cloudlinux.2,CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
 CloudLinux,8.0,cloudlinux 9,1:8.0.30-8.el9_9.2.cloudlinux.1,CVE-2026-109618 CVE-2026-109619 CVE-2026-115560 CVE-2026-126714,https://repo.cloudlinux.com/cloudlinux/9/cloudlinux-x86_64-server-9/Source/repodata/
@@ -400,13 +400,12 @@ TuxCare alt-php,8.1,alpine 3.24,8.1.34-r13,CVE-2026-126714 CVE-2026-129481,https
 # Distros whose October update turned upload progress off for good, so CVE-2026-115560 doesn't
 # affect it and their security data doesn't list it: Ubuntu 22.04 ("hard-disabled by
 # CVE-2026-109618_109619.patch in jammy and earlier") and Red Hat's PHP 8.0 and older, which
-# AlmaLinux, Rocky Linux and Oracle Linux rebuild.
+# AlmaLinux and Rocky Linux rebuild. Oracle rebuilds it too, but lists the CVE as fixed in
+# a later build, so it has no row.
 Ubuntu,8.1,ubuntu 22.04,8.1.2-1ubuntu2.28,CVE-2026-115560,https://ubuntu.com/security/CVE-2026-115560
-Red Hat,7.4,rhel 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,rhel 8,7.4.33-8.module+el8.10.0+25117+30337cca,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
 Red Hat,8.0,rhel 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
-Red Hat,7.4,almalinux 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,almalinux 8,7.4.33-8.module+el8.10.0+25117+30337cca,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
 Red Hat,8.0,almalinux 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
-Red Hat,7.4,rocky 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
+Red Hat,7.4,rocky 8,7.4.33-8.module+el8.10.0+25117+30337cca,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
 Red Hat,8.0,rocky 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
-Red Hat,7.4,ol 8,7.4.33-8,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
-Red Hat,8.0,ol 9,8.0.30-8.el9_8.1,CVE-2026-115560,https://access.redhat.com/hydra/rest/securitydata/cve/CVE-2026-115560.json
