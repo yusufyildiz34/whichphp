@@ -38,7 +38,7 @@ jobs:
     steps:
       - name: Pre-fix image
         id: before
-        uses: yusufyildiz34/whichphp@4b5070c02d37d9c98f0247eb65e8f3ee9f9fba6c # v0.4.0
+        uses: yusufyildiz34/whichphp@fc9a82604e47d6c02dcf5991639700cd3fe9e998 # v0.5.0
         with:
           image: php:8.4.26-apache
           platform: linux/amd64
@@ -47,9 +47,9 @@ jobs:
 
       - name: Fixed image
         id: after
-        uses: yusufyildiz34/whichphp@4b5070c02d37d9c98f0247eb65e8f3ee9f9fba6c # v0.4.0
+        uses: yusufyildiz34/whichphp@fc9a82604e47d6c02dcf5991639700cd3fe9e998 # v0.5.0
         with:
-          image: php:8.4.27-apache
+          image: php:8.4.29-apache
           platform: linux/amd64
           sarif-file: after.sarif
 
