@@ -1,0 +1,58 @@
+name: PHP releases
+
+# Opens an issue when php.net lists a security release, or a new branch, that whichphp
+# doesn't know. Its answers are out of date from that hour: PHP's fixes of November 19,
+# 2026 went unnoticed here for five weeks.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/php-releases.yml", "scripts/php-releases/**", "internal/advisory/advisory.go"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}
+
+jobs:
+  check:
+    name: Compare with php.net
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write # opens the issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version: stable
+          cache: false
+      - name: Compare
+        run: go run ./scripts/php-releases > "$RUNNER_TEMP/issue.md"
+      - name: Open an issue, once per set of releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          if [ ! -s "$RUNNER_TEMP/issue.md" ]; then
+            echo "whichphp knows every PHP security release."
+            exit 0
+          fi
+          title="$(head -n 1 "$RUNNER_TEMP/issue.md")"
+          tail -n +2 "$RUNNER_TEMP/issue.md" > "$RUNNER_TEMP/body.md"
+          # Only issues this workflow opened count, so nobody else's can silence it.
+          # Closed ones do too: closing one says that it was dealt with.
+          reported="$(gh issue list --app github-actions --state all --limit 1000 --json title --jq '.[].title')"
+          if grep -qxF -- "$title" <<< "$reported"; then
+            echo "Already reported: $title"
+            exit 0
+          fi
+          gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md" --assignee "$OWNER"
