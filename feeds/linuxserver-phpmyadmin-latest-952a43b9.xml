@@ -3,7 +3,7 @@
   <title>whichphp: linuxserver/phpmyadmin:latest</title>
   <subtitle>Changes to the status of linuxserver/phpmyadmin:latest, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:91824159493240bdabf461bc8a6a0c76</id>
-  <updated>2026-12-19T05:23:18Z</updated>
+  <updated>2026-12-26T05:22:13Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/linuxserver-phpmyadmin-latest-952a43b9.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fphpmyadmin%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>linuxserver/phpmyadmin:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:00a29dbff988134df71f65f377e68282</id>
+    <updated>2026-12-26T05:22:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fphpmyadmin%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:616853d981c589407876e725f4377c83e49d6b7723e100fa57e1114f4f4d8476 (was sha256:5db105d1dbfeaa16a0eabefebcb311547f49223f519c6b209573841e5fe499c8)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-26T05:22:13Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fphpmyadmin%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>linuxserver/phpmyadmin:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:bfa75320766228a3afe94de9cbc45b43</id>
+    <updated>2026-12-26T05:22:13Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fphpmyadmin%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e30abefa81f73451fba185b7b39bfcc2f2a92d0fa46e69dee81606f0136b05be (was sha256:0fa71e87f58b55754660a77e71969c7158cfa128673b276a089c12633d709193)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-26T05:22:13Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=linuxserver%2Fphpmyadmin%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>linuxserver/phpmyadmin:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a854be4afef7646f035e2ea4bcb91a93</id>
