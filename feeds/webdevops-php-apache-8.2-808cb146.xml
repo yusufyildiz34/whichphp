@@ -3,7 +3,7 @@
   <title>whichphp: webdevops/php-apache:8.2</title>
   <subtitle>Changes to the status of webdevops/php-apache:8.2, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:ac51bf5bcf7e3529a5c98028e7a468fd</id>
-  <updated>2026-12-26T05:22:13Z</updated>
+  <updated>2026-12-27T05:21:17Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/webdevops-php-apache-8.2-808cb146.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>webdevops/php-apache:8.2 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b67334b7c0020f41f0baa7d06ee96a50</id>
+    <updated>2026-12-27T05:21:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:477db0d6fd08b5caf1107f1281e7ce41e1c2a62cd87d8330f67572c1a3c8f2ed (was sha256:c2349b5ddcb8251d98d2bbe8ae014098f71bf3977855b6870aa66fd07a56d0cb)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: NOT_AFFECTED&#xA;Checked by the whichphp index at 2026-12-27T05:21:17Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-apache:8.2 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:6cb40abbe1ace911043e5dfb3b30026a</id>
+    <updated>2026-12-27T05:21:17Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e73268917839bd31019638b8bf2a40e7e9d1aaa1218f8887b21dbd72f77babc4 (was sha256:a31e8e37ea3af7172cb43a4cd27638d3d273a400a38bf5a0482c26a984431db0)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: NOT_AFFECTED&#xA;Checked by the whichphp index at 2026-12-27T05:21:17Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
+  </entry>
   <entry>
     <title>webdevops/php-apache:8.2 (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:de5fc00d987b7d165d96ae2bf4090bab</id>
@@ -346,19 +360,5 @@
     <updated>2026-11-30T05:26:10Z</updated>
     <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
     <content type="text">Status: no action needed.&#xA;Image digest: sha256:20c846a114306222577ad9e2be523b7395c377fa226efafe07ae57bf85fe7657 (was sha256:8fb61fe8b0c4963366e4e6af4ccb3365e58e420ca7896b84c1eb29d6abb3b90b)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-11-30T05:26:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-apache:8.2 (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:549e7acecb1dbac026f4e2333e073c70</id>
-    <updated>2026-11-29T05:22:44Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:d904d22a62d5001c10522dc92a7129d5163b201dacfaaed3297e15ad19d1aa6a (was sha256:beef0e8f30d3b26ade09e6b9f3d9b48c64b98abb902e70ba71b7c1cc52f26454)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-11-29T05:22:44Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-apache:8.2 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:a78e896c685bc95b0888b204985e83fc</id>
-    <updated>2026-11-29T05:22:44Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:8fb61fe8b0c4963366e4e6af4ccb3365e58e420ca7896b84c1eb29d6abb3b90b (was sha256:d23b6ef6daf642be975a21ee40c300bd60012d7e736189b5864da44d8ae63b8c)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-11-29T05:22:44Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-apache%3A8.2&#xA;</content>
   </entry>
 </feed>
