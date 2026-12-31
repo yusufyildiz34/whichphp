@@ -3,7 +3,7 @@
   <title>whichphp: snipe/snipe-it:latest</title>
   <subtitle>Changes to the status of snipe/snipe-it:latest, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:3005dd7148de4c795170d43d54197c71</id>
-  <updated>2026-12-30T05:23:20Z</updated>
+  <updated>2026-12-31T05:22:50Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/snipe-snipe-it-latest-deda9c73.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>snipe/snipe-it:latest (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4ff08c786d64188c04fe3b0527e39a6c</id>
+    <updated>2026-12-31T05:22:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:27bdf9b79589ddc3decff43c981a83609ab71ba7984f4b6b5715d812a067758b (was sha256:dd1d4af1a8934396226e9fc38f1f0d2244d3a62951127e852f11ed35a72c3150)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-31T05:22:50Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
+  </entry>
+  <entry>
+    <title>snipe/snipe-it:latest (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:4f2689580349bec88c41e28f4ec1cedd</id>
+    <updated>2026-12-31T05:22:50Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:0e75e46e017e8ea63d8f02a34261e00e18eacd30bf272f1c880bd7cbd5d6d338 (was sha256:aa5d762d39b9e582806b6ea4f996e1753f71dbc8122accb79673720d03a0a008)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2026-12-31T05:22:50Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
+  </entry>
   <entry>
     <title>snipe/snipe-it:latest (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:36fd70829b1f82c0aff1000cbb727a07</id>
@@ -346,19 +360,5 @@
     <updated>2026-11-17T05:22:12Z</updated>
     <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
     <content type="text">Status: no action needed.&#xA;Image digest: sha256:205321dac3a12abaaefea294075963aefd8670a34ca689f60cff855d632b4c42 (was sha256:e3ff8ff76afaf74728434ebce9819ca3f467eefb25a3c521cadd3016bff8b1ff)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-11-17T05:22:12Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>snipe/snipe-it:latest (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:8c0efdad456f402bcd7720a26320925d</id>
-    <updated>2026-11-15T05:23:08Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:5302f2d101d4d56b1467af80dfba20335cb85e2a7730908fad4b10efa76f615d (was sha256:72fe7153b5b740c6c940fc7490c211559e990972b06542d329cba58935bc8be5)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-11-15T05:23:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
-  </entry>
-  <entry>
-    <title>snipe/snipe-it:latest (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:f8a848e15f4d8fbda680f91efa097513</id>
-    <updated>2026-11-15T05:23:08Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e3ff8ff76afaf74728434ebce9819ca3f467eefb25a3c521cadd3016bff8b1ff (was sha256:0149cdda1d1e10a7f8ab5567ed8d45eaa53fdf8cb0729985bbc857dee52d69f7)&#xA;CVE-2026-109618: FIXED_BY_DISTRO_BACKPORT&#xA;CVE-2026-109619: FIXED_BY_DISTRO_BACKPORT&#xA;Checked by the whichphp index at 2026-11-15T05:23:08Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=snipe%2Fsnipe-it%3Alatest&#xA;</content>
   </entry>
 </feed>
