@@ -3,7 +3,7 @@
   <title>whichphp: webdevops/php-nginx:8.3</title>
   <subtitle>Changes to the status of webdevops/php-nginx:8.3, per platform, for CVE-2026-109618, CVE-2026-109619, CVE-2026-115560, CVE-2026-126714, CVE-2026-129481.</subtitle>
   <id>tag:yusufyildiz34.github.io,2026:whichphp:feed:80c562c32b039e2334db486818efcb88</id>
-  <updated>2027-01-01T05:24:19Z</updated>
+  <updated>2027-01-02T05:22:22Z</updated>
   <link rel="self" type="application/atom+xml" href="https://yusufyildiz34.github.io/whichphp/feeds/webdevops-php-nginx-8.3-e36c4106.xml"></link>
   <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
   <author>
@@ -11,6 +11,20 @@
     <uri>https://github.com/yusufyildiz34/whichphp</uri>
   </author>
   <generator>whichphp</generator>
+  <entry>
+    <title>webdevops/php-nginx:8.3 (linux/amd64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:fe7d0d9885ae5b6b00bffb9f43ea00b7</id>
+    <updated>2027-01-02T05:22:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:e9929a5b8048ebe6b71dc392ce3af6f693c9657c8c4d1d7630864e828e3fa484 (was sha256:d70fc8eb2ac82b3f43effddc44b610feaae85ef124f14c5747da63d3f07f354d)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2027-01-02T05:22:22Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
+  </entry>
+  <entry>
+    <title>webdevops/php-nginx:8.3 (linux/arm64): new image, still no action needed</title>
+    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:278c4080b55f06e94cb484b24ec0d765</id>
+    <updated>2027-01-02T05:22:22Z</updated>
+    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
+    <content type="text">Status: no action needed.&#xA;Image digest: sha256:7b1d97c49b232fd7f72184422a1fc195f4941d48f3b9ef22a9f2a26d8d874d4d (was sha256:b01a4905dd67c8ae9d4b6544f3d93dad525640680e78a3ec6565ed617617fda5)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;CVE-2026-115560: FIXED&#xA;CVE-2026-126714: FIXED&#xA;CVE-2026-129481: FIXED&#xA;Checked by the whichphp index at 2027-01-02T05:22:22Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
+  </entry>
   <entry>
     <title>webdevops/php-nginx:8.3 (linux/amd64): new image, still no action needed</title>
     <id>tag:yusufyildiz34.github.io,2026:whichphp:change:7694126e4b61d3cb8b65b6675d8ba20e</id>
@@ -346,19 +360,5 @@
     <updated>2026-12-08T05:23:46Z</updated>
     <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
     <content type="text">Status: no action needed.&#xA;Image digest: sha256:2d370844b39df301caaf5e332291590b4d2f189ba80b40d877328b188e19b94f (was sha256:2fe17caf2d061b57b5c218991d12de63af5f424d143397784def484010c66adf)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-08T05:23:46Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.3 (linux/amd64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:e23ba59c490fbdfeeeef051ca849dd0c</id>
-    <updated>2026-12-07T05:27:10Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2e539de1bc8f0a1366d5d0ebcd18d6e0ad98820d6881e5ebd25f3aa6f992b716 (was sha256:25a46b80379dca2dc8cb87ffc6bbc57af67cb58a660955f33fdcc452a1ca3814)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-07T05:27:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
-  </entry>
-  <entry>
-    <title>webdevops/php-nginx:8.3 (linux/arm64): new image, still no action needed</title>
-    <id>tag:yusufyildiz34.github.io,2026:whichphp:change:b65afea8b9112af3999ab90c6f89e19c</id>
-    <updated>2026-12-07T05:27:10Z</updated>
-    <link rel="alternate" type="text/html" href="https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3"></link>
-    <content type="text">Status: no action needed.&#xA;Image digest: sha256:2fe17caf2d061b57b5c218991d12de63af5f424d143397784def484010c66adf (was sha256:02d0a54f0cc768f2c9c451ed2df44904ee099110da2145cd52b7ad14aee3ca03)&#xA;CVE-2026-109618: FIXED&#xA;CVE-2026-109619: FIXED&#xA;Checked by the whichphp index at 2026-12-07T05:27:10Z.&#xA;Details: https://yusufyildiz34.github.io/whichphp/?q=webdevops%2Fphp-nginx%3A8.3&#xA;</content>
   </entry>
 </feed>
